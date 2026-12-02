@@ -1,0 +1,71 @@
+{
+  "packagingRevision": "8aa88f3de675e7cb2be7d91774c24a6b2bd601df",
+  "runtimeEvidenceRevision": "f7f28d7bda930631320393865eed0739bda04c39",
+  "artifacts": {
+    "windows-x64/SHA256SUMS": {
+      "bytes": 460,
+      "sha256": "fa1dd9e48eb9918d5934665086a93212478b9c2b566cc2b900ecedb15e2503e9"
+    },
+    "windows-x64/agentbolt-0.2.0-claude-plugin.zip": {
+      "bytes": 20419,
+      "sha256": "472d4666e4eae5f99862c12b123de4af965fc3d7ef71a95857510eb18ac94a82"
+    },
+    "windows-x64/agentbolt-0.2.0-windows-x64.zip": {
+      "bytes": 11157523,
+      "sha256": "386ab1958c273a8077eef057f3ee17c1991d2afc3645b06b14cc524aedf52e7a"
+    },
+    "windows-x64/scoop/agentbolt.json": {
+      "bytes": 1317,
+      "sha256": "8f6ffe11ecbb7c73b270cfc43a7d0596882aedd8f885133d916c7ed8f23b123f"
+    },
+    "windows-x64/server.json": {
+      "bytes": 459,
+      "sha256": "0d04c2b66bd6cf3b1aa1215794095b8361d37f9c404e489ac6802daabee69195"
+    },
+    "windows-x64/winget/Skulitom.Agentbolt.yaml": {
+      "bytes": 1655,
+      "sha256": "61ccee757170615724f790b1a0f39aceca0e100c046361d0cb3a7bdadc2d3ed1"
+    },
+    "linux-x64/SHA256SUMS": {
+      "bytes": 174,
+      "sha256": "eb06e7f9a067b1a730ce092dec0af8d5ae3d7408c99aeab2af5012ee5f88d450"
+    },
+    "linux-x64/agentbolt-0.2.0-linux-x64.zip": {
+      "bytes": 1774803,
+      "sha256": "e76dc588b11e4c627e7fc0ff533bd0eb131a69222ac71c2ddb6899321a34af05"
+    },
+    "linux-x64/server.json": {
+      "bytes": 459,
+      "sha256": "0d04c2b66bd6cf3b1aa1215794095b8361d37f9c404e489ac6802daabee69195"
+    }
+  },
+  "binarySha256": {
+    "agentbolt-daemon.exe": "011b386a1e76820b75d53542d399b4a1eaf785fd2b0471c512bead0ba8a02957",
+    "agentbolt-desk.exe": "02f595701d4cca84015d839dcf32392675a1fab64c49b29f04c6fce544997d9a",
+    "agentbolt.exe": "a2a64941dc9a21358d0f5421aea066b9ab105abf368e4a07dae08d33925c499d",
+    "agentbolt": "7bd959266d989c64c0b3094e19c900b5425e2a43c40e7bcac3dda14bca6f3631"
+  },
+  "verified": {
+    "windows-x64": {
+      "projectMarkdownLinksResolved": 97,
+      "checkedExecutableNames": [
+        "agentbolt-daemon.exe",
+        "agentbolt-desk.exe",
+        "agentbolt.exe"
+      ]
+    },
+    "linux-x64": {
+      "projectMarkdownLinksResolved": 97,
+      "checkedExecutableNames": [
+        "agentbolt"
+      ]
+    },
+    "plugin": {
+      "changedFromEvaluatedPlugin": [
+        "README.md"
+      ],
+      "readmeChange": "pinned documentation URLs point to the packaging commit",
+      "projectMarkdownLinksResolved": 0
+    }
+  }
+}

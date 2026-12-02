@@ -8,6 +8,13 @@ The current 0.2 source includes M2–M7 and the later UX work. This list tracks 
 idle CPU and startup checks passed. This build needs its own 72-hour observation.
 [Updated candidate evidence](docs/CANDIDATE-f7f28d7.json).
 
+The review archives from `8aa88f3` include the toolchain file linked in the README. All four
+executables match the tested `f7f28d7` binaries. Each binary ZIP passed an offline check of 97
+relative documentation links. The packaged plugin passed all 18 plugin-enabled runs across
+six cases on Claude Code 2.1.334. The refreshed plugin ZIP differs only in its README's pinned
+documentation URLs and passed strict validation with an optional icon warning.
+[Package contents and hashes](docs/PACKAGE-8aa88f3.json).
+
 Interactive Claude Code moved a waiting Desk call to a background task after 120.1 seconds. The native
 Desk answered at about 153 seconds and the same chat reported the exact choice from the task notification.
 [Live client checks](docs/LIVE-CLIENT-CHECKS.md).
