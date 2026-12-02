@@ -182,11 +182,36 @@
         ]
       }
     },
-    "previousPackageFailure": "9c7818b stopped an immediate reinstall when a newly started Desk had no ready control endpoint. f707dcc adds a bounded connection wait. Both builds preserve the existing installation when preparation fails."
+    "previousPackageFailure": "9c7818b stopped an immediate reinstall when a newly started Desk had no ready control endpoint. f707dcc adds a bounded connection wait. Both builds preserve the existing installation when preparation fails.",
+    "antigravityDesktopDiscovery": {
+      "platform": "Windows, separate desktop with fresh disposable profiles",
+      "server": "f707dcc packaged agentbolt.exe mcp --client antigravity over stdio on unique named channels",
+      "configuration": "Same test entry in global and workspace MCP files. The temporary IDE workspace was trusted. A local stdio bridge recorded protocol method names and returned tool names.",
+      "hosts": {
+        "app": {
+          "version": "2.35.1",
+          "observedMethods": [
+            "server/discover",
+            "tools/list"
+          ],
+          "returnedTools": 12,
+          "cachedToolSchemas": 12
+        },
+        "ide": {
+          "version": "2.8.0",
+          "observedMethods": [
+            "server/discover",
+            "tools/list"
+          ],
+          "returnedTools": 12,
+          "cachedToolSchemas": 12
+        }
+      }
+    }
   },
   "remaining": [
     "An uninterrupted 72-hour observation on the current candidate. The ongoing run started on 1ce409b.",
-    "Normal-desktop notification behavior, exact Claude Desktop and Codex navigation, the visual Antigravity Sessions-to-Terminal handoff and Antigravity App/IDE.",
+    "Normal-desktop notification behavior, exact Claude Desktop and Codex navigation, the visual Antigravity Sessions-to-Terminal handoff and a complete ask and reply initiated from the graphical Antigravity App and IDE.",
     "A physical handset and publicly trusted ntfy deployment, a physical second machine, live workflow rollout, adoption and broader accessibility review."
   ]
 }

@@ -3,6 +3,10 @@
 The design and milestones are in Compass's `work/2026-10-18-agentbolt/PLAN.md` (v4). 0.1 was M0 plus most of M1.
 The current 0.2 source includes M2–M7 and the later UX work. This list tracks what remains before production readiness.
 
+Antigravity App 2.35.1 and IDE 2.8.0 each discovered and cached all 12 tools from the `f707dcc` Windows
+package in an isolated profile. Asking from either graphical client and visually confirming the Desk
+resume destination remain open. [Verified Antigravity behavior](docs/ANTIGRAVITY.md#verified-on-windows).
+
 **2 December 2026 — phone reply recovery.** A private ntfy service replayed two taps made in the same
 second while the PC daemon was offline. The packaged Desk recorded one answer for an open question
 and rejected a withdrawn question. The updated polling code retained the latest checkpoint in both

@@ -28,7 +28,8 @@ with your actual installed path.
 }
 ```
 
-The standard global file is `~/.gemini/config/mcp_config.json`. For an isolated Agentbolt channel,
+The standard global file is `~/.gemini/config/mcp_config.json`. For project-only setup, use
+`.agents/mcp_config.json` in the workspace. For an isolated Agentbolt channel,
 `agentbolt clients --channel NAME` prints the matching registration and removal commands.
 [Google's MCP configuration guide](https://antigravity.google/docs/mcp).
 
@@ -57,7 +58,15 @@ In a fresh CLI 1.5.22 conversation, the CLI listed the exact ID while **Open cha
 was disabled. If that happens, use **Sessions → Antigravity** in your normal Desk to find the chat.
 Named test channels skip the Antigravity conversation list to keep ordinary chats out of test fixtures.
 
+On December 2, 2026, Antigravity App 2.35.1 and Antigravity IDE 2.8.0 each connected to the
+`f707dcc` Windows package in a fresh profile. Each client sent `server/discover` and `tools/list`,
+received all 12 Agentbolt tools and cached their schemas. The IDE workspace contained only fixture
+files and was marked trusted. The same synthetic server entry was present at both configuration
+locations, so this check establishes client discovery without identifying which file took precedence.
+An ask and reply initiated from each graphical client still need verification.
+[Packaged-client evidence](PACKAGE-f707dcc.json).
+
 A separate Windows Terminal launch passed the exact conversation ID to Antigravity. Google's first-run
-terms and data-use prompt appeared before the transcript. The Desk-to-Terminal click and the Antigravity
-App and IDE still need end-to-end verification.
+terms and data-use prompt appeared before the transcript. Opening the intended transcript through
+the Desk's **Resume in a terminal** button remains unverified.
 [Candidate evidence](CANDIDATE-f7f28d7.json) · [Google's conversation commands](https://antigravity.google/docs/cli/conversations).

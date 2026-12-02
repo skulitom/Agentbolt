@@ -15,17 +15,19 @@ builds are available from source. macOS support has not been validated.
 > access are implemented. The updated Windows and Linux CLI packages passed isolated checks. The
 > 72-hour qualification for the current `f707dcc` binaries is outstanding. [Candidate evidence](docs/PACKAGE-f707dcc.json).
 
-**Google Antigravity** connects to the local Desk over MCP. In an isolated check, an Antigravity CLI
-conversation asked a question. After the Desk submitted an answer, resuming the exact conversation
-retrieved the saved choice. The Sessions tab finds CLI-listed chats by title or ID and offers terminal
-resume. The visual handoff into Windows Terminal still needs verification. [Antigravity setup and limits](docs/ANTIGRAVITY.md).
+**Google Antigravity** connects to the local Desk over MCP. The App and IDE each discovered all 12
+tools in a fresh profile. An Antigravity CLI chat asked a question and retrieved the saved Desk answer
+after resuming by conversation ID. **Sessions → Antigravity** finds CLI-listed chats by title or ID.
+An ask initiated from the App or IDE and the visual handoff into Windows Terminal still need
+verification. [Antigravity setup and limits](docs/ANTIGRAVITY.md).
 
 ## Known gaps and unfinished work
 
 The Windows and Linux ZIPs include a `release.json` with their exact source revision and executable hashes.
 The unsigned `f707dcc` packages include the phone checkpoint and Windows installer fixes. The private
-phone service and upgrade results below cover this build. The live Claude and Antigravity checks used
-the earlier dependency refresh at `f7f28d7`. [Current package hashes and validation](docs/PACKAGE-f707dcc.json).
+phone service, upgrade and Antigravity App and IDE discovery results cover this build. The live
+Claude and Antigravity CLI conversations used the earlier dependency refresh at `f7f28d7`.
+[Current package hashes and validation](docs/PACKAGE-f707dcc.json).
 The Windows workspace and shipped Linux CLI pass advisory and license checks. The optional Linux
 desktop build still pulls in three unmaintained accessibility dependencies.
 [Updated archive hashes and evidence](docs/CANDIDATE-f7f28d7.json).
