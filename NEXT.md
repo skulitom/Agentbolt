@@ -18,6 +18,13 @@ about 20–26 ms on repeats. The slowest of five process-cold starts took 574 ms
 624 ms. All ten direct warm reopens showed the window within 24 ms. A real popup, its sound and
 its button still need observation on this build. [Windows evidence](docs/PACKAGE-612a19a.json).
 
+Nine tray clicks showed the resident Desk in 19–42 ms, with each fresh Inbox row visible within
+268 ms. Double-clicking the installed shortcut in File Explorer took 105–155 ms to show the window
+and at most 406 ms to show the row. All twelve clicks focused the original Desk. A programmatic
+shortcut launch took up to 839 ms. In one 672 ms activation, Windows created the launcher at 642 ms.
+On a separate first launch from a background caller, the Desk became visible without focus and the
+new Inbox row was still absent after six seconds. [Installed launch checks](docs/PACKAGE-612a19a.json).
+
 The packaged Sessions page identified a live Codex CLI turn and moved it to collapsed history after exit.
 Searching for a word unique to its saved answer found the original thread ID. The native reduced-motion
 check passed. A packaged-window observation with Windows animations enabled remains open.

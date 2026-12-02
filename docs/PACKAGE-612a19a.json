@@ -383,6 +383,162 @@
           "restartReplayedEarlierEvents": false,
           "receiptSha256": "75ac588d3515789640db9f5ca51aafd38dc3cdff96275d1d1a7704627521854d"
         }
+      },
+      "installedLaunchPaths": {
+        "environment": "Three freshly installed named channels on an isolated Windows desktop with Explorer and a preloaded Desk. Each activation followed a new synthetic ask. Timing starts with mouse input or the shell call and ends at native window visibility or observation of the new accessible Inbox row.",
+        "methods": {
+          "tray": "Left click on the channel-specific icon in the Windows notification area. Timing starts after opening overflow, if necessary, and locating the icon.",
+          "explorer": "Double-click on the actual installed Start menu shortcut in a foreground File Explorer Programs folder. Timing starts at the first mouse button press.",
+          "shortcut": "Programmatic shell activation of the same installed shortcut. The profiled run obtained the creation time of the verified Desk launcher from the Windows process handle."
+        },
+        "completedRuns": [
+          {
+            "receiptSha256": "cf7db14396e5ee24ffd08f84ae572cf0f63e755266c85a221c695fc44948756f",
+            "trials": [
+              {
+                "method": "tray",
+                "windowMs": 40.13,
+                "freshInboxObservedMs": 267.51,
+                "focused": true
+              },
+              {
+                "method": "shortcut",
+                "windowMs": 838.53,
+                "freshInboxObservedMs": 889.78,
+                "focused": true
+              },
+              {
+                "method": "tray",
+                "windowMs": 31.68,
+                "freshInboxObservedMs": 39.79,
+                "focused": true
+              },
+              {
+                "method": "shortcut",
+                "windowMs": 213.14,
+                "freshInboxObservedMs": 245.04,
+                "focused": true
+              },
+              {
+                "method": "tray",
+                "windowMs": 19.21,
+                "freshInboxObservedMs": 34.02,
+                "focused": true
+              },
+              {
+                "method": "shortcut",
+                "windowMs": 151.8,
+                "freshInboxObservedMs": 188.11,
+                "focused": true
+              }
+            ]
+          },
+          {
+            "receiptSha256": "9b3b538ace3c9fcc75b489e0c78ba4c251beb172ed30252c426df062142f7541",
+            "trials": [
+              {
+                "method": "explorer",
+                "windowMs": 155.11,
+                "freshInboxObservedMs": 405.63,
+                "focused": true
+              },
+              {
+                "method": "explorer",
+                "windowMs": 104.66,
+                "freshInboxObservedMs": 116.17,
+                "focused": true
+              },
+              {
+                "method": "explorer",
+                "windowMs": 133.12,
+                "freshInboxObservedMs": 151.99,
+                "focused": true
+              },
+              {
+                "method": "tray",
+                "windowMs": 41.63,
+                "freshInboxObservedMs": 61.91,
+                "focused": true
+              },
+              {
+                "method": "tray",
+                "windowMs": 32.75,
+                "freshInboxObservedMs": 40.42,
+                "focused": true
+              },
+              {
+                "method": "tray",
+                "windowMs": 31.99,
+                "freshInboxObservedMs": 43.93,
+                "focused": true
+              }
+            ]
+          },
+          {
+            "receiptSha256": "5f38ca4211c5c365313807cc408ded67713d843759e701f96dc2fdf01797942a",
+            "trials": [
+              {
+                "method": "tray",
+                "windowMs": 25.6,
+                "freshInboxObservedMs": 230.18,
+                "focused": true
+              },
+              {
+                "method": "shortcut",
+                "windowMs": 672.01,
+                "freshInboxObservedMs": 694.45,
+                "focused": true,
+                "launcherCreatedMs": 642.09,
+                "shellReturnedMs": 656.82
+              },
+              {
+                "method": "tray",
+                "windowMs": 33.6,
+                "freshInboxObservedMs": 64.57,
+                "focused": true
+              },
+              {
+                "method": "shortcut",
+                "windowMs": 208.99,
+                "freshInboxObservedMs": 234.69,
+                "focused": true,
+                "launcherCreatedMs": 190.73,
+                "shellReturnedMs": 200.46
+              },
+              {
+                "method": "tray",
+                "windowMs": 33.5,
+                "freshInboxObservedMs": 40.61,
+                "focused": true
+              },
+              {
+                "method": "shortcut",
+                "windowMs": 163.6,
+                "freshInboxObservedMs": 241.86,
+                "focused": true,
+                "launcherCreatedMs": 135.95,
+                "shellReturnedMs": 146.53
+              }
+            ]
+          }
+        ],
+        "allCompletedTrialsFocusedTheSameResidentDeskWithinEachRun": true,
+        "allCompletedTrialsSettledOnOneDeskProcessForTheChannel": true,
+        "backgroundFirstShortcut": {
+          "method": "An additional installation opened its shortcut from a background caller before any foreground interaction. After six seconds the resident window was visible without focus and the new Inbox row had still not been observed.",
+          "receiptSha256": "0ff4810dd65615b7fb400cebcae513f18f1bc8f9cf65f64c21727669f623f05b",
+          "trials": [
+            {
+              "method": "shortcut",
+              "windowMs": 578.44,
+              "freshInboxObservedMs": null,
+              "focused": false,
+              "launcherCreatedMs": 544.94,
+              "shellReturnedMs": 562.31
+            }
+          ]
+        },
+        "allFourNamedInstallationsRemoved": true
       }
     },
     "antigravity": {

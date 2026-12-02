@@ -12,6 +12,11 @@ were ready within 624 ms. Ten direct reopens showed the resident window within 2
 within 87 ms. The hidden app averaged 0.29% of one CPU core over ten minutes. The 72-hour run on
 these binaries is still outstanding. [Release measurements](PACKAGE-612a19a.json).
 
+Nine tray clicks and three double-clicks on the installed shortcut in File Explorer focused the
+existing Desk. The slowest window appeared in 155 ms and the slowest new Inbox row in 406 ms.
+Programmatic shortcut activation took up to 839 ms. One background activation showed the window
+without focus or a fresh Inbox row. [Windows launch measurements](PACKAGE-612a19a.json).
+
 An isolated Windows installation upgraded from 0.1 with two active MCP clients. The installer
 stopped with the old Desk open and succeeded on retry after it closed. Both clients kept working, an existing
 answer retained its details, and a client retrieved a new Desk answer to its formerly held question.

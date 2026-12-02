@@ -56,7 +56,10 @@ In an upgrade from 0.1, two running MCP clients kept their connections. A held q
 the new Inbox and an earlier answer kept its choice, note and timestamp.
 Four of five process-cold windows met the 300 ms target. The slowest took 574 ms and had its Inbox
 ready in 624 ms. Ten direct reopens, including five after ten minutes idle, showed the resident
-window within 24 ms and the Inbox within 87 ms. The app averaged 0.29% of one CPU core while idle.
+window within 24 ms and the Inbox within 87 ms. In nine clicks on the installed tray icon, the Desk
+opened in 19–42 ms and showed each new question within 268 ms. Three double-clicks on its installed
+shortcut in File Explorer opened the Desk in 105–155 ms. A programmatic shortcut launch took up to
+839 ms. The app averaged 0.29% of one CPU core while idle.
 Windows took 398 ms to open a newly registered notification URL
 the first time and about 20–26 ms on four repeat opens. The resident Desk showed the intended question.
 [Measurements on `612a19a`](docs/PACKAGE-612a19a.json).
