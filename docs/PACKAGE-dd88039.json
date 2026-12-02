@@ -1,0 +1,75 @@
+{
+  "packagingRevision": "dd88039fd121c470274ca607f23e0b8a56abe277",
+  "runtimeEvidenceRevision": "1a90dbc1e1106a6d59684d58f92e8cfbacbc8113",
+  "artifacts": {
+    "windows-x64/SHA256SUMS": {
+      "bytes": 460,
+      "sha256": "f8fba29cafaccab71f91aa7d75190e6892afe4cf95261dfbce793c8c3665d892"
+    },
+    "windows-x64/agentbolt-0.2.0-claude-plugin.zip": {
+      "bytes": 20420,
+      "sha256": "306d7172ca0e1291602e71c863069e989e93eca3da1a25e4665b3243144531c0"
+    },
+    "windows-x64/agentbolt-0.2.0-windows-x64.zip": {
+      "bytes": 11175222,
+      "sha256": "7db32abba89239791ef08cf300537e65ec1a762b8e06ac800ac776180c291cd8"
+    },
+    "windows-x64/scoop/agentbolt.json": {
+      "bytes": 1317,
+      "sha256": "78dba166fb30367e9906023c9917555cbaf79411f1e18e92d3ab2411734709ef"
+    },
+    "windows-x64/server.json": {
+      "bytes": 459,
+      "sha256": "0d04c2b66bd6cf3b1aa1215794095b8361d37f9c404e489ac6802daabee69195"
+    },
+    "windows-x64/winget/Skulitom.Agentbolt.yaml": {
+      "bytes": 1655,
+      "sha256": "44f14b15079f5f82c8e397467be040f35e09772ba3300bdcd297d33240800444"
+    },
+    "linux-x64/SHA256SUMS": {
+      "bytes": 174,
+      "sha256": "0c1589085a996048eae799a6ce12adbf195436d596394cd3f3f5feee9ab8aa1c"
+    },
+    "linux-x64/agentbolt-0.2.0-linux-x64.zip": {
+      "bytes": 1787187,
+      "sha256": "5b12e1e853c76544da7368a3935b141fef28915bb1d6734e6eb6fd57224b023e"
+    },
+    "linux-x64/server.json": {
+      "bytes": 459,
+      "sha256": "0d04c2b66bd6cf3b1aa1215794095b8361d37f9c404e489ac6802daabee69195"
+    }
+  },
+  "binarySha256": {
+    "agentbolt-daemon.exe": "60dc13c77e50620e26e584a03e009e61267d84602579c8a79f54ddc6cbacea27",
+    "agentbolt-desk.exe": "76c3c772868e6693d92bbc197e8600790f1eb88eecffac8964306dfee42000f3",
+    "agentbolt.exe": "2fd2d8364ee1c88a4dd662c9bb94cd62402bb3ee533a308d715623b2e298041c",
+    "agentbolt": "7bd959266d989c64c0b3094e19c900b5425e2a43c40e7bcac3dda14bca6f3631"
+  },
+  "verified": {
+    "windows-x64": {
+      "projectMarkdownLinksResolved": 129,
+      "checkedExecutableNames": [
+        "agentbolt-daemon.exe",
+        "agentbolt-desk.exe",
+        "agentbolt.exe"
+      ]
+    },
+    "linux-x64": {
+      "projectMarkdownLinksResolved": 129,
+      "checkedExecutableNames": [
+        "agentbolt"
+      ]
+    },
+    "plugin": {
+      "changedFromEvaluatedPlugin": [
+        "README.md"
+      ],
+      "readmeChange": "pinned documentation URLs point to the packaging commit",
+      "projectMarkdownLinksResolved": 0
+    }
+  },
+  "runtimeEvidence": "PACKAGE-1a90dbc.json",
+  "archivedEvidenceSha256": "76c204c5b568c794a49c80577baa42ae146629f681b186474dfe68ed22540139",
+  "documentation": "The README, remaining work, live-client notes and runtime evidence in both platform archives match the packaging commit.",
+  "binaryComparison": "All four executable files are byte-identical to the 1a90dbc archives used for validation."
+}

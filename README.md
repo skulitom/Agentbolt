@@ -24,10 +24,11 @@ verification. [Antigravity setup and limits](docs/ANTIGRAVITY.md).
 ## Known gaps and unfinished work
 
 The Windows and Linux ZIPs include a `release.json` with their exact source revision and executable hashes.
-The unsigned `1a90dbc` package adds opt-in wake for completed Codex chats. The Windows daemon
-changed. The Desk, Windows CLI and Linux CLI match `f707dcc`, which passed the private phone service
-and graphical Antigravity discovery checks. The live Claude and Antigravity CLI conversations used
-`f7f28d7`. [Current package hashes and validation](docs/PACKAGE-1a90dbc.json) · [Earlier package checks](docs/PACKAGE-f707dcc.json).
+The current review archives were packaged from `dd88039`. All four executables match the tested
+`1a90dbc` build byte for byte. That build adds opt-in wake for completed Codex chats. The Desk and
+both CLIs also match `f707dcc`, which passed the private phone service and graphical Antigravity
+discovery checks. The live Claude and Antigravity CLI conversations used `f7f28d7`.
+[Current archive hashes](docs/PACKAGE-dd88039.json) · [Runtime checks](docs/PACKAGE-1a90dbc.json).
 The Windows workspace and shipped Linux CLI pass advisory and license checks. The optional Linux
 desktop build still pulls in three unmaintained accessibility dependencies.
 [Updated archive hashes and evidence](docs/CANDIDATE-f7f28d7.json).
