@@ -3,7 +3,7 @@
 use agentbolt_core::channel::Names;
 use agentbolt_ipc::desk_control::{Op, Prepared, endpoint};
 use agentbolt_ipc::windows_util::{RunningImage, running_images};
-use agentbolt_ipc::{Client, Pipe};
+use agentbolt_ipc::{Client, IpcError, Pipe};
 use anyhow::{Context, bail};
 use std::path::{Path, PathBuf};
 use std::time::{Duration, Instant};
@@ -62,12 +62,27 @@ impl Upgrade {
                 continue;
             }
             let outcome = upgrade.rt.block_on(async {
-                let mut client = Client::connect_to(
-                    &endpoint(names, process.pid),
-                    Pipe::Mcp,
-                    std::slice::from_ref(&process.image),
-                )
-                .await?;
+                // A warm Desk may already be visible in the process table while its control
+                // server is starting. A one-shot activation may also exit without serving it.
+                let control = endpoint(names, process.pid);
+                let started = Instant::now();
+                let mut client = loop {
+                    match Client::connect_to(
+                        &control,
+                        Pipe::Mcp,
+                        std::slice::from_ref(&process.image),
+                    )
+                    .await
+                    {
+                        Err(IpcError::NotRunning(_))
+                            if started.elapsed() < Duration::from_secs(3)
+                                && !process.exited()? =>
+                        {
+                            tokio::time::sleep(Duration::from_millis(50)).await;
+                        }
+                        result => break result?,
+                    }
+                };
                 let response = tokio::time::timeout(
                     Duration::from_secs(35),
                     client.call(&Op::Prepare {
