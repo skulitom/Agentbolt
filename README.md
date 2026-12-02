@@ -29,6 +29,10 @@ The current review archives were packaged from `612a19a`. Windows uninstall now 
 executables by channel, so removing a test installation leaves other channels' files alone.
 With Codex wake enabled, a completed chat retrieved its Desk reply once and retained its project
 and permissions. [Current archive hashes and checks](docs/PACKAGE-612a19a.json).
+In the packaged Desk, mute survived a restart and kept new questions from that agent at the bottom.
+Two other agents received their batch answers only after **Send answers**. A separate real-time check
+confirmed the ten-minute notification cooldown survived a daemon restart. [Inbox and timing checks](docs/PACKAGE-612a19a.json).
+
 The Windows workspace and shipped Linux CLI pass advisory and license checks. The optional Linux
 desktop build still pulls in three unmaintained accessibility dependencies.
 [Updated archive hashes and evidence](docs/CANDIDATE-f7f28d7.json).

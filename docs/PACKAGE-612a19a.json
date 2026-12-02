@@ -343,6 +343,46 @@
           "offscreenCardSkipped": true,
           "receiptSha256": "4c2223ea21f53f34923370b52751622c25580cfbff96d0f19f40eb1330938082"
         }
+      },
+      "inboxAndNotifications": {
+        "nativeInbox": {
+          "runs": 2,
+          "owners": 3,
+          "orderBeforeMute": [
+            "P0",
+            "P1 earlier deadline",
+            "P1 later deadline",
+            "P2"
+          ],
+          "orderAfterMute": [
+            "unmuted P0",
+            "unmuted P2",
+            "muted P1 earlier deadline",
+            "muted P1 later deadline"
+          ],
+          "mutedOwnerRemainedLastAcrossRestartAndNewAsk": true,
+          "duplicateAtCapReturnedOriginalQuestion": true,
+          "fourthDistinctQuestionDeclined": true,
+          "mutedNewAskGeneratedNoNotificationEvent": true,
+          "batchPendingUntilExplicitSubmission": true,
+          "editedAndDefaultChoicesDeliveredToTheirRespectiveOwners": true,
+          "receiptSha256": [
+            "62afc12139294290dc8081d94357fba7999e5cc2dff35c7bf17eed6cc293f7f2",
+            "62afc12139294290dc8081d94357fba7999e5cc2dff35c7bf17eed6cc293f7f2"
+          ]
+        },
+        "elapsedTime": {
+          "observation": "Packaged headless daemon and three native MCP clients on an isolated channel. The daemon planned notifications and retained its event chain across a restart. Windows banner display and sound were outside this fixture.",
+          "unchangedSystemClock": true,
+          "routineQuestionOpenBeforeNotificationEligible": true,
+          "secondsFromTwoHourBoundaryToEvent": 0.056,
+          "sameOwnerSuppressedAtSeconds": 594.001,
+          "moreWaitingInSuppressedUpdate": 2,
+          "sameOwnerNextPopupPlannedAtSeconds": 601.07,
+          "separateOwnerGotIndependentNotification": true,
+          "restartReplayedEarlierEvents": false,
+          "receiptSha256": "75ac588d3515789640db9f5ca51aafd38dc3cdff96275d1d1a7704627521854d"
+        }
       }
     },
     "antigravity": {
@@ -428,6 +468,12 @@
       "twelveToolsWithoutOutputSchema": {
         "windows": "7fc1ef3e0696e8aa26ab22dc6963612f70696a3fdbc6bea83c009decb29b0b64",
         "linux": "7fc1ef3e0696e8aa26ab22dc6963612f70696a3fdbc6bea83c009decb29b0b64"
+      },
+      "hostedWinGetPreflight": {
+        "job": "https://github.com/skulitom/Agentbolt/actions/runs/46965408777/job/143764838310",
+        "environment": "Disposable Windows Server 2025 VM, standard user with separate profile",
+        "clientVersion": "1.11.510",
+        "candidateInstallAttempted": false
       }
     },
     "hostedSourceCi": {

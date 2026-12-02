@@ -123,5 +123,7 @@ dependency lockfile. [GitHub Actions run](https://github.com/skulitom/Agentbolt/
 Scoop 0.6.0 installed, upgraded and uninstalled the Windows app using a local bucket and the actual
 candidate ZIP. It checked the archive hash and the original open question survived the upgrade and
 uninstall. WinGet validated the manifest. The test host has local-manifest installation disabled.
-WinGet installation and public distribution through Scoop, WinGet and the MCP Registry remain open.
+A separate disposable Windows Server 2025 runner launched WinGet 1.11.510 under a standard account.
+Installation of Agentbolt through WinGet and public distribution through Scoop, WinGet and the MCP
+Registry remain open. [Hosted WinGet preflight](https://github.com/skulitom/Agentbolt/actions/runs/46965408777/job/143764838310).
 [Package-manager checks](PACKAGE-612a19a.json).

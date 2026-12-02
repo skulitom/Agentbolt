@@ -148,8 +148,8 @@ queue and approval prompts are removed; Settings → Agent preferences contains 
 and reply delivery. Available friendly names apply immediately without changing access to other chats.
 A 2026-10-23 source audit found that rendering Sessions could bypass its visibility gate. That path
 is removed: discovery and indexing schedule only while Sessions is focused and visible; search-progress
-repaints and animations pause when inactive. Reopening requests fresh metadata. Runtime idle CPU and
-startup timing on this change remain unverified while testing is paused.
+repaints and animations pause when inactive. Reopening requests fresh metadata. The December package averaged
+0.29% of one core at idle. Ten warm reopens displayed the window within 24 ms. [Package measurements](docs/PACKAGE-612a19a.json).
 
 **Current scope (Artem, 2026-10-18): implement the full plan, including M2–M7.** This overrides the older
 handoff's M0/M1 limit and the evidence gate before building the Board. Finish all features before heavy
@@ -331,7 +331,7 @@ covered by live regression fixtures. The follow-up review found no remaining act
    The first attempt exposed different effective registry views between the shell host and background
    app. Running the same installer in the app's context repaired the test registration. Core tests cover
    replay/wrong-option refusal; those were not replayed live. [Evidence](docs/NORMAL-DESKTOP-2026-10-19.json).
-   No synthetic test used `main`. Exact-chat navigation is deferred at Artem's latest request.
+   The current Desk opens the registered notification URL to the intended question. Full Windows navigation from **Open chat** to the intended Claude Desktop or Codex Desktop window remains open. [Current package](docs/PACKAGE-612a19a.json).
 6. **The native remake's scenarios** (`native/verification.md` on the `legacy-native-2026-10-18` tag), run against
    Agentbolt. Mapped in `docs/NATIVE-SCENARIO-AUDIT.md`; fresh GUI checks now pass focus preservation, blank
    required validation, 860 × 620 layout, one restored Desk/draft, exact numeric submission with untouched
@@ -344,9 +344,14 @@ covered by live regression fixtures. The follow-up review found no remaining act
   the former DST calculation no longer controls admission.
 - **Done — blocking threads:** Codex deliveries have two dedicated workers and a bounded queue, with execution-time
   permission checks. Actual active/idle/finished-host delivery checks remain above.
-- **Implemented — batch answering and automatic agent access:** earlier live GUI/MCP fixtures cover edited
-  batches and atomic answers. Automatic access and immediate available names replaced the old approval flow;
-  source regression cases are updated but not run while testing is paused.
+- **Verified on the packaged Windows Desk.** With three newly registered agents, the Inbox sorted questions by
+  priority and then deadline. Muting an agent moved its questions to the bottom and survived a daemon restart.
+  An edited choice and a default choice stayed pending until the user selected **Send answers**, then reached
+  their respective owners. The muted agent's three questions stayed open. [Inbox checks](docs/PACKAGE-612a19a.json).
+- **Notification timing.** After a daemon restart, a routine question became eligible 56 ms after entering its
+  two-hour window. One owner's update at 594.001 seconds requested a silent count update. At 601.070 seconds,
+  its next eligible ask requested a new popup. The event chain recorded the scheduling decisions on a headless
+  channel. Banner and sound checks on this candidate remain open. [Timing evidence](docs/PACKAGE-612a19a.json).
 - **Done — open-Desk upgrade:** the installer prepares every verified installed Desk before replacing
   files, waits for actual old processes and reopens visible windows in their original sessions. Live warm-Desk
   and cross-session tests preserve drafts and exchange MCP requests through an already-open old client.
@@ -359,14 +364,14 @@ covered by live regression fixtures. The follow-up review found no remaining act
   migration verify the account, executable, arguments and working folder; changed task snapshots are refused.
 
 ## Release work
-- **Current packaged review candidate — `753f12d` (2026-10-23):** replaces `85c66d2` with the Sessions
+- **Historical packaged review candidate — `753f12d` (2026-10-23):** replaces `85c66d2` with the Sessions
   visibility-gate repair. Windows, Linux CLI/MCP and Claude-plugin archives are in `target/dist-753f12d`.
   The Desk and both package builds succeeded; archive checksums and binary manifests match. The normal
   app was updated through the supported draft-preserving installer (exit 0); all three installed programs
   match the Windows archive. [Candidate record](docs/CANDIDATE-753f12d.json).
   This normal update does not replace isolated installer/upgrade checks. No test, Clippy, licensing,
   UI fixture, performance or reliability run was started. Idle CPU and reopening targets on this repair
-  still require measurement after testing is resumed. No release was tagged or published.
+  were measured on the December candidate. [Startup and idle results](docs/PACKAGE-612a19a.json).
 - **Previous packaged review candidate — `85c66d2` (2026-10-23):** current Windows, Linux CLI/MCP and
   Claude-plugin archives are in `target/dist-85c66d2`. Both locked release builds completed, and the
   packager recorded source revision and binary hashes. Archive checksums and embedded binary hashes
@@ -387,7 +392,7 @@ covered by live regression fixtures. The follow-up review found no remaining act
   older archives pass installed open-Desk/MCP upgrade, older-schema preservation and clean uninstall in
   Anode on `insttest-186943b533b40` (8.87 seconds), final warm startup/idle checks and normal-session
   silent notification/body/button checks. Remaining live integrations and 72-hour evidence are unverified;
-  testing is paused. Nothing was published.
+  testing was paused at that checkpoint. The December checks are recorded above.
 - **Full local preflight passes (2026-10-19):** Windows workspace tests and Linux core/IPC/daemon/MCP/
   packaging tests pass, with all-target Clippy on both platforms. Current target-specific license policy
   and notice reports pass too. The release workflow now rejects generic notice fallbacks and uncovered
