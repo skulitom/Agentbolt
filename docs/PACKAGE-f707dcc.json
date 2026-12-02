@@ -95,6 +95,17 @@
       "desktopPackage": "OpenAI.Codex 26.1120.6357.0 registers the codex protocol and contains the codex://threads/ route. The destination of an actual Desktop link remains unverified.",
       "localReceiptSha256": "afca9e30c7b08e5f21b15f07e506ce451a2c0644cb6144d827ddc58758668f07"
     },
+    "inboxControls": {
+      "dateUtc": "2026-12-02",
+      "channel": "inbox-7d46718561",
+      "fixture": "Packaged CLI, headless daemon and native Desk in a separate Windows desktop session. All answers and mute changes went through the native Desk.",
+      "automaticAgentName": true,
+      "repeatedAskReturnedOriginalId": true,
+      "oneHourMuteSurvivedDaemonAndDeskRestart": true,
+      "notNeeded": "The original MCP client read a not_needed answer with no selected choice before and after restart.",
+      "unmute": "The second Desk showed Unmute. Clearing the mute and answering a later question recorded Test B and cleared the persisted mute deadline.",
+      "localReceiptSha256": "f4d76bbf26dc31527d66ec47b0349e0fee136d49752691cf55656068ba06a35e"
+    },
     "windowsInstaller": {
       "immediate-1": {
         "passed": 1
