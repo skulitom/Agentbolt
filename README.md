@@ -25,6 +25,11 @@ resume. The visual handoff into Windows Terminal still needs verification. [Anti
 The unsigned Windows, Linux CLI and Claude plugin archives were prepared locally from `1ce409b`.
 The [candidate record](docs/CANDIDATE-1ce409b.json) identifies the files and checksums.
 
+The dependency update in this source addresses the advisories in those archives. The Windows
+workspace and shipped Linux CLI pass RustSec and license checks with the updated lockfile.
+The optional Linux desktop build still pulls in three unmaintained accessibility dependencies.
+Performance, installation and 72-hour evidence below identifies the build it exercised.
+
 | Area | Current implementation and remaining gap |
 |---|---|
 | Chat navigation and replies | Exact-chat links and terminal resume controls are implemented. End-to-end Claude Desktop/Codex navigation and terminal resume still need verification on the current build. Codex wake-up is opt-in; a successful queue command does not prove delivery. Earlier checks found that a finished, unloaded chat did not resume. Answers remain available through durable reads. |

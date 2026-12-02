@@ -21,6 +21,10 @@ earlier runs below are historical. [December candidate evidence and archive hash
 - A separate RustSec advisory scan flagged the locked dependency graph on both release targets.
   This blocks shipping `1ce409b`. The local archives preserve the tested code. Any updated binaries
   need their own package, test and 72-hour evidence.
+- The dependency update passes Windows workspace and Linux CLI advisory and license checks.
+  It also preserves local Antigravity timestamp handling across daylight-saving transitions and
+  Unix executable permissions in archives written on Windows. The wider Linux desktop workspace
+  still reports maintenance advisories for `zbus_names`, `zvariant` and `zvariant_derive`.
 - Antigravity CLI asked a synthetic question. The Desk submitted Test B, and the same CLI conversation
   resumed and retrieved Test B using a dedicated owner. Claude Code completed a ten-minute unanswered
   wait on another channel. Exact visual navigation from the Desk, normal notification behavior, real

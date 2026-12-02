@@ -319,6 +319,7 @@ fn archive(files: &BTreeMap<String, Vec<u8>>, executables: &[&str]) -> Result<Ve
             "archive entries must be safe relative paths"
         );
         let options = SimpleFileOptions::default()
+            .system(zip::System::Unix)
             .compression_method(zip::CompressionMethod::Deflated)
             .last_modified_time(zip::DateTime::default())
             .unix_permissions(if executables.contains(&name.as_str()) {
