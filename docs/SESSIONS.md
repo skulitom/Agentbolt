@@ -74,6 +74,19 @@ The shimmer follows Windows' animation preference. Reduced motion keeps a static
 Running label. Animation requests stop for offscreen cards, unfocused/minimized windows and snapshots
 more than ten seconds old. These statuses do not create Inbox questions or imply approval is needed.
 
+### Windows observations on the release candidate
+
+Codex CLI 0.172.0 created two chats in a disposable profile using a local model fixture. While a resumed
+turn waited for its response, the packaged Desk showed the original title under **Running now**.
+After the turn completed and the CLI exited, both chats appeared under collapsed **Recent chats**.
+A keyword present only in the older chat's assistant reply returned one result. Its snippet and the
+thread ID under **Details** matched that chat. **Open chat** and **Copy resume command** were available.
+
+With Windows animations off, the running label remained visible and the sampled card background
+stayed static across 12 frames in each of three runs. In a separate renderer check, the highlight moved
+across the card in both light and dark themes. Observing the packaged window with Windows animations
+enabled remains open. [Candidate evidence](PACKAGE-612a19a.json).
+
 ## Scope and privacy
 
 This version discovers sessions on this Windows computer: Codex, Claude Code, Code chats hosted by

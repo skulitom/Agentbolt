@@ -18,6 +18,11 @@ about 20–26 ms on repeats. The slowest of five process-cold starts took 574 ms
 624 ms. All ten direct warm reopens showed the window within 24 ms. A real popup, its sound and
 its button still need observation on this build. [Windows evidence](docs/PACKAGE-612a19a.json).
 
+The packaged Sessions page identified a live Codex CLI turn and moved it to collapsed history after exit.
+Searching for a word unique to its saved answer found the original thread ID. The native reduced-motion
+check passed. A packaged-window observation with Windows animations enabled remains open.
+[Session checks](docs/SESSIONS.md#windows-observations-on-the-release-candidate).
+
 The daemon now requests `codex queue --resume` for owners with wake enabled when the installed CLI
 recognizes the option. The permission check runs after capability detection and before sending the
 answer. With `1a90dbc` and Codex 0.172.0, enabling wake in the packaged Desk and answering a completed

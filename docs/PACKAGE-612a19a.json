@@ -272,6 +272,77 @@
             "secondOwnerReceivedDismissalWithoutChoice": true
           }
         ]
+      },
+      "codexSessions": {
+        "client": "codex-cli 0.172.0",
+        "fixture": "The native CLI in a disposable profile generated the conversations using a loopback model. The packaged Desk read that profile on a named channel. The provider held the resumed turn open while the tester observed the native Sessions page.",
+        "originalTitleVisibleWhileHostReportedInProgress": true,
+        "runningCountWhileActive": 1,
+        "runningCountAfterCompletionAndCliExit": 0,
+        "recentChatsCollapsedAfterCompletion": true,
+        "nativeUiMessageSearch": {
+          "twoRealCodexChats": true,
+          "phraseAppearedOnlyInOriginatingAssistantMessage": true,
+          "matchedOriginatingTitleAndMessageSnippet": true,
+          "otherChatAbsent": true,
+          "openChatAvailable": true,
+          "oneSearchResult": true,
+          "detailsContainedExactCodexThreadId": true,
+          "copyResumeCommandAvailable": true
+        },
+        "reducedMotion": {
+          "systemClientAreaAnimation": false,
+          "runningStatusLabelVisible": true,
+          "samplesPerRun": 12,
+          "runs": 3,
+          "sampleRegionPixels": [
+            116,
+            4
+          ],
+          "runningCardBackgroundChanged": false,
+          "staticControlChanged": false
+        },
+        "runs": [
+          {
+            "chats": 2,
+            "messageSearch": true,
+            "matchedThreadId": true,
+            "receiptSha256": "8a9d7106a5aa8ac8830978e9a1742b1d4f422c39320f59f4ed1915515a63289d"
+          },
+          {
+            "chats": 2,
+            "messageSearch": true,
+            "matchedThreadId": false,
+            "receiptSha256": "0156b760e010ec88980bf16987e02affb44d006a706a9b70b91393c733f38a00"
+          },
+          {
+            "chats": 1,
+            "messageSearch": false,
+            "matchedThreadId": false,
+            "receiptSha256": "03d0490ca85650491c0acd28cddd1786f942f2668d87d6f23468428c0dc2c65c"
+          }
+        ],
+        "renderingCheck": {
+          "fixture": "The candidate running_surface function emitted paint commands at fixed egui frame times with motion enabled. This exercised the renderer in isolation. A motion-enabled Windows desktop observation of the packaged Desk is still open.",
+          "sampleTimesSeconds": [
+            1.1,
+            2.5
+          ],
+          "cardWidthPoints": 500,
+          "highlightCenterXPoints": {
+            "light": [
+              90.21,
+              408.53
+            ],
+            "dark": [
+              90.24,
+              408.5
+            ]
+          },
+          "staticModeNoOverlay": true,
+          "offscreenCardSkipped": true,
+          "receiptSha256": "4c2223ea21f53f34923370b52751622c25580cfbff96d0f19f40eb1330938082"
+        }
       }
     },
     "antigravity": {
