@@ -12,8 +12,8 @@ remote machines use your SSH setup. [MIT licensed](LICENSE). The desktop targets
 builds are available from source. macOS support has not been validated.
 
 > **0.2.0 release candidate, 2 December 2026.** The M2–M7 features, session search and automatic agent
-> access are implemented. Windows and Linux packages have passed local checks. The 72-hour run and
-> live-client checks are still open. [Candidate evidence](docs/CANDIDATE-1ce409b.json).
+> access are implemented. The updated Windows and Linux CLI packages passed isolated checks. The
+> 72-hour qualification for these binaries is outstanding. [Candidate evidence](docs/CANDIDATE-f7f28d7.json).
 
 **Google Antigravity** connects to the local Desk over MCP. In an isolated check, an Antigravity CLI
 conversation asked a question. After the Desk submitted an answer, resuming the exact conversation
@@ -22,13 +22,10 @@ resume. The visual handoff into Windows Terminal still needs verification. [Anti
 
 ## Known gaps and unfinished work
 
-The unsigned Windows, Linux CLI and Claude plugin archives were prepared locally from `1ce409b`.
-The [candidate record](docs/CANDIDATE-1ce409b.json) identifies the files and checksums.
-
-The dependency update in this source addresses the advisories in those archives. The Windows
-workspace and shipped Linux CLI pass RustSec and license checks with the updated lockfile.
-The optional Linux desktop build still pulls in three unmaintained accessibility dependencies.
-Performance, installation and 72-hour evidence below identifies the build it exercised.
+The unsigned Windows, Linux CLI and Claude plugin archives were prepared locally from `f7f28d7`.
+The Windows workspace and shipped Linux CLI pass advisory and license checks. The optional Linux
+desktop build still pulls in three unmaintained accessibility dependencies.
+[Updated archive hashes and evidence](docs/CANDIDATE-f7f28d7.json).
 
 | Area | Current implementation and remaining gap |
 |---|---|
@@ -45,14 +42,12 @@ Performance, installation and 72-hour evidence below identifies the build it exe
 Windows workspace tests, Linux core/CLI/IPC/daemon tests, all-target Clippy on those packages and both
 target license checks passed. The packaged Windows app passed installation, upgrade, rollback, draft
 preservation, scheduler migration, crash recovery and uninstall checks. Across five isolated opens each,
-the window appeared in 241–280 ms cold and 13–16 ms warm. The Inbox was ready within 308 ms cold and
-58 ms warm. The hidden app averaged 0.32% of one core over ten minutes.
+the window appeared in 246–283 ms cold and 13–16 ms warm. The Inbox was ready within 310 ms cold and
+58 ms warm. The hidden app averaged 0.38% of one core over ten minutes.
 
-- **Dependency advisories block release of these archives.** RustSec flags the pinned SQLite and TLS
-  dependencies, as well as other packages in the workspace. The license check passed separately. A
-  dependency update requires fresh packages and validation. [SQLite advisory](https://rustsec.org/advisories/RUSTSEC-2026-0459.html) · [TLS advisory](https://rustsec.org/advisories/RUSTSEC-2026-0382.html).
-- **Reliability is still under observation.** The uninterrupted 72-hour check started on 2 December at
-  12:40 UTC. It can first qualify on 5 December at 12:41 UTC.
+- **Reliability is still open for this build.** The observation started on 2 December at 12:40 UTC
+  uses the earlier `1ce409b` binaries. That revision has outstanding dependency advisories. The
+  updated binaries require their own uninterrupted 72-hour observation. [Earlier record](docs/CANDIDATE-1ce409b.json).
 - Silent toast appearance, button activation and exact destination windows still need current-build
   verification on a desktop that supports them. The full candidate security review is also outstanding.
 - Windows code signing is deferred beyond 0.2. The archives are local. Hosted release execution,

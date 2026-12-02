@@ -7,8 +7,8 @@ coverage and outstanding checks. Earlier [release evidence](PRODUCTION-READINESS
 Isolated validation resumed on 2 December 2026 after the October pause. The current Windows and Linux
 builds include the later UX, local session search, automatic agent access and Google Antigravity
 integration. The current candidate passed platform tests, license and notice checks, local package
-validation, isolated installer checks and cold and warm Desk latency targets. The 72-hour reliability
-observation is in progress. [Candidate hashes, measurements and remaining checks](CANDIDATE-1ce409b.json).
+validation, isolated installer checks and cold and warm Desk latency targets. The current dependency
+update needs its own 72-hour reliability observation. [Candidate hashes, measurements and remaining checks](CANDIDATE-f7f28d7.json).
 
 Antigravity can register Agentbolt through its local MCP configuration. **Sessions → Antigravity**
 searches CLI-listed chats by title or conversation ID and offers terminal resume. The CLI reports

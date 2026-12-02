@@ -55,4 +55,4 @@ The tester chose **Test B** in the native Desk. The active CLI conversation then
 conversation by ID retrieved the exact saved choice after the first CLI process had exited.
 Opening Windows Terminal by clicking the Desk action and working inside the Antigravity App or IDE
 still need end-to-end checks.
-[Candidate evidence](CANDIDATE-1ce409b.json) · [Google's conversation commands](https://antigravity.google/docs/cli/conversations).
+[Candidate evidence](CANDIDATE-f7f28d7.json) · [Google's conversation commands](https://antigravity.google/docs/cli/conversations).

@@ -3,8 +3,12 @@
 The design and milestones are in Compass's `work/2026-10-18-agentbolt/PLAN.md` (v4). 0.1 was M0 plus most of M1.
 The current 0.2 source includes M2–M7 and the later UX work. This list tracks what remains before production readiness.
 
-**2 December 2026 — isolated release validation resumed.** The current packaged application is
-`1ce409b`. The normal Windows installation is on the Antigravity integration commit `cf4e258`.
+**2 December 2026 — isolated release validation resumed.** The dependency-updated packages are
+`f7f28d7`. Live Antigravity reply and CLI resume, Claude's full wait, Board recovery, installer,
+idle CPU and startup checks passed. This build needs its own 72-hour observation.
+[Updated candidate evidence](docs/CANDIDATE-f7f28d7.json).
+
+The earlier December package is `1ce409b`. The normal Windows installation is on the Antigravity integration commit `cf4e258`.
 The later code changes resolve lint findings in icon generation and search. The October pause and
 earlier runs below are historical. [December candidate evidence and archive hashes](docs/CANDIDATE-1ce409b.json).
 
