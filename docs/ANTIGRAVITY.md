@@ -53,6 +53,11 @@ Antigravity CLI 1.5.22 asked a question using the standard registration above on
 The tester chose **Test B** in the native Desk. The active CLI conversation then read **Test B** through
 `desk_answers`. A second check used a dedicated owner across two MCP processes. Resuming that
 conversation by ID retrieved the exact saved choice after the first CLI process had exited.
-Opening Windows Terminal by clicking the Desk action and working inside the Antigravity App or IDE
-still need end-to-end checks.
+In a fresh CLI 1.5.22 conversation, the CLI listed the exact ID while **Open chat** on the question
+was disabled. If that happens, use **Sessions → Antigravity** in your normal Desk to find the chat.
+Named test channels skip the Antigravity conversation list to keep ordinary chats out of test fixtures.
+
+A separate Windows Terminal launch passed the exact conversation ID to Antigravity. Google's first-run
+terms and data-use prompt appeared before the transcript. The Desk-to-Terminal click and the Antigravity
+App and IDE still need end-to-end verification.
 [Candidate evidence](CANDIDATE-f7f28d7.json) · [Google's conversation commands](https://antigravity.google/docs/cli/conversations).

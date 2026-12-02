@@ -29,7 +29,7 @@ desktop build still pulls in three unmaintained accessibility dependencies.
 
 | Area | Current implementation and remaining gap |
 |---|---|
-| Chat navigation and replies | Exact-chat links and terminal resume controls are implemented. End-to-end Claude Desktop/Codex navigation and terminal resume still need verification on the current build. Codex wake-up is opt-in; a successful queue command does not prove delivery. Earlier checks found that a finished, unloaded chat did not resume. Answers remain available through durable reads. |
+| Chat navigation and replies | In the packaged Desk, **Resume in a terminal** reopened the exact Claude Code conversation in its original project folder. Claude Desktop and Codex destination windows still need verification. Codex wake-up is opt-in. An earlier check found that a finished, unloaded chat did not resume. Agents can still read saved answers. |
 | Claude delivery (M2) | Claude Code completed a ten-minute unanswered wait. Host background behavior, Claude Desktop use and the live dispatcher workflow remain unverified or undeployed. |
 | Activity and adoption (M3) | Baseline and 14-day reporting are implemented. A real baseline, observation period and maintainer verdict have not been completed. No adoption or productivity benefit has been established. |
 | Working-copy holds (M4) | Allowlisted Git scans, advisory holds and PR/merge checks are implemented. Real repository/workflow rollout and Windows junction/permission cases remain open. Missing or stale scans mean unknown, never clearance to merge. |

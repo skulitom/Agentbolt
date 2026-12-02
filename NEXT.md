@@ -31,8 +31,11 @@ earlier runs below are historical. [December candidate evidence and archive hash
   still reports maintenance advisories for `zbus_names`, `zvariant` and `zvariant_derive`.
 - Antigravity CLI asked a synthetic question. The Desk submitted Test B, and the same CLI conversation
   resumed and retrieved Test B using a dedicated owner. Claude Code completed a ten-minute unanswered
-  wait on another channel. Exact visual navigation from the Desk, normal notification behavior, real
-  remote/phone deployments and adoption evidence remain open.
+  wait on another channel. The packaged Desk also reopened the exact Claude Code chat in Windows
+  Terminal. The resumed process used the registered project path, including spaces and an accented
+  character. Its visible transcript contained the original fixture marker. Exact Claude Desktop
+  and Codex navigation, Antigravity Sessions-to-Terminal handoff, normal notification behavior,
+  real remote/phone deployments and adoption evidence remain open.
 
 **Public intermediate source snapshot (2026-10-23):** Artem requested publication on the public
 `skulitom/Agentbolt` repository under MIT, with the gaps stated in the [README](README.md).

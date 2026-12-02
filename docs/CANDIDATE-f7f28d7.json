@@ -65,10 +65,20 @@
     "antigravity": {
       "version": "1.5.22",
       "standardRegistration": "The CLI asked a synthetic question and read Test B after the native Desk submitted it.",
-      "resume": "A separate fixture bound a dedicated owner. The second CLI invocation resumed the same conversation ID and recovered Test B."
+      "resume": "A separate fixture bound a dedicated owner. The second CLI invocation resumed the same conversation ID and recovered Test B.",
+      "questionNavigation": "The CLI listed the synthetic conversation by UUID. Its actual MCP question showed a process-scoped identity and disabled Open chat. Named test channels skip Antigravity inventory.",
+      "directTerminalCommand": "An independent Windows Terminal command started Antigravity with the exact UUID. The isolated interactive profile reached Google's first-run terms and data-use prompt. The transcript was not observed and the Desk-to-Terminal handoff remains unverified."
     },
     "claude": {
       "version": "2.1.333",
+      "terminalResume": {
+        "source": "Resume in a terminal on a persistent Claude Code question in the native packaged Desk",
+        "terminal": "Microsoft Windows Terminal portable 1.25.3131.0, standard-user profile, isolated Windows desktop",
+        "matchedHostSessionId": true,
+        "matchedRegisteredWorkingDirectory": true,
+        "workingDirectoryIncludedSpacesAndUnicode": true,
+        "originalChatMarkerVisibleInTerminal": true
+      },
       "unansweredForegroundWaitSeconds": 600.0,
       "pendingQuestions": 1,
       "answers": 0,
@@ -126,7 +136,7 @@
   },
   "remaining": [
     "A new uninterrupted 72-hour check on this exact revision. The earlier fixture uses 1ce409b.",
-    "Visual handoff into the exact destination window from the Desk and live Antigravity App/IDE checks.",
+    "Exact Claude Desktop and Codex destination windows, Antigravity Sessions-to-Terminal handoff and live Antigravity App/IDE checks.",
     "Native Windows toast appearance, silence and buttons on a supported desktop.",
     "Real phone and second-machine deployment.",
     "Claude background transition, live workflow rollout, longer-term adoption and broader accessibility/security review."
