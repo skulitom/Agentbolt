@@ -323,7 +323,7 @@
           }
         ],
         "renderingCheck": {
-          "fixture": "The candidate running_surface function emitted paint commands at fixed egui frame times with motion enabled. This exercised the renderer in isolation. A motion-enabled Windows desktop observation of the packaged Desk is still open.",
+          "fixture": "The candidate running_surface function emitted paint commands at fixed egui frame times with motion enabled.",
           "sampleTimesSeconds": [
             1.1,
             2.5
@@ -342,6 +342,32 @@
           "staticModeNoOverlay": true,
           "offscreenCardSkipped": true,
           "receiptSha256": "4c2223ea21f53f34923370b52751622c25580cfbff96d0f19f40eb1330938082"
+        },
+        "motionEnabled": {
+          "fixture": "Codex CLI used two disposable profiles in the same child Windows session. In each run a loopback model held a turn open. The observer sampled pixels from the foreground packaged Desk during the turn and again after the CLI exited and the tester expanded Recent chats.",
+          "profileScope": "Animation was enabled temporarily in the child Windows session without writing the user profile. The console session reported enabled before, during and after each run. The child session returned to its original reduced-motion setting.",
+          "samplesPerStatePerRun": 12,
+          "regionPixels": [
+            116,
+            4
+          ],
+          "delayBetweenCapturesMilliseconds": 300,
+          "observations": [
+            {
+              "distinctRunningCardFrames": 5,
+              "distinctCompletedCardFrames": 1,
+              "distinctHeadingFramesInEachState": 1,
+              "receipt": "evidence/session-animation-1.json",
+              "receiptSha256": "825ca5eaa96760e1833355f05930a9bd8af513ba25c8895a496a92c99187f06c"
+            },
+            {
+              "distinctRunningCardFrames": 6,
+              "distinctCompletedCardFrames": 1,
+              "distinctHeadingFramesInEachState": 1,
+              "receipt": "evidence/session-animation-2.json",
+              "receiptSha256": "a113a648ab964e4e6d99bbb0498bbf8eea8575d624c81b46f9d806955374e277"
+            }
+          ]
         }
       },
       "inboxAndNotifications": {

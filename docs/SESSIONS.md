@@ -82,10 +82,12 @@ After the turn completed and the CLI exited, both chats appeared under collapsed
 A keyword present only in the older chat's assistant reply returned one result. Its snippet and the
 thread ID under **Details** matched that chat. **Open chat** and **Copy resume command** were available.
 
-With Windows animations off, the running label remained visible and the sampled card background
-stayed static across 12 frames in each of three runs. In a separate renderer check, the highlight moved
-across the card in both light and dark themes. Observing the packaged window with Windows animations
-enabled remains open. [Candidate evidence](PACKAGE-612a19a.json).
+With Windows animations enabled, the running card’s background changed in both packaged Desk checks.
+We sampled the card and its section heading 12 times per check. The heading stayed still.
+After the turn ended, we expanded **Recent chats** and sampled the same card again. Its background
+stayed still in all 12 frames of both checks. With reduced motion enabled, the running card kept
+its **Running** label and stayed still across 12 frames in each of three earlier checks.
+A separate renderer check covered both light and dark themes. [Candidate evidence](PACKAGE-612a19a.json).
 
 ## Scope and privacy
 

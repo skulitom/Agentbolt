@@ -27,8 +27,9 @@ new Inbox row was still absent after six seconds. On a repeat run the new row ap
 of the observer detecting focus. [Installed launch checks](docs/PACKAGE-612a19a.json).
 
 The packaged Sessions page identified a live Codex CLI turn and moved it to collapsed history after exit.
-Searching for a word unique to its saved answer found the original thread ID. The native reduced-motion
-check passed. A packaged-window observation with Windows animations enabled remains open.
+Searching for a word unique to its saved answer found the original thread ID. With Windows animations
+enabled, the running card’s background animated and the same card stayed still in expanded history. With reduced motion
+enabled, the running card stayed still and retained its **Running** label.
 [Session checks](docs/SESSIONS.md#windows-observations-on-the-release-candidate).
 
 In the packaged Inbox, NVDA 2026.3.2 reported the selected question as pressed and the other as
