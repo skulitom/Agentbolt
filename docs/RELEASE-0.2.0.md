@@ -5,10 +5,11 @@ progress. This candidate has not been tagged or published. See [NEXT.md](../NEXT
 [feature inventory](FEATURE-INVENTORY.md) and [expanded validation](EXPANDED-VALIDATION.md) for current
 coverage and outstanding checks. Earlier [release evidence](PRODUCTION-READINESS.md) describes older code.
 
-With wake enabled in the Desk, the `1a90dbc` Windows daemon resumed a completed Codex chat on
+With wake enabled in the Desk, the `336a3e4` Windows daemon resumed a completed Codex chat on
 CLI 0.172.0. That chat retrieved its answer in its original working directory with its original
 sandbox and approval settings. All five process-cold launches met the 300 ms window and one-second
-Inbox targets. The 72-hour run on these binaries is still outstanding. [Release measurements](PACKAGE-1a90dbc.json).
+Inbox targets. This daemon resolves Codex from fully qualified installation directories. The 72-hour
+run on these binaries is still outstanding. [Release measurements](PACKAGE-336a3e4.json).
 
 Isolated validation resumed on 2 December 2026 after the October pause. The current Windows and Linux
 builds include the later UX, local session search, automatic agent access and Google Antigravity

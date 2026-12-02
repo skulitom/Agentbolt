@@ -1,0 +1,246 @@
+{
+  "packagingRevision": "336a3e408013b5c6a88d5317cb269f0320ab8124",
+  "runtimeEvidenceRevision": "336a3e408013b5c6a88d5317cb269f0320ab8124",
+  "artifacts": {
+    "windows-x64/SHA256SUMS": {
+      "bytes": 460,
+      "sha256": "99173e96350cffa424d013f952b85ffd098b5e31d926cb797a3deb7fc53e3328"
+    },
+    "windows-x64/agentbolt-0.2.0-claude-plugin.zip": {
+      "bytes": 20421,
+      "sha256": "b76ddcc6b04d3d239ef6a3cb6428b798eaab09af14ea74b56696f68eadd860f6"
+    },
+    "windows-x64/agentbolt-0.2.0-windows-x64.zip": {
+      "bytes": 11179118,
+      "sha256": "546da1c145b541b8a9f2f90c6006210a74fc566fb64e5456f474c846dcd45bf3"
+    },
+    "windows-x64/scoop/agentbolt.json": {
+      "bytes": 1317,
+      "sha256": "1b0864913d757e5ee5106fe2514d7d584ff4d18c9baef57e45ca34b4388143d2"
+    },
+    "windows-x64/server.json": {
+      "bytes": 459,
+      "sha256": "0d04c2b66bd6cf3b1aa1215794095b8361d37f9c404e489ac6802daabee69195"
+    },
+    "windows-x64/winget/Skulitom.Agentbolt.yaml": {
+      "bytes": 1655,
+      "sha256": "0b149cf602cd5ad302f73e293911f11dd18e59fa8956cc03907e91fb243d74e0"
+    },
+    "linux-x64/SHA256SUMS": {
+      "bytes": 174,
+      "sha256": "1af8e5ec73b9e61d22facf2a115d36bef1e834b18ee0f6d2da69ac222060f994"
+    },
+    "linux-x64/agentbolt-0.2.0-linux-x64.zip": {
+      "bytes": 1791191,
+      "sha256": "07ddb554db59b9f9d590847ecb7048f192d27e024cc981a2d3aeb560e878c2f2"
+    },
+    "linux-x64/server.json": {
+      "bytes": 459,
+      "sha256": "0d04c2b66bd6cf3b1aa1215794095b8361d37f9c404e489ac6802daabee69195"
+    }
+  },
+  "binarySha256": {
+    "agentbolt-daemon.exe": "fa2a7258fd1059f654f4b2eaeefd58fcd283f43f3b71388eb24a16bdb1140bd2",
+    "agentbolt-desk.exe": "76c3c772868e6693d92bbc197e8600790f1eb88eecffac8964306dfee42000f3",
+    "agentbolt.exe": "2fd2d8364ee1c88a4dd662c9bb94cd62402bb3ee533a308d715623b2e298041c",
+    "agentbolt": "7bd959266d989c64c0b3094e19c900b5425e2a43c40e7bcac3dda14bca6f3631"
+  },
+  "verified": {
+    "windows-x64": {
+      "projectMarkdownLinksResolved": 138,
+      "checkedExecutableNames": [
+        "agentbolt-daemon.exe",
+        "agentbolt-desk.exe",
+        "agentbolt.exe"
+      ]
+    },
+    "linux-x64": {
+      "projectMarkdownLinksResolved": 138,
+      "checkedExecutableNames": [
+        "agentbolt"
+      ]
+    },
+    "plugin": {
+      "changedFromEvaluatedPlugin": [
+        "README.md"
+      ],
+      "readmeChange": "pinned documentation URLs point to the packaging commit",
+      "projectMarkdownLinksResolved": 0
+    }
+  },
+  "validation": {
+    "dateUtc": "2026-12-02",
+    "byteIdenticalToDd88039": [
+      "agentbolt",
+      "agentbolt-desk.exe",
+      "agentbolt.exe"
+    ],
+    "codexExecutableDiscovery": "Only fully qualified PATH directories are searched for either a native binary or the Windows npm layout. This makes selection independent of the daemon's launch folder.",
+    "localChecks": {
+      "windows": {
+        "passed": 255,
+        "ignored": 10,
+        "testLogSha256": "e876e42a634e2ca064e35a26f988f50e11c845a06a506a41457099d18c5ae426",
+        "clippyLogSha256": "3489184c03deafa0b2974a63a359e3503c48e2e6f73193471c0229e75fbe837c",
+        "policyLogSha256": "f3c9444d612dd7e52ac01a9cb34c86c58bb0035a5f5ba9de3e659b81f884ef1d"
+      },
+      "linux": {
+        "passed": 204,
+        "ignored": 1,
+        "testLogSha256": "7bf3da2f72b195f24380b3ff5828f1c4233950cc4088bd5b8df521dbd937cd1c",
+        "clippyLogSha256": "052570a7cc1bcd2a70e4fd36b168546fd97973dac8d6ac097c09966d9476d566",
+        "policyLogSha256": "70fdc5c53588470f2d5bf1ce94eb5b175388b5e0bb438012234c2b011fe7d79b"
+      }
+    },
+    "hostedSourceCi": {
+      "url": "https://github.com/skulitom/Agentbolt/actions/runs/46941017761",
+      "windows": "success",
+      "linux": "success",
+      "licenses": "success"
+    },
+    "packagedChecks": [
+      "WinGet manifest validation",
+      "Strict Claude Code plugin validation with advisory about the README marketplace install line",
+      "Both packaged CLIs exposed all 12 tools with no outputSchema on the 2025-06-18 and 2026-07-28 protocols"
+    ],
+    "codexWake": {
+      "host": "codex-cli 0.172.0",
+      "model": "deterministic loopback Responses provider",
+      "channel": "codex-wake-ba3159cf2f23",
+      "nativeDeskEnabledWakeAndSubmittedChoice": true,
+      "newTurnReadOriginalAskIdAndChoice": true,
+      "intendedAnswerReceipts": 1,
+      "comparisonChatReceipts": 0,
+      "context": {
+        "approval": "never",
+        "sandbox": {
+          "type": "read-only"
+        },
+        "originalFolder": true
+      },
+      "daemonRecordedQueueAcceptanceAsUnconfirmed": true,
+      "receiptSha256": "a9d581ba04bedd81b3d03bd3bea2a24860350e02ba59035af020026ee559d931"
+    },
+    "antigravity": {
+      "cliVersion": "1.5.22",
+      "setup": {
+        "printedPowerShellCommands": "Add, add again and remove preserved a separate global registration. The executable path contained spaces and an accented character.",
+        "cliListDisplayedWorkspaceOnlyEntry": false,
+        "receiptSha256": "8131a0820658f352ed4c58a1dfe4fbb3609e0cc6c9c098556df533e600f98d71"
+      },
+      "separateGlobalAndWorkspaceRegistrations": {
+        "cli": {
+          "exitCode": 0,
+          "toolCounts": {
+            "global": 12,
+            "project": 12
+          },
+          "registrations": {
+            "global": true,
+            "project": true
+          },
+          "receiptSha256": "bc41803ba5dba910d55f68a93694c40742b1e438ee56a3810bede576b80ff6df"
+        },
+        "acp": {
+          "sessionCreated": true,
+          "toolCounts": {
+            "global": 0,
+            "project": 0
+          },
+          "activeAtObservation": true,
+          "observationSeconds": 28.58,
+          "temporaryProfileRemoved": true,
+          "receiptSha256": "8b89d47ebadaa304767f8a73935e6d996d97ebeb5a69661baf9cc462fca8230f"
+        },
+        "app": {
+          "toolCounts": {
+            "global": 12,
+            "project": 0
+          },
+          "activeAtObservation": true,
+          "observationSeconds": 3.61,
+          "temporaryProfileRemoved": true,
+          "receiptSha256": "be31b7fcc911a9f87f10ee5ecdfa8843aba45a1b6f5e130f9dcf883f0b6b8e1f",
+          "workspaceTrustClicked": false,
+          "seatReceiptSha256": "ecd2a969f8155722b814086c7cf775f1f7028aadc00b19128bf5d9218f52026f"
+        },
+        "ide": {
+          "toolCounts": {
+            "global": 12,
+            "project": 0
+          },
+          "activeAtObservation": true,
+          "observationSeconds": 65.16,
+          "temporaryProfileRemoved": true,
+          "receiptSha256": "dac0147a33464d2f20a37318b028c59ba687aff831141f35268ce673958fe480",
+          "workspaceTrustClicked": true,
+          "seatReceiptSha256": "d56acf8d00994c661958490468797c2c6323cab1565c52b025a6799bc40b1f1a"
+        }
+      },
+      "appVersion": "2.35.1",
+      "ideVersion": "2.8.0"
+    },
+    "nativeWindows": {
+      "installer": "Three isolated installer scenarios passed, including migration, open-client upgrade, draft preservation, file rollback, crash recovery and removal.",
+      "processColdWithOsCachesRetained": [
+        {
+          "windowMs": 293.507,
+          "inboxMs": 318.634
+        },
+        {
+          "windowMs": 265.626,
+          "inboxMs": 288.529
+        },
+        {
+          "windowMs": 249.187,
+          "inboxMs": 275.067
+        },
+        {
+          "windowMs": 256.7,
+          "inboxMs": 282.628
+        },
+        {
+          "windowMs": 267.565,
+          "inboxMs": 284.438
+        }
+      ],
+      "warm": [
+        {
+          "windowMs": 18.258,
+          "inboxMs": 41.608
+        },
+        {
+          "windowMs": 16.48,
+          "inboxMs": 50.717
+        },
+        {
+          "windowMs": 16.385,
+          "inboxMs": 54.533
+        },
+        {
+          "windowMs": 17.423,
+          "inboxMs": 34.142
+        },
+        {
+          "windowMs": 14.152,
+          "inboxMs": 52.144
+        }
+      ],
+      "idleSeconds": 600.196,
+      "idlePercentOfOneCore": 0.34884,
+      "upgradeLogSha256": "e87b32cf26421c7f5beaeae5a9084565d196c80e15270fe6bd1369b11f864ad9",
+      "coldLogSha256": "52c7de38865587ac0cf03a0661d60bcb7d2ddb70c3d5d222b08bc79cb7a36020",
+      "warmLogSha256": "73edddcf88a752f7d9a02d3eaf5480dc2b0e0826a400e224ab425f4546dd2248",
+      "encryptedSshLoopback": {
+        "checked": "The hashed Windows release CLI and daemon passed the OpenSSH fixture using local ephemeral keys. The test exercised remote origin labels, saved answers, reconnect behavior and bounded concurrent requests.",
+        "logSha256": "58eeb57561af66a6cd539cee7d3ad0959188170c2eb3db4ef15d82aea6d4201d"
+      }
+    }
+  },
+  "remaining": [
+    "72 uninterrupted hours on these executables; the 1ce409b run has its own evidence.",
+    "Desktop notification actions on a supported desktop and full Windows handoff to Claude Desktop and Codex Desktop.",
+    "Antigravity asks from the graphical hosts and visible resume into the intended Windows Terminal transcript.",
+    "Real handset/public TLS, a second physical computer, live workflow adoption, broader accessibility and independent final security review."
+  ]
+}

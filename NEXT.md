@@ -3,17 +3,23 @@
 The design and milestones are in Compass's `work/2026-10-18-agentbolt/PLAN.md` (v4). 0.1 was M0 plus most of M1.
 The current 0.2 source includes M2–M7 and the later UX work. This list tracks what remains before production readiness.
 
+**Current review build, `336a3e4`.** The Codex delivery worker searches fully qualified PATH directories
+for standalone and npm installations. Its packaged daemon woke the intended completed Codex chat
+after an answer in the native Desk. The chat read its exact saved choice with its original working
+folder and permissions. Windows and Linux validation passed. The current binaries still need their
+own uninterrupted 72 hours. [Package and release checks](docs/PACKAGE-336a3e4.json).
+
 The daemon now requests `codex queue --resume` for owners with wake enabled when the installed CLI
 recognizes the option. The permission check runs after capability detection and before sending the
 answer. With `1a90dbc` and Codex 0.172.0, enabling wake in the packaged Desk and answering a completed
 chat started its next turn with the original project directory, sandbox and approval policy. It
 retrieved the exact reply. An idle chat held by another app server picked up its message by the
 11.5-second observation. CLI 0.160.0 uses the plain queue fallback. Queue acceptance leaves the answer available for
-checkpoint reads. [Host observations](docs/LIVE-CLIENT-CHECKS.md#opt-in-codex-wake-on-01720) · [Current package](docs/PACKAGE-1a90dbc.json).
+checkpoint reads. [Host observations](docs/LIVE-CLIENT-CHECKS.md#opt-in-codex-wake-on-01720) · [Earlier package](docs/PACKAGE-1a90dbc.json).
 
 **2 December 2026 — Codex chat recovery.** On `f707dcc`, a fresh Codex CLI process resumed the
 older of two synthetic chats and retrieved the exact saved Desk reply. The other chat's checkpoint was
-empty. On the current `1a90dbc` binaries, **Copy resume command** from the original Inbox question
+empty. On the `1a90dbc` binaries, **Copy resume command** from the original Inbox question
 put that chat's exact resume command on the Windows clipboard. The interactive CLI displayed the
 original transcript and Desk answer when launched with the copied arguments. The installed Codex
 desktop app also displayed the intended conversation in two separate profiles when launched with its
@@ -21,9 +27,10 @@ registered protocol arguments. [Desktop observations](docs/LIVE-CLIENT-CHECKS.md
 The remaining navigation check is the visible destination after clicking **Open chat** in the Desk for Codex Desktop
 and Claude Desktop. [Codex setup and observations](docs/LIVE-CLIENT-CHECKS.md#packaged-codex-cli-checks-2-december-2026).
 
-Antigravity App 2.35.1 and IDE 2.8.0 each discovered and cached all 12 tools from the `f707dcc` Windows
-package in an isolated profile. Asking from either graphical client and visually confirming the Desk
-resume destination remain open. [Verified Antigravity behavior](docs/ANTIGRAVITY.md#verified-on-windows).
+Antigravity App 2.35.1 and IDE 2.8.0 each discovered all 12 tools from the global entry on
+`336a3e4`. A CLI chat registered through both global and project-only entries. The graphical IDE's
+project-only entry, asks from either graphical client and the visible Desk resume destination
+remain unverified. [Antigravity setup and host checks](docs/ANTIGRAVITY.md#verified-on-windows).
 
 **2 December 2026 — phone reply recovery.** A private ntfy service replayed two taps made in the same
 second while the PC daemon was offline. The packaged Desk recorded one answer for an open question

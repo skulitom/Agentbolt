@@ -28,9 +28,12 @@ with your actual installed path.
 }
 ```
 
-The standard global file is `~/.gemini/config/mcp_config.json`. For project-only setup, use
-`.agents/mcp_config.json` in the workspace. For an isolated Agentbolt channel,
-`agentbolt clients --channel NAME` prints the matching registration and removal commands.
+The global file, `~/.gemini/config/mcp_config.json`, worked in the CLI, App and IDE. For a
+project-only CLI setup, use `.agents/mcp_config.json` in the workspace. In CLI 1.5.22,
+`agy mcp list` showed the global entry only. A chat started in the workspace connected to both
+entries and registered with the Desk through each one.
+For an isolated Agentbolt channel, `agentbolt clients --channel NAME` prints the matching
+registration and removal commands.
 [Google's MCP configuration guide](https://antigravity.google/docs/mcp).
 
 ## Find a chat or pick up a reply
@@ -50,6 +53,11 @@ The standard global file is `~/.gemini/config/mcp_config.json`. For project-only
 
 ## Verified on Windows
 
+The PowerShell commands printed by the packaged `336a3e4` CLI added and removed a global
+Antigravity registration in a fresh profile. The executable path contained spaces and an accented
+character. Running the add command twice kept one entry, and removal preserved an unrelated server.
+[Package and host checks](PACKAGE-336a3e4.json).
+
 Antigravity CLI 1.5.22 asked a question using the standard registration above on a throwaway channel.
 The tester chose **Test B** in the native Desk. The active CLI conversation then read **Test B** through
 `desk_answers`. A second check used a dedicated owner across two MCP processes. Resuming that
@@ -65,6 +73,12 @@ files and was marked trusted. The same synthetic server entry was present at bot
 locations, so this check establishes client discovery without identifying which file took precedence.
 An ask and reply initiated from each graphical client still need verification.
 [Packaged-client evidence](PACKAGE-f707dcc.json).
+
+On `336a3e4`, the global and project files used different server names. The App discovered all 12
+tools from the global entry during onboarding. In the IDE, the tester trusted the fixture
+workspace, and the global entry returned all 12 tools. Project-entry discovery in the IDE
+was still unobserved after 65 seconds. The CLI registered through both entries. Use the global
+entry for the verified graphical setup. [Configuration checks](PACKAGE-336a3e4.json).
 
 A separate Windows Terminal launch passed the exact conversation ID to Antigravity. Google's first-run
 terms and data-use prompt appeared before the transcript. Opening the intended transcript through
