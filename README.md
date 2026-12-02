@@ -95,8 +95,9 @@ agent ──stdio──► agentbolt mcp ──user-only pipe──► agentbolt
   Names cannot claim another agent's answers or enable relay/wake permissions. To share an existing identity
   across sessions, configure `agentbolt mcp --owner NAME` in the host. An unconfigured process without a host
   session ID gets a new identity when it restarts.
-- **Codex delivery:** waking a chat is opt-in per owner. A queue command succeeding does not prove that
-  a chat resumed, so its answer remains in normal `desk_answers` and `desk_register` checkpoint reads.
+- **Codex delivery:** waking a chat is opt-in per owner. Agentbolt requests a resume when the local
+  CLI supports `codex queue --resume`. Older CLIs receive a plain queue request. A queue command can
+  succeed while the chat stays idle, so the answer remains in `desk_answers` and `desk_register` checkpoint reads.
   Repeated reads return the same answer ID; agents should avoid acting twice on the same answer.
 - **Question history:** answered and withdrawn questions keep their evidence, answer notes, delivery history
   and Open chat, including when the Inbox is empty.

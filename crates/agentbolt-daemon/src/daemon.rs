@@ -423,6 +423,9 @@ fn show_toast(
 }
 
 pub fn deliver_to_codex(shared: &Shared, ask_id: &str, thread: &str, text: &str) {
+    let exe = codex::find();
+    let resume = exe.as_ref().is_some_and(codex::supports_resume);
+    // The probe carries no chat data. Check permission immediately before the actual delivery.
     if !shared.svc.codex_delivery_allowed(ask_id, thread) {
         let _ = shared.svc.record_delivery(
             ask_id,
@@ -432,18 +435,19 @@ pub fn deliver_to_codex(shared: &Shared, ask_id: &str, thread: &str, text: &str)
         );
         return;
     }
-    deliver_with(shared, codex::find(), ask_id, thread, text);
+    deliver_with(shared, exe, resume, ask_id, thread, text);
 }
 
 fn deliver_with(
     shared: &Shared,
     exe: Option<codex::CodexExe>,
+    resume: bool,
     ask_id: &str,
     thread: &str,
     text: &str,
 ) {
     let (ok, detail) = match exe {
-        Some(exe) => codex::run(&exe, thread, text, codex::WAIT),
+        Some(exe) => codex::run(&exe, thread, text, resume, codex::WAIT),
         None => (false, "codex isn't on PATH".to_string()),
     };
     if ok {
@@ -618,12 +622,12 @@ mod tests {
         let fake = Arc::new(FakeService::default());
         let (shared, _rx) = Shared::new(channel(), fake.clone());
         // Never the real codex in a test: no exe, then one that can't start.
-        deliver_with(&shared, None, "a1", "thread-1", "Approve");
+        deliver_with(&shared, None, false, "a1", "thread-1", "Approve");
         let missing = codex::CodexExe {
             path: "Z:/nowhere/codex.exe".into(),
             env: vec![],
         };
-        deliver_with(&shared, Some(missing), "a2", "thread-2", "Decline");
+        deliver_with(&shared, Some(missing), false, "a2", "thread-2", "Decline");
         let d = fake.deliveries();
         assert_eq!(d.len(), 2);
         assert_eq!(

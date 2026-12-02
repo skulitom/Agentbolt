@@ -3,6 +3,11 @@
 The design and milestones are in Compass's `work/2026-10-18-agentbolt/PLAN.md` (v4). 0.1 was M0 plus most of M1.
 The current 0.2 source includes M2–M7 and the later UX work. This list tracks what remains before production readiness.
 
+The daemon now requests `codex queue --resume` for owners with wake enabled when the installed CLI
+recognizes the option. The permission check runs after capability detection and before sending the
+answer. A private Codex 0.172.0 server resumed a completed chat with its original project directory,
+sandbox and approval policy. Queue acceptance still leaves the answer available for checkpoint reads.
+
 **2 December 2026 — Codex chat recovery.** On `f707dcc`, a fresh Codex CLI process resumed the
 older of two synthetic chats and retrieved the exact saved Desk reply. The other chat's checkpoint was
 empty. Interactive terminal resume displayed the original transcript and choice. The remaining
