@@ -31,6 +31,12 @@ Searching for a word unique to its saved answer found the original thread ID. Th
 check passed. A packaged-window observation with Windows animations enabled remains open.
 [Session checks](docs/SESSIONS.md#windows-observations-on-the-release-candidate).
 
+In the packaged Inbox, NVDA 2026.3.2 reported the selected question as pressed and the other as
+not pressed. It identified the recommended choice, the alternative and the dismissal action.
+One agent received the alternative. The other received **Not needed** with no choice attached.
+The hidden desktop had no audio output device, so listening quality remains open.
+[Screen-reader evidence](docs/PACKAGE-612a19a.json).
+
 The daemon now requests `codex queue --resume` for owners with wake enabled when the installed CLI
 recognizes the option. The permission check runs after capability detection and before sending the
 answer. With `1a90dbc` and Codex 0.172.0, enabling wake in the packaged Desk and answering a completed
@@ -125,11 +131,10 @@ earlier runs below are historical. [December candidate evidence and archive hash
 This authorizes source publication only; no binary release is tagged or published by this step.
 Testing paused at his request in October. He resumed isolated release validation in December.
 
-**Testing paused at Artem's request (2026-10-19): "Stop all testing for now."** Do not start or resume
-tests from the older checklists or readiness answers below. The normal-desktop fixture and fresh
-`0229139` reliability fixture were uninstalled and purged; the hourly monitor is paused. Completed
-results remain evidence, while Claude Desktop/navigation and the uninterrupted 72-hour check remain
-unverified. Resume only when Artem asks. His normal desktop app remains updated to 0.2.0.
+**October test pause.** On 19 October Artem stopped testing. The normal-desktop fixture and the
+`0229139` reliability fixture were uninstalled and purged, and the hourly monitor was paused.
+The December authorization resumed isolated validation. Current desktop and reliability gaps
+are recorded above.
 
 **UX polish (2026-10-19):** the Desk now has consistent spacing and typography, organized Settings,
 readable agent/owner cards, clearer answer controls and a shared window/taskbar/executable icon.
@@ -229,8 +234,8 @@ source issue data. See [the adapter record](docs/EXPANDED-VALIDATION.md#beads-is
 
 
 **Implementation order remains all features first, then validation.** The full-plan source inventory
-is recorded and the expanded local/package checks below have run. The latest testing pause above
-overrides the earlier validation instructions; do not restart either interrupted reliability fixture.
+is recorded and the expanded local/package checks below have run. The October pause ended both
+reliability fixtures. The December validation uses fresh channels.
 See [the implementation audit](docs/IMPLEMENTATION-AUDIT.md). It found and fixed queue acceptance hiding
 unread answers, phone counts including muted owners, and stale toasts bypassing mute/pause. Legacy Digest
 wording was removed from notification code; older-client wire compatibility remains.

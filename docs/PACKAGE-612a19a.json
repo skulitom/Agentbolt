@@ -553,6 +553,66 @@
           "residentDeskReused": true
         },
         "allFiveNamedInstallationsRemoved": true
+      },
+      "nvdaInbox": {
+        "version": "2026.3.2",
+        "officialRelease": "https://github.com/nvaccess/nvda/releases/tag/release-2026.3.2",
+        "readerDistributionSha256": "daf2abfe6f94ba4cb842d39f1a65224a6c6954ad1cb965332d554b70169bd13e",
+        "receiptSha256": "a01062177f02126d251a80edd7bb29c12a9225b2a781b05e800c1af2e20a9524",
+        "method": "Portable NVDA with a disposable profile, Windows OneCore and I/O logging in an isolated Windows session. Keyboard input operated the packaged Desk. The receipt retains fixture control names, roles and states from NVDA speech sequences between key presses.",
+        "observedAnnouncements": [
+          [
+            "Keyboard fixture 1",
+            "toggle button",
+            "pressed"
+          ],
+          [
+            "Keyboard fixture 2",
+            "toggle button",
+            "not pressed"
+          ],
+          [
+            "Oak (recommended)",
+            "button"
+          ],
+          [
+            "Willow",
+            "button"
+          ],
+          [
+            "Oak (recommended)",
+            "button"
+          ],
+          [
+            "Willow",
+            "button"
+          ],
+          [
+            "Keyboard fixture 2",
+            "toggle button",
+            "pressed"
+          ],
+          [
+            "Harbor (recommended)",
+            "button"
+          ],
+          [
+            "Meadow",
+            "button"
+          ],
+          [
+            "Other actions",
+            "button"
+          ],
+          [
+            "Mark as not needed",
+            "button"
+          ]
+        ],
+        "secondOwnerPendingUntilDismissal": true,
+        "secondOwnerReceivedNotNeededWithoutChoice": true,
+        "scope": "The child session had no audio output device. This checks outgoing speech text, keyboard navigation and answer delivery. Listening quality, other readers and other Desk pages remain unverified.",
+        "nonDefaultAnswerReceivedByRequestingOwner": "Willow"
       }
     },
     "antigravity": {
