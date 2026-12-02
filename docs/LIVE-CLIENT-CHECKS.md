@@ -88,3 +88,16 @@ No installation or per-user registration was created.
 The full ten-minute timeout/background transition, Claude Desktop's actual environment/navigation and
 live Reception/advisor workflow remain unverified. This fixture does not use the still-unused
 authorization for the proposed temporary Claude Desktop navigation chat.
+
+## Packaged Claude Code checks, 2 December 2026
+
+With Agentbolt `f7f28d7`, Claude Code 2.1.333 completed a 600-second unanswered wait. In a separate
+persistent conversation, the question's **Resume in a terminal** button opened the same chat in its
+original project directory. The session ID, working directory and unique visible transcript marker matched.
+
+Interactive Claude Code 2.1.334 requested a 300-second `desk_answers` wait. Its transcript recorded
+the move to a background task after 120.1 seconds. The native Desk then submitted **Test B**. The
+server returned after 153.375 seconds, the host recorded a task notification, and Claude reported
+**Test B** in the same chat. No follow-up prompt was needed after the answer. The text and structured
+tool results matched. The test used a throwaway channel, and the synthetic project history was purged.
+[Candidate evidence](CANDIDATE-f7f28d7.json) · [Claude Code's MCP background behavior](https://code.claude.com/docs/en/mcp#automatic-backgrounding-of-long-tool-calls).

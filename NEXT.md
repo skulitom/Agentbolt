@@ -8,6 +8,10 @@ The current 0.2 source includes M2–M7 and the later UX work. This list tracks 
 idle CPU and startup checks passed. This build needs its own 72-hour observation.
 [Updated candidate evidence](docs/CANDIDATE-f7f28d7.json).
 
+Interactive Claude Code moved a waiting Desk call to a background task after 120.1 seconds. The native
+Desk answered at about 153 seconds and the same chat reported the exact choice from the task notification.
+[Live client checks](docs/LIVE-CLIENT-CHECKS.md).
+
 The packaged Windows working-copy checks passed on three disposable repositories. Both PR and
 merge checks flagged the edited file, cleared an unrelated file, and returned unknown for an
 NTFS junction and a directory with denied listing permission. Live repository rollout is still open.

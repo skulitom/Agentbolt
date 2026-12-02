@@ -30,8 +30,9 @@ and deadline. Daily budgets and the Digest are gone. **Not needed** tells an age
 **Mute this agent** keeps its questions silent and at the bottom. Notifications remain silent and are grouped
 per agent. **Open chat** links questions and agents to their originating session where the host supplies one.
 Local CLI sessions also offer **Copy resume command**, with the original folder in its tooltip. Remote
-sessions and older questions without a recorded source computer remain copy-only. Automatic terminal
-resume still needs confirmation on this PC, whose default Terminal profile requests administrator consent.
+sessions and older questions without a recorded source computer remain copy-only. On an isolated Windows
+desktop, **Resume in a terminal** reopened the exact Claude Code conversation and its original project
+folder in a standard-user Terminal profile. The normal elevated Terminal profile still needs verification.
 
 Edited answers can be sent as an atomic batch. Unsent drafts survive restarts and coordinated upgrades.
 Optional yes/no fields retain “Not answered” unless a value is chosen or supplied as the question's default.

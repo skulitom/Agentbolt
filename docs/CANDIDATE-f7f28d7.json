@@ -79,6 +79,16 @@
     },
     "claude": {
       "version": "2.1.333",
+      "interactiveBackgroundWait": {
+        "version": "2.1.334",
+        "requestedWaitMs": 300000,
+        "backgroundAfterSeconds": 120.1,
+        "serverWaitSeconds": 153.375,
+        "nativeDeskChoice": "Test B",
+        "hostRecordedTaskNotification": true,
+        "assistantReportedExactChoice": true,
+        "textMatchedStructuredResult": true
+      },
       "terminalResume": {
         "source": "Resume in a terminal on a persistent Claude Code question in the native packaged Desk",
         "terminal": "Microsoft Windows Terminal portable 1.25.3131.0, standard-user profile, isolated Windows desktop",
@@ -147,6 +157,6 @@
     "Exact Claude Desktop and Codex destination windows, Antigravity Sessions-to-Terminal handoff and live Antigravity App/IDE checks.",
     "Native Windows toast appearance, silence and buttons on a supported desktop.",
     "Real phone and second-machine deployment.",
-    "Claude background transition, live workflow rollout, longer-term adoption and broader accessibility/security review."
+    "Live workflow rollout, longer-term adoption and broader accessibility/security review."
   ]
 }
