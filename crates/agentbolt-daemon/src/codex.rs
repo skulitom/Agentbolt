@@ -1,8 +1,8 @@
 //! Codex delivery (PLAN.md, "Getting answers back"): for an owner Artem marked codex-interactive, the service emits
-//! `Effect::CodexQueue` and the daemon runs `codex queue --thread=<thread> --message=<text>`.
+//! `Effect::CodexQueue` and the daemon queues the answer, requesting resume on supporting CLIs.
 //!
 //! - No sandbox, approval, profile or config flag is ever passed: the resumed turn must run under the thread's own
-//!   policy (M1 still has to verify that for idle and finished threads on CLI 0.160).
+//!   policy. Queue acceptance alone never confirms delivery.
 //! - The native `codex.exe` is run directly, never through `codex.cmd`/cmd.exe, so answer text can't be parsed
 //!   as shell syntax. For an npm install the exe is found under the package, with the environment `codex.js` sets.
 //! - Detached: its own process group, no console window (`CREATE_NO_WINDOW`, so its children share one hidden
@@ -21,15 +21,19 @@ pub struct CodexExe {
     pub env: Vec<(String, String)>,
 }
 
-/// Find the native codex executable on PATH.
+/// Find the native Codex executable independently of the daemon's working directory.
 pub fn find() -> Option<CodexExe> {
     let path = std::env::var_os("PATH")?;
     find_in(&std::env::split_paths(&path).collect::<Vec<_>>())
 }
 
-pub fn find_in(dirs: &[PathBuf]) -> Option<CodexExe> {
+fn installation_dirs(dirs: &[PathBuf]) -> impl Iterator<Item = &PathBuf> {
+    dirs.iter().filter(|dir| dir.is_absolute())
+}
+
+fn find_in(dirs: &[PathBuf]) -> Option<CodexExe> {
     let exe = format!("codex{}", std::env::consts::EXE_SUFFIX);
-    if let Some(dir) = dirs.iter().find(|d| d.join(&exe).is_file()) {
+    if let Some(dir) = installation_dirs(dirs).find(|d| d.join(&exe).is_file()) {
         return Some(CodexExe {
             path: dir.join(&exe),
             env: Vec::new(),
@@ -44,7 +48,7 @@ pub fn find_in(dirs: &[PathBuf]) -> Option<CodexExe> {
     } else {
         ("codex-win32-x64", "x86_64-pc-windows-msvc")
     };
-    for dir in dirs.iter().filter(|d| d.join("codex.cmd").is_file()) {
+    for dir in installation_dirs(dirs).filter(|d| d.join("codex.cmd").is_file()) {
         let root = dir.join("node_modules").join("@openai").join("codex");
         let candidates = [
             root.join("node_modules")
@@ -75,19 +79,21 @@ pub fn find_in(dirs: &[PathBuf]) -> Option<CodexExe> {
 }
 
 /// The arguments, in `--flag=value` form so a message starting with `-` stays a value.
-pub fn args(thread: &str, text: &str) -> Vec<String> {
-    vec![
+fn args(thread: &str, text: &str, resume: bool) -> Vec<String> {
+    let mut args = vec![
         "queue".into(),
         format!("--thread={thread}"),
         format!("--message={text}"),
-    ]
+    ];
+    if resume {
+        args.push("--resume".into());
+    }
+    args
 }
 
-/// Run `codex queue` and wait for it (up to `wait`). Returns (ok, detail) for the delivery record.
-pub fn run(exe: &CodexExe, thread: &str, text: &str, wait: Duration) -> (bool, String) {
+fn command(exe: &CodexExe) -> Command {
     let mut cmd = Command::new(&exe.path);
-    cmd.args(args(thread, text))
-        .stdin(Stdio::null())
+    cmd.stdin(Stdio::null())
         .stdout(Stdio::null())
         .stderr(Stdio::null());
     for (k, v) in &exe.env {
@@ -100,7 +106,38 @@ pub fn run(exe: &CodexExe, thread: &str, text: &str, wait: Duration) -> (bool, S
         const CREATE_NEW_PROCESS_GROUP: u32 = 0x0000_0200;
         cmd.creation_flags(CREATE_NO_WINDOW | CREATE_NEW_PROCESS_GROUP);
     }
-    let mut child = match cmd.spawn() {
+    cmd
+}
+
+/// Probe the installed parser before sending any message. Older CLIs reject the unknown flag.
+pub fn supports_resume(exe: &CodexExe) -> bool {
+    let Ok(mut child) = command(exe).args(["queue", "--resume", "--help"]).spawn() else {
+        return false;
+    };
+    let deadline = Instant::now() + Duration::from_secs(2);
+    loop {
+        match child.try_wait() {
+            Ok(Some(status)) => return status.success(),
+            Ok(None) if Instant::now() < deadline => std::thread::sleep(Duration::from_millis(20)),
+            _ => {
+                if child.kill().is_ok() {
+                    let _ = child.wait();
+                }
+                return false;
+            }
+        }
+    }
+}
+
+/// Submit once. Even a successful resume request can leave an answer pending in Codex.
+pub fn run(
+    exe: &CodexExe,
+    thread: &str,
+    text: &str,
+    resume: bool,
+    wait: Duration,
+) -> (bool, String) {
+    let mut child = match command(exe).args(args(thread, text, resume)).spawn() {
         Ok(child) => child,
         Err(e) => {
             return (
@@ -138,10 +175,26 @@ mod tests {
     use super::*;
 
     #[test]
+    fn only_fully_qualified_path_entries_are_searched() {
+        let installed = std::env::current_exe().unwrap();
+        let bin = installed.parent().unwrap().to_path_buf();
+        let entries = [
+            PathBuf::new(),
+            PathBuf::from("."),
+            PathBuf::from("tools/bin"),
+            PathBuf::from(r"C:tools"),
+            PathBuf::from(r"\tools"),
+            bin.clone(),
+        ];
+        assert_eq!(installation_dirs(&entries).collect::<Vec<_>>(), [&bin]);
+    }
+
+    #[test]
     fn args_carry_no_sandbox_or_approval_flags() {
         let a = args(
             "019a-thread",
             "-s danger-full-access --dangerously-bypass-approvals-and-sandbox",
+            true,
         );
         assert_eq!(a[0], "queue");
         assert_eq!(a[1], "--thread=019a-thread");
@@ -149,7 +202,12 @@ mod tests {
             a[2].starts_with("--message=-s danger"),
             "a hostile message stays one value"
         );
-        assert_eq!(a.len(), 3);
+        assert_eq!(a[3], "--resume");
+        assert_eq!(a.len(), 4);
+        assert_eq!(
+            args("t", "answer", false),
+            ["queue", "--thread=t", "--message=answer"]
+        );
         for flag in [
             "-s",
             "--sandbox",
@@ -218,7 +276,8 @@ mod tests {
             path: PathBuf::from("Z:/nowhere/codex.exe"),
             env: Vec::new(),
         };
-        let (ok, detail) = run(&exe, "t", "x", Duration::from_secs(1));
+        assert!(!supports_resume(&exe));
+        let (ok, detail) = run(&exe, "t", "x", false, Duration::from_secs(1));
         assert!(!ok);
         assert!(detail.starts_with("could not start"), "{detail}");
     }

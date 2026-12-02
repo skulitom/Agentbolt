@@ -1,12 +1,18 @@
 # Remaining normal-desktop checks
 
-**Stopped at Artem's request on 2026-10-19: "Stop all testing for now."** Do not execute the remaining
-steps until he resumes testing. The `0229139` normal-session silent appearance, body activation and
-direct Blue notification-button checks passed; [record](NORMAL-DESKTOP-2026-10-19.json). Claude Desktop
-and exact-chat navigation remain unverified. The temporary installation and project MCP connection
-were removed. The earlier ready answer does not override this latest pause.
+**2 December 2026.** The isolated checks cover Claude Code terminal resume, Codex CLI terminal
+resume and opt-in wake of a completed Codex chat. A private Codex desktop profile displayed the
+intended chat when launched with its registered protocol arguments. A fresh Claude Desktop profile
+reached onboarding. The remaining desktop checks cover notification behavior and the full handoff
+from the Desk's **Open chat** button through the normal Windows handler to each host.
+[Current host evidence](LIVE-CLIENT-CHECKS.md).
 
-The steps below remain a future checklist. `7e4d081` is historical; `0229139` is the current review candidate.
+The October run on `0229139` verified silent notification appearance, body activation and the Blue
+button. Artem then stopped testing and the temporary installation and project MCP connection were
+removed. [October observations](NORMAL-DESKTOP-2026-10-19.json).
+
+The procedure below records the October setup. Use the current extracted candidate, the actual session
+ID and a future deadline when arranging another observed run.
 The Anode desktop cannot emit Windows notifications (0x803E0105) or observe Claude running in the main
 desktop. These checks require Artem to observe the normal desktop. The earlier authorization to create
 synthetic test chats still applies; this is a request for observations, not a new authorization requirement.

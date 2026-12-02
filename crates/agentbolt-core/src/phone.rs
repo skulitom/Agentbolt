@@ -12,6 +12,9 @@ use serde::{Deserialize, Serialize};
 use serde_json::json;
 
 pub const PROTECTION_TTL_MS: i64 = 120_000;
+pub const MAX_REPLY_PAGE: usize = 500;
+// ntfy can return every other message from the marker's second, plus newer messages.
+pub const MAX_RECENT_IDS: usize = MAX_REPLY_PAGE + 1;
 const BATCH_MS: i64 = 600_000;
 
 #[derive(Clone, Default, PartialEq, Eq, Serialize, Deserialize)]
@@ -72,7 +75,7 @@ pub struct Status {
 pub struct State {
     pub config: Config,
     pub health: Health,
-    pub cursor: Option<String>,
+    pub recent_ids: Vec<String>,
 }
 pub struct Notification {
     pub ask_id: String,
@@ -101,7 +104,7 @@ pub enum Work {
     Published(String),
     Receive {
         messages: Vec<Incoming>,
-        cursor: Option<String>,
+        recent_ids: Option<Vec<String>>,
     },
     Pending,
     Acknowledged(String),
@@ -227,8 +230,11 @@ pub fn set_config(db: &Connection, now: i64, update: Update) -> Result<Status, S
     .map_err(db_err)?;
     store::set_meta(db, "phone_config", &json!(cfg).to_string()).map_err(db_err)?;
     store::set_meta(db, "phone_health", &json!(Health::default()).to_string()).map_err(db_err)?;
-    db.execute("DELETE FROM meta WHERE key='phone_cursor'", [])
-        .map_err(db_err)?;
+    db.execute(
+        "DELETE FROM meta WHERE key IN ('phone_cursor','phone_recent_ids')",
+        [],
+    )
+    .map_err(db_err)?;
     events::append(
         db,
         now,
@@ -349,9 +355,9 @@ fn receive(
     now: i64,
     secret: &[u8],
     messages: Vec<Incoming>,
-    cursor: Option<String>,
+    recent_ids: Option<Vec<String>>,
 ) -> Result<(), String> {
-    if messages.len() > 500 {
+    if messages.len() > MAX_REPLY_PAGE {
         return Err("phone reply page exceeds 500 messages; no cursor advanced".into());
     }
     for message in messages {
@@ -406,11 +412,17 @@ fn receive(
         )
         .map_err(db_err)?;
     }
-    if let Some(cursor) = cursor {
-        if !identifier(&cursor) {
+    if let Some(ids) = recent_ids {
+        let Some(cursor) = ids.last() else {
+            return Err("empty phone reply checkpoint".into());
+        };
+        if ids.len() > MAX_RECENT_IDS || !ids.iter().all(|id| identifier(id)) {
             return Err("invalid phone reply cursor".into());
         }
-        store::set_meta(db, "phone_cursor", &cursor).map_err(db_err)?;
+        // Keep the plain marker usable by older installations. Both records and the receipts
+        // are written in the surrounding phone_work transaction.
+        store::set_meta(db, "phone_cursor", cursor).map_err(db_err)?;
+        store::set_meta(db, "phone_recent_ids", &json!(ids).to_string()).map_err(db_err)?;
     }
     Ok(())
 }
@@ -439,10 +451,16 @@ pub fn work(
     let cfg = config(db)?;
     let mut health: Health = read(db, "phone_health")?;
     if matches!(op, Work::State) {
+        let marker = store::meta(db, "phone_cursor").map_err(db_err)?;
+        let mut recent_ids: Vec<String> = read(db, "phone_recent_ids")?;
+        if recent_ids.last() != marker.as_ref() {
+            // An older daemon may have advanced the plain marker since our last run.
+            recent_ids = marker.into_iter().collect();
+        }
         return Ok(ResultValue::State(State {
             config: cfg,
             health,
-            cursor: store::meta(db, "phone_cursor").map_err(db_err)?,
+            recent_ids,
         }));
     }
     if !cfg.settings.enabled || cfg.generation != generation {
@@ -472,8 +490,11 @@ pub fn work(
             health.published_at = Some(now);
             health.error = None;
         }
-        Work::Receive { messages, cursor } => {
-            receive(db, now, secret, messages, cursor)?;
+        Work::Receive {
+            messages,
+            recent_ids,
+        } => {
+            receive(db, now, secret, messages, recent_ids)?;
             health.polled_at = Some(now);
             health.error = None;
         }

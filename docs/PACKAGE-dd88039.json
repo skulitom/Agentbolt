@@ -1,0 +1,126 @@
+{
+  "packagingRevision": "dd88039fd121c470274ca607f23e0b8a56abe277",
+  "runtimeEvidenceRevision": "1a90dbc1e1106a6d59684d58f92e8cfbacbc8113",
+  "artifacts": {
+    "windows-x64/SHA256SUMS": {
+      "bytes": 460,
+      "sha256": "f8fba29cafaccab71f91aa7d75190e6892afe4cf95261dfbce793c8c3665d892"
+    },
+    "windows-x64/agentbolt-0.2.0-claude-plugin.zip": {
+      "bytes": 20420,
+      "sha256": "306d7172ca0e1291602e71c863069e989e93eca3da1a25e4665b3243144531c0"
+    },
+    "windows-x64/agentbolt-0.2.0-windows-x64.zip": {
+      "bytes": 11175222,
+      "sha256": "7db32abba89239791ef08cf300537e65ec1a762b8e06ac800ac776180c291cd8"
+    },
+    "windows-x64/scoop/agentbolt.json": {
+      "bytes": 1317,
+      "sha256": "78dba166fb30367e9906023c9917555cbaf79411f1e18e92d3ab2411734709ef"
+    },
+    "windows-x64/server.json": {
+      "bytes": 459,
+      "sha256": "0d04c2b66bd6cf3b1aa1215794095b8361d37f9c404e489ac6802daabee69195"
+    },
+    "windows-x64/winget/Skulitom.Agentbolt.yaml": {
+      "bytes": 1655,
+      "sha256": "44f14b15079f5f82c8e397467be040f35e09772ba3300bdcd297d33240800444"
+    },
+    "linux-x64/SHA256SUMS": {
+      "bytes": 174,
+      "sha256": "0c1589085a996048eae799a6ce12adbf195436d596394cd3f3f5feee9ab8aa1c"
+    },
+    "linux-x64/agentbolt-0.2.0-linux-x64.zip": {
+      "bytes": 1787187,
+      "sha256": "5b12e1e853c76544da7368a3935b141fef28915bb1d6734e6eb6fd57224b023e"
+    },
+    "linux-x64/server.json": {
+      "bytes": 459,
+      "sha256": "0d04c2b66bd6cf3b1aa1215794095b8361d37f9c404e489ac6802daabee69195"
+    }
+  },
+  "binarySha256": {
+    "agentbolt-daemon.exe": "60dc13c77e50620e26e584a03e009e61267d84602579c8a79f54ddc6cbacea27",
+    "agentbolt-desk.exe": "76c3c772868e6693d92bbc197e8600790f1eb88eecffac8964306dfee42000f3",
+    "agentbolt.exe": "2fd2d8364ee1c88a4dd662c9bb94cd62402bb3ee533a308d715623b2e298041c",
+    "agentbolt": "7bd959266d989c64c0b3094e19c900b5425e2a43c40e7bcac3dda14bca6f3631"
+  },
+  "verified": {
+    "windows-x64": {
+      "projectMarkdownLinksResolved": 129,
+      "checkedExecutableNames": [
+        "agentbolt-daemon.exe",
+        "agentbolt-desk.exe",
+        "agentbolt.exe"
+      ]
+    },
+    "linux-x64": {
+      "projectMarkdownLinksResolved": 129,
+      "checkedExecutableNames": [
+        "agentbolt"
+      ]
+    },
+    "plugin": {
+      "changedFromEvaluatedPlugin": [
+        "README.md"
+      ],
+      "readmeChange": "pinned documentation URLs point to the packaging commit",
+      "projectMarkdownLinksResolved": 0
+    }
+  },
+  "runtimeEvidence": "PACKAGE-1a90dbc.json",
+  "archivedEvidenceSha256": "76c204c5b568c794a49c80577baa42ae146629f681b186474dfe68ed22540139",
+  "documentation": "The README, remaining work, live-client notes and runtime evidence in both platform archives match the packaging commit.",
+  "binaryComparison": "All four executable files are byte-identical to the 1a90dbc archives used for validation.",
+  "windowsPackageManagers": {
+    "scoop": {
+      "version": "0.6.0",
+      "sourceRevision": "e6aa3b366bdee8ed138c1e0f7b85192ebdd35d0f",
+      "channel": "scoop-b993c1b19e43",
+      "packageSource": "A local bucket served the f707dcc and dd88039 Windows ZIPs over loopback. The earlier manifest used the synthetic version label 0.1.99 to exercise a normal update. Both Agentbolt binaries report 0.2.0.",
+      "candidateManifestChange": "Only the archive URL changed. Scoop verified the original archive hash and ran the generated hooks.",
+      "checks": [
+        "Installed the earlier package, registered the channel and posted a question.",
+        "Updated to the candidate. All three installed executable hashes matched release.json, the daemon reported an intact event chain and the Inbox retained one open question.",
+        "Uninstalled through Scoop. Its app directory, Agentbolt programs, shortcut, scheduled task and all three channel registry keys were removed.",
+        "Read the original open question by ID and title after uninstall. The test then purged its channel data and verified the user PATH had been preserved."
+      ],
+      "receiptSha256": "b058bf8f3e11037b1e9904ff0dd2494b858211bbc09386602e4a44159f785b9d"
+    },
+    "winget": {
+      "version": "1.29.380",
+      "validateManifest": "passed",
+      "installFromLocalManifest": "unverified; WinGet reports the machine's LocalManifestFiles setting is disabled"
+    },
+    "outstanding": "Public release downloads, public package-manager distribution and registry acceptance."
+  },
+  "codexNavigation": {
+    "windowsRuntime": "1a90dbc",
+    "cliVersion": "0.172.0",
+    "desktopVersion": "26.1120.6357.0",
+    "copiedCommand": {
+      "channel": "codex-nav-ea18aae66445",
+      "receiptSha256": "63b68903e74aa062e375607d752133f802ef97c530a8dd86e5b6c18c37cd4445",
+      "checks": [
+        "The original question's Copy resume command put its exact chat UUID on the Windows clipboard.",
+        "Interactive Codex launched with the copied arguments showed the original transcript, ask ID and native Desk choice Test B.",
+        "The newer chat's separate checkpoint returned zero answers."
+      ]
+    },
+    "desktopProtocol": {
+      "method": "Each run created two native CLI chats with distinct prompts and assistant replies using a loopback model. The first chat's real MCP ask recorded its UUID in the packaged Desk. After skipping optional setup, the fixture reopened a private desktop profile with the installed manifest's --single-argument and codex://threads/<id> arguments.",
+      "runs": [
+        {
+          "channel": "codex-ui-dd3208c613",
+          "receiptSha256": "3694667bc2e57af7b96185a6e6ec0bc6015ea6a562b2b8a83ea6151608b68228"
+        },
+        {
+          "channel": "codex-ui-a653abdabb",
+          "receiptSha256": "9907d772db0fd0d9204236c02f82736d6314840c07817ac9bd4d2b1be36c6a59"
+        }
+      ],
+      "verified": "The requested chat's unique assistant reply appeared in both runs. In the second run, the prompt and assistant reply were separate on-screen Text controls in the conversation pane. The other chat's prompt and reply were absent.",
+      "scope": "The fixture launched the installed executable with its registered arguments. The complete path from a Desk click through the normal Windows protocol handler remains open."
+    }
+  }
+}

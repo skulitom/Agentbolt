@@ -89,7 +89,7 @@ pub fn is_old_copy(file_name: &str) -> bool {
     })
 }
 
-/// A program an earlier `uninstall` moved into `%TEMP%` because it was running: `agentbolt-uninstalled-*.exe`.
+/// Recognize the legacy, unscoped parking convention. It cannot establish which channel owns a file.
 pub fn is_uninstall_leftover(file_name: &str) -> bool {
     let lower = file_name.to_ascii_lowercase();
     lower.starts_with("agentbolt-uninstalled-") && lower.ends_with(".exe")
@@ -693,31 +693,39 @@ mod win {
         )
     }
 
-    /// Delete `%TEMP%\agentbolt-uninstalled-*.exe` files earlier uninstalls parked there, best effort.
-    fn remove_uninstall_leftovers() {
-        let Ok(entries) = std::fs::read_dir(std::env::temp_dir()) else {
+    fn parked_prefix(names: &Names) -> String {
+        // The channel alphabet excludes dots. Older uninstallers also ignore this namespace.
+        format!("agentbolt-parked.{}.", names.channel)
+    }
+
+    /// Reclaim this channel's parked executables once Windows releases their image handles.
+    fn remove_uninstall_leftovers(temp: &Path, prefix: &str) {
+        let Ok(entries) = std::fs::read_dir(temp) else {
             return;
         };
         for entry in entries.flatten() {
-            if is_uninstall_leftover(&entry.file_name().to_string_lossy()) {
+            let file = entry.file_name();
+            if let Some(id) = file
+                .to_str()
+                .and_then(|s| s.strip_prefix(prefix))
+                .and_then(|s| s.strip_suffix(".exe"))
+                && id.len() == 32
+                && id.bytes().all(|c| c.is_ascii_hexdigit())
+            {
                 let _ = std::fs::remove_file(entry.path());
             }
         }
     }
 
     /// Delete the install folder. Programs still running from it (this one, an open session's `agentbolt mcp`)
-    /// can't be deleted but can be moved, so they go to `%TEMP%\agentbolt-uninstalled-*.exe` for a later
-    /// uninstall to clear.
-    fn remove_install_dir(dir: &Path) -> anyhow::Result<()> {
+    /// can't be deleted but can be moved, so park them until this channel's next uninstall.
+    fn remove_install_dir(dir: &Path, temp: &Path, prefix: &str) -> anyhow::Result<()> {
         if let Ok(entries) = std::fs::read_dir(dir) {
-            for (i, entry) in entries.flatten().enumerate() {
+            for entry in entries.flatten() {
                 let path = entry.path();
                 if path.is_file() && std::fs::remove_file(&path).is_err() {
-                    let name = entry.file_name().to_string_lossy().replace(['.', ' '], "_");
-                    let parked = std::env::temp_dir().join(format!(
-                        "agentbolt-uninstalled-{}-{i}-{name}.exe",
-                        std::process::id()
-                    ));
+                    let id = agentbolt_core::tokens::random_hex(16);
+                    let parked = temp.join(format!("{prefix}{id}.exe"));
                     let _ = std::fs::rename(&path, parked);
                 }
             }
@@ -749,7 +757,9 @@ mod win {
         let tasks =
             agentbolt_ipc::windows_task::registrations(names).map_err(anyhow::Error::msg)?;
         let mut upgrade = crate::install_upgrade::Upgrade::prepare(names, &dir)?;
-        remove_uninstall_leftovers();
+        let temp = std::env::temp_dir();
+        let prefix = parked_prefix(names);
+        remove_uninstall_leftovers(&temp, &prefix);
         for task in &tasks {
             task.stop(names).map_err(anyhow::Error::msg)?;
             task.delete(names).map_err(anyhow::Error::msg)?;
@@ -767,7 +777,7 @@ mod win {
             println!("Removed {}", lnk.display());
         }
         if dir.exists() {
-            remove_install_dir(&dir)?;
+            remove_install_dir(&dir, &temp, &prefix)?;
             println!("Deleted {}", dir.display());
         }
         if let Some(data) = data
@@ -882,6 +892,35 @@ mod win {
 
         fn read(p: &Path) -> String {
             std::fs::read_to_string(p).unwrap()
+        }
+
+        #[test]
+        fn parked_cleanup_only_claims_files_from_the_same_channel() {
+            let root = std::env::temp_dir().join(format!(
+                "agentbolt-parked-test-{}",
+                agentbolt_core::tokens::random_hex(16)
+            ));
+            std::fs::create_dir(&root).unwrap();
+            let prefix = parked_prefix(&Names::for_channel("release-check").unwrap());
+            let id = "a123456789abcdef0123456789abcdef";
+            let owned = root.join(format!("{prefix}{id}.exe"));
+            std::fs::write(&owned, "released").unwrap();
+            let keep = [
+                format!("agentbolt-parked.release-check-extra.{id}.exe"),
+                format!("agentbolt-parked.main.{id}.exe"),
+                format!("{prefix}{id}.txt"),
+                format!("{prefix}unfinished.exe"),
+                "agentbolt-uninstalled-1234-0-agentbolt_exe.exe".to_owned(),
+            ];
+            for file in &keep {
+                std::fs::write(root.join(file), "keep").unwrap();
+            }
+            remove_uninstall_leftovers(&root, &prefix);
+            assert!(!owned.exists());
+            for file in keep {
+                assert_eq!(read(&root.join(file)), "keep");
+            }
+            std::fs::remove_dir_all(root).unwrap();
         }
 
         #[test]

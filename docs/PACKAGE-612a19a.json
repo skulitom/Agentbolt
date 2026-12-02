@@ -1,0 +1,828 @@
+{
+  "packagingRevision": "612a19a9bdc0212d4efa630b761393cf97312490",
+  "runtimeEvidenceRevision": "612a19a9bdc0212d4efa630b761393cf97312490",
+  "artifacts": {
+    "windows-x64/SHA256SUMS": {
+      "bytes": 460,
+      "sha256": "979d1a869b88a95f8f79b7fd3508d82cc9a6c255d023e62e41a0bccc26ab66c0"
+    },
+    "windows-x64/agentbolt-0.2.0-claude-plugin.zip": {
+      "bytes": 20420,
+      "sha256": "5097210aad79c32fe2d48a5ac23bda49cea4246645e030d1bd97413734e2bdeb"
+    },
+    "windows-x64/agentbolt-0.2.0-windows-x64.zip": {
+      "bytes": 11184330,
+      "sha256": "4fe85918c6236707cbde5b0a4bf3dbd2c701aa3aed38b8eaa3d25b082e29d1d3"
+    },
+    "windows-x64/scoop/agentbolt.json": {
+      "bytes": 1317,
+      "sha256": "c67a993e517787770da7e426166602df6635d9cae971589a1de7ef6bfa3a686f"
+    },
+    "windows-x64/server.json": {
+      "bytes": 459,
+      "sha256": "0d04c2b66bd6cf3b1aa1215794095b8361d37f9c404e489ac6802daabee69195"
+    },
+    "windows-x64/winget/Skulitom.Agentbolt.yaml": {
+      "bytes": 1655,
+      "sha256": "1aaba002955b7816a074a5e1c9ba8a8ef1896f10362853e0d4cba6d664645e93"
+    },
+    "linux-x64/SHA256SUMS": {
+      "bytes": 174,
+      "sha256": "55e5743a5d72e217167287cfe196fb0b91b41f3c4dca83954e36c634fec3d81f"
+    },
+    "linux-x64/agentbolt-0.2.0-linux-x64.zip": {
+      "bytes": 1796851,
+      "sha256": "853a5909973c32925eaf17c124500bb270a3ff2524f04a1fd87878dcdb282a1d"
+    },
+    "linux-x64/server.json": {
+      "bytes": 459,
+      "sha256": "0d04c2b66bd6cf3b1aa1215794095b8361d37f9c404e489ac6802daabee69195"
+    }
+  },
+  "binarySha256": {
+    "agentbolt-daemon.exe": "e19f35e939dcf22b3af9be099a8133fbf95a644f8e1aa82410a523f6c60fe82d",
+    "agentbolt-desk.exe": "76c3c772868e6693d92bbc197e8600790f1eb88eecffac8964306dfee42000f3",
+    "agentbolt.exe": "2df23028d6a4eca0ef5e4e2e7579ad8346dbd72406a8b253c9b4a4c97089e50e",
+    "agentbolt": "7bd959266d989c64c0b3094e19c900b5425e2a43c40e7bcac3dda14bca6f3631"
+  },
+  "verified": {
+    "windows-x64": {
+      "projectMarkdownLinksResolved": 144,
+      "checkedExecutableNames": [
+        "agentbolt-daemon.exe",
+        "agentbolt-desk.exe",
+        "agentbolt.exe"
+      ]
+    },
+    "linux-x64": {
+      "projectMarkdownLinksResolved": 144,
+      "checkedExecutableNames": [
+        "agentbolt"
+      ]
+    },
+    "plugin": {
+      "changedFromEvaluatedPlugin": [
+        "README.md"
+      ],
+      "readmeChange": "pinned documentation URLs point to the packaging commit",
+      "projectMarkdownLinksResolved": 0
+    }
+  },
+  "validation": {
+    "dateUtc": "2026-12-02",
+    "identicalExecutablesFrom336a3e4": [
+      "agentbolt",
+      "agentbolt-desk.exe"
+    ],
+    "localChecks": {
+      "windows": {
+        "passed": 256,
+        "ignored": 10,
+        "testsSha256": "e84feeb02523e57d2c452b2d59bfbdd3921b823932aaa90b7d773c1ffb5ab086",
+        "clippySha256": "742979db279ca695268de52728f603ae2a3216ed5b619804b782d1738cda51c4",
+        "advisoriesAndLicensesSha256": "f3c9444d612dd7e52ac01a9cb34c86c58bb0035a5f5ba9de3e659b81f884ef1d"
+      },
+      "linux": {
+        "passed": 204,
+        "ignored": 1,
+        "testsSha256": "856976e7505f6f98103cd86e39d2ba17b411a45ff62b6d18a130cca5c101ebb8",
+        "clippySha256": "534f9978876796d721c8abf59f0f96ee2459aa3f9adf887956afba63e0b0442c",
+        "advisoriesAndLicensesSha256": "70fdc5c53588470f2d5bf1ce94eb5b175388b5e0bb438012234c2b011fe7d79b"
+      }
+    },
+    "nativeWindows": {
+      "installer": {
+        "channelScopedLeftoverReclamationWithLiveClient": true,
+        "otherChecks": [
+          "schema 13 to 15",
+          "open MCP upgrade",
+          "drafts",
+          "failed-copy rollback",
+          "daemon restart",
+          "scheduler migration",
+          "uninstall"
+        ],
+        "logSha256": "ac892803e2cf2fd41cf43831163909ea878f2ea4faae7a5411998f4521f136ef"
+      },
+      "original01Upgrade": {
+        "oldVersion": "0.1.0",
+        "oldRevision": "e7d2a19eef5d68e8b13a2fea4e912ff1cb9eb2ef",
+        "twoOriginalMcpClientsRetained": true,
+        "openOldDeskPreventedReplacement": true,
+        "historicalAnswerFieldsPreserved": [
+          "answered_at",
+          "ask_id",
+          "choice",
+          "deliveries",
+          "note",
+          "via"
+        ],
+        "digestQuestionsMigrated": 1,
+        "oldClientRetrievedReplyFromNewDesk": true,
+        "retainedOnOrdinaryUninstall": {
+          "questions": 7,
+          "answers": 2,
+          "schema": 15
+        },
+        "receiptSha256": "1914fe68c0832ef7d5c7e23e6d31bb009f0d1b08eb0b03a0b311836180e04332"
+      },
+      "processCold": {
+        "trials": [
+          {
+            "windowMs": 573.532,
+            "inboxMs": 623.43
+          },
+          {
+            "windowMs": 298.728,
+            "inboxMs": 340.354
+          },
+          {
+            "windowMs": 249.282,
+            "inboxMs": 275.639
+          },
+          {
+            "windowMs": 254.534,
+            "inboxMs": 277.382
+          },
+          {
+            "windowMs": 273.056,
+            "inboxMs": 305.979
+          }
+        ],
+        "receiptSha256": "0fe36bb88ae37b2d6d806a79443b0d51e14d637c296016e1beb2875bc6fb248e",
+        "osCachesRetained": true
+      },
+      "directWarm": {
+        "trials": [
+          {
+            "windowMs": 15.405,
+            "inboxMs": 64.122
+          },
+          {
+            "windowMs": 13.173,
+            "inboxMs": 50.135
+          },
+          {
+            "windowMs": 12.844,
+            "inboxMs": 49.712
+          },
+          {
+            "windowMs": 12.356,
+            "inboxMs": 47.398
+          },
+          {
+            "windowMs": 13.27,
+            "inboxMs": 49.488
+          }
+        ],
+        "receiptSha256": "3ab7e7faab45ab9e773083db32d9d1a30fff2623b59071352cb94c368edc0e99"
+      },
+      "directWarmAfterTenMinutesIdle": {
+        "trials": [
+          {
+            "windowMs": 23.605,
+            "inboxMs": 86.76
+          },
+          {
+            "windowMs": 16.196,
+            "inboxMs": 52.238
+          },
+          {
+            "windowMs": 15.742,
+            "inboxMs": 34.862
+          },
+          {
+            "windowMs": 14.046,
+            "inboxMs": 33.888
+          },
+          {
+            "windowMs": 14.535,
+            "inboxMs": 52.673
+          }
+        ],
+        "receiptSha256": "a2a80485404e76ecd7b79b559098e1d8025b25b3ebab2f1356e4816cfd72b14f"
+      },
+      "idle": {
+        "durationSeconds": 600.191,
+        "combinedPercentOfOneCore": 0.29157,
+        "receiptSha256": "4e8aa58048e0d1c110c83201b13fbf2312c4dc9778cca7a380eea6662e6572a5"
+      },
+      "notificationBodyProtocol": {
+        "method": "Windows ShellExecuteEx on an isolated registered URL",
+        "trials": [
+          {
+            "windowMs": 398.355,
+            "shellReturnMs": 387.719
+          },
+          {
+            "windowMs": 20.65,
+            "shellReturnMs": 17.74
+          },
+          {
+            "windowMs": 23.63,
+            "shellReturnMs": 18.764
+          },
+          {
+            "windowMs": 19.891,
+            "shellReturnMs": 16.619
+          },
+          {
+            "windowMs": 26.339,
+            "shellReturnMs": 19.719
+          }
+        ],
+        "sameResidentWindow": true,
+        "intendedQuestionAndAnswerButtonVisibleAfterFinalOpen": true,
+        "settledDeskProcesses": 1,
+        "receiptSha256": "1436b194e8d31bf11e82529f09d270705e6f71523c00fce0e8b5302aa57647cb"
+      },
+      "sshLoopback": {
+        "transport": "Windows OpenSSH with throwaway host and client keys",
+        "logSha256": "1e3a09afd2c758200ef0e49b0463b51ce62c1460ea81378e58bf3117a56ff59b"
+      },
+      "scoop": {
+        "version": "v0.6.0",
+        "priorPackagingRevision": "336a3e4",
+        "previousVersionLabel": "0.1.99 (fixture; both binaries report 0.2.0)",
+        "source": "Local bucket, original archive hashes and hooks, loopback archive URL",
+        "allThreeCandidateExecutablesVerified": true,
+        "questionRetainedThroughUpdateAndUninstall": true,
+        "userPathPreserved": true,
+        "channelRegistrationsRemoved": true,
+        "receiptSha256": "3d909c02abffbe0fe56f849e801bcdef3a3212b3b82b2bcafae9d8ce226f3e9b"
+      },
+      "keyboardInbox": {
+        "buildRevision": "612a19a9bdc0212d4efa630b761393cf97312490",
+        "fixture": "Two native MCP owners, two reversible questions and the packaged Desk on the hidden Windows desktop. Each run used a fresh non-main channel with the notification registration warning visible. Focus was read through Windows UI Automation; all selections and answers were made by ordinary keyboard input.",
+        "observations": [
+          {
+            "receiptSha256": "95cceb119a6e3d0f9375c3ad97564b515e2c495defee143f081dd0442b2e3928",
+            "tabsToAnswer": 14,
+            "reverseAndForwardRestoredFocus": true,
+            "enteredIntendedAnswer": true,
+            "secondQuestionSelectedAndStillUnansweredAfterFirstAnswer": true
+          },
+          {
+            "receiptSha256": "3de2f3f34c67f34a1441d3d78a22c17d97bde3d44fd7eafd0a3855a19c902efe",
+            "tabsToAnswer": 14,
+            "reverseAndForwardRestoredFocus": true,
+            "enteredIntendedAnswer": true,
+            "secondQuestionSelectedAndStillUnansweredAfterFirstAnswer": true,
+            "markedSecondQuestionNotNeededWithKeyboard": true,
+            "secondOwnerReceivedDismissalWithoutChoice": true
+          }
+        ]
+      },
+      "codexSessions": {
+        "client": "codex-cli 0.172.0",
+        "fixture": "The native CLI in a disposable profile generated the conversations using a loopback model. The packaged Desk read that profile on a named channel. The provider held the resumed turn open while the tester observed the native Sessions page.",
+        "originalTitleVisibleWhileHostReportedInProgress": true,
+        "runningCountWhileActive": 1,
+        "runningCountAfterCompletionAndCliExit": 0,
+        "recentChatsCollapsedAfterCompletion": true,
+        "nativeUiMessageSearch": {
+          "twoRealCodexChats": true,
+          "phraseAppearedOnlyInOriginatingAssistantMessage": true,
+          "matchedOriginatingTitleAndMessageSnippet": true,
+          "otherChatAbsent": true,
+          "openChatAvailable": true,
+          "oneSearchResult": true,
+          "detailsContainedExactCodexThreadId": true,
+          "copyResumeCommandAvailable": true
+        },
+        "reducedMotion": {
+          "systemClientAreaAnimation": false,
+          "runningStatusLabelVisible": true,
+          "samplesPerRun": 12,
+          "runs": 3,
+          "sampleRegionPixels": [
+            116,
+            4
+          ],
+          "runningCardBackgroundChanged": false,
+          "staticControlChanged": false
+        },
+        "runs": [
+          {
+            "chats": 2,
+            "messageSearch": true,
+            "matchedThreadId": true,
+            "receiptSha256": "8a9d7106a5aa8ac8830978e9a1742b1d4f422c39320f59f4ed1915515a63289d"
+          },
+          {
+            "chats": 2,
+            "messageSearch": true,
+            "matchedThreadId": false,
+            "receiptSha256": "0156b760e010ec88980bf16987e02affb44d006a706a9b70b91393c733f38a00"
+          },
+          {
+            "chats": 1,
+            "messageSearch": false,
+            "matchedThreadId": false,
+            "receiptSha256": "03d0490ca85650491c0acd28cddd1786f942f2668d87d6f23468428c0dc2c65c"
+          }
+        ],
+        "renderingCheck": {
+          "fixture": "The candidate running_surface function emitted paint commands at fixed egui frame times with motion enabled.",
+          "sampleTimesSeconds": [
+            1.1,
+            2.5
+          ],
+          "cardWidthPoints": 500,
+          "highlightCenterXPoints": {
+            "light": [
+              90.21,
+              408.53
+            ],
+            "dark": [
+              90.24,
+              408.5
+            ]
+          },
+          "staticModeNoOverlay": true,
+          "offscreenCardSkipped": true,
+          "receiptSha256": "4c2223ea21f53f34923370b52751622c25580cfbff96d0f19f40eb1330938082"
+        },
+        "motionEnabled": {
+          "fixture": "Codex CLI used two disposable profiles in the same child Windows session. In each run a loopback model held a turn open. The observer sampled pixels from the foreground packaged Desk during the turn and again after the CLI exited and the tester expanded Recent chats.",
+          "profileScope": "Animation was enabled temporarily in the child Windows session without writing the user profile. The console session reported enabled before, during and after each run. The child session returned to its original reduced-motion setting.",
+          "samplesPerStatePerRun": 12,
+          "regionPixels": [
+            116,
+            4
+          ],
+          "delayBetweenCapturesMilliseconds": 300,
+          "observations": [
+            {
+              "distinctRunningCardFrames": 5,
+              "distinctCompletedCardFrames": 1,
+              "distinctHeadingFramesInEachState": 1,
+              "receipt": "evidence/session-animation-1.json",
+              "receiptSha256": "825ca5eaa96760e1833355f05930a9bd8af513ba25c8895a496a92c99187f06c"
+            },
+            {
+              "distinctRunningCardFrames": 6,
+              "distinctCompletedCardFrames": 1,
+              "distinctHeadingFramesInEachState": 1,
+              "receipt": "evidence/session-animation-2.json",
+              "receiptSha256": "a113a648ab964e4e6d99bbb0498bbf8eea8575d624c81b46f9d806955374e277"
+            }
+          ]
+        }
+      },
+      "inboxAndNotifications": {
+        "nativeInbox": {
+          "runs": 2,
+          "owners": 3,
+          "orderBeforeMute": [
+            "P0",
+            "P1 earlier deadline",
+            "P1 later deadline",
+            "P2"
+          ],
+          "orderAfterMute": [
+            "unmuted P0",
+            "unmuted P2",
+            "muted P1 earlier deadline",
+            "muted P1 later deadline"
+          ],
+          "mutedOwnerRemainedLastAcrossRestartAndNewAsk": true,
+          "duplicateAtCapReturnedOriginalQuestion": true,
+          "fourthDistinctQuestionDeclined": true,
+          "mutedNewAskGeneratedNoNotificationEvent": true,
+          "batchPendingUntilExplicitSubmission": true,
+          "editedAndDefaultChoicesDeliveredToTheirRespectiveOwners": true,
+          "receiptSha256": [
+            "62afc12139294290dc8081d94357fba7999e5cc2dff35c7bf17eed6cc293f7f2",
+            "62afc12139294290dc8081d94357fba7999e5cc2dff35c7bf17eed6cc293f7f2"
+          ]
+        },
+        "elapsedTime": {
+          "observation": "Packaged headless daemon and three native MCP clients on an isolated channel. The daemon planned notifications and retained its event chain across a restart. Windows banner display and sound were outside this fixture.",
+          "unchangedSystemClock": true,
+          "routineQuestionOpenBeforeNotificationEligible": true,
+          "secondsFromTwoHourBoundaryToEvent": 0.056,
+          "sameOwnerSuppressedAtSeconds": 594.001,
+          "moreWaitingInSuppressedUpdate": 2,
+          "sameOwnerNextPopupPlannedAtSeconds": 601.07,
+          "separateOwnerGotIndependentNotification": true,
+          "restartReplayedEarlierEvents": false,
+          "receiptSha256": "75ac588d3515789640db9f5ca51aafd38dc3cdff96275d1d1a7704627521854d"
+        }
+      },
+      "installedLaunchPaths": {
+        "environment": "Three freshly installed named channels on an isolated Windows desktop with Explorer and a preloaded Desk. Each activation followed a new synthetic ask. Timing starts with mouse input or the shell call and ends at native window visibility or observation of the new accessible Inbox row.",
+        "methods": {
+          "tray": "Left click on the channel-specific icon in the Windows notification area. Timing starts after opening overflow, if necessary, and locating the icon.",
+          "explorer": "Double-click on the actual installed Start menu shortcut in a foreground File Explorer Programs folder. Timing starts at the first mouse button press.",
+          "shortcut": "Programmatic shell activation of the same installed shortcut. The profiled run obtained the creation time of the verified Desk launcher from the Windows process handle."
+        },
+        "completedRuns": [
+          {
+            "receiptSha256": "cf7db14396e5ee24ffd08f84ae572cf0f63e755266c85a221c695fc44948756f",
+            "trials": [
+              {
+                "method": "tray",
+                "windowMs": 40.13,
+                "freshInboxObservedMs": 267.51,
+                "focused": true
+              },
+              {
+                "method": "shortcut",
+                "windowMs": 838.53,
+                "freshInboxObservedMs": 889.78,
+                "focused": true
+              },
+              {
+                "method": "tray",
+                "windowMs": 31.68,
+                "freshInboxObservedMs": 39.79,
+                "focused": true
+              },
+              {
+                "method": "shortcut",
+                "windowMs": 213.14,
+                "freshInboxObservedMs": 245.04,
+                "focused": true
+              },
+              {
+                "method": "tray",
+                "windowMs": 19.21,
+                "freshInboxObservedMs": 34.02,
+                "focused": true
+              },
+              {
+                "method": "shortcut",
+                "windowMs": 151.8,
+                "freshInboxObservedMs": 188.11,
+                "focused": true
+              }
+            ]
+          },
+          {
+            "receiptSha256": "9b3b538ace3c9fcc75b489e0c78ba4c251beb172ed30252c426df062142f7541",
+            "trials": [
+              {
+                "method": "explorer",
+                "windowMs": 155.11,
+                "freshInboxObservedMs": 405.63,
+                "focused": true
+              },
+              {
+                "method": "explorer",
+                "windowMs": 104.66,
+                "freshInboxObservedMs": 116.17,
+                "focused": true
+              },
+              {
+                "method": "explorer",
+                "windowMs": 133.12,
+                "freshInboxObservedMs": 151.99,
+                "focused": true
+              },
+              {
+                "method": "tray",
+                "windowMs": 41.63,
+                "freshInboxObservedMs": 61.91,
+                "focused": true
+              },
+              {
+                "method": "tray",
+                "windowMs": 32.75,
+                "freshInboxObservedMs": 40.42,
+                "focused": true
+              },
+              {
+                "method": "tray",
+                "windowMs": 31.99,
+                "freshInboxObservedMs": 43.93,
+                "focused": true
+              }
+            ]
+          },
+          {
+            "receiptSha256": "5f38ca4211c5c365313807cc408ded67713d843759e701f96dc2fdf01797942a",
+            "trials": [
+              {
+                "method": "tray",
+                "windowMs": 25.6,
+                "freshInboxObservedMs": 230.18,
+                "focused": true
+              },
+              {
+                "method": "shortcut",
+                "windowMs": 672.01,
+                "freshInboxObservedMs": 694.45,
+                "focused": true,
+                "launcherCreatedMs": 642.09,
+                "shellReturnedMs": 656.82
+              },
+              {
+                "method": "tray",
+                "windowMs": 33.6,
+                "freshInboxObservedMs": 64.57,
+                "focused": true
+              },
+              {
+                "method": "shortcut",
+                "windowMs": 208.99,
+                "freshInboxObservedMs": 234.69,
+                "focused": true,
+                "launcherCreatedMs": 190.73,
+                "shellReturnedMs": 200.46
+              },
+              {
+                "method": "tray",
+                "windowMs": 33.5,
+                "freshInboxObservedMs": 40.61,
+                "focused": true
+              },
+              {
+                "method": "shortcut",
+                "windowMs": 163.6,
+                "freshInboxObservedMs": 241.86,
+                "focused": true,
+                "launcherCreatedMs": 135.95,
+                "shellReturnedMs": 146.53
+              }
+            ]
+          }
+        ],
+        "allCompletedTrialsFocusedTheSameResidentDeskWithinEachRun": true,
+        "allCompletedTrialsSettledOnOneDeskProcessForTheChannel": true,
+        "backgroundFirstShortcut": {
+          "method": "An additional installation opened its shortcut from a background caller before any foreground interaction. After six seconds the resident window was visible without focus and the new Inbox row had still not been observed.",
+          "receiptSha256": "0ff4810dd65615b7fb400cebcae513f18f1bc8f9cf65f64c21727669f623f05b",
+          "trials": [
+            {
+              "method": "shortcut",
+              "windowMs": 578.44,
+              "freshInboxObservedMs": null,
+              "focused": false,
+              "launcherCreatedMs": 544.94,
+              "shellReturnedMs": 562.31
+            }
+          ]
+        },
+        "backgroundFocusRecovery": {
+          "method": "A fresh named installation repeated the background shortcut activation. A new question was absent after six seconds without focus. The window was then focused on the hidden desktop and the same question was observed in the native accessibility tree. The interval below starts when the observer first detected focus.",
+          "receiptSha256": "1867c684751117a439abe641d099b59fee6425ceb79c3755d8441782fb0f8d55",
+          "trial": {
+            "method": "shortcut",
+            "windowMs": 617.88,
+            "freshInboxObservedMs": null,
+            "focused": false,
+            "launcherCreatedMs": 586.83,
+            "shellReturnedMs": 601.63
+          },
+          "freshRowObservedMsFromFirstObservedFocus": 21.42,
+          "residentDeskReused": true
+        },
+        "allFiveNamedInstallationsRemoved": true
+      },
+      "nvdaInbox": {
+        "version": "2026.3.2",
+        "officialRelease": "https://github.com/nvaccess/nvda/releases/tag/release-2026.3.2",
+        "readerDistributionSha256": "daf2abfe6f94ba4cb842d39f1a65224a6c6954ad1cb965332d554b70169bd13e",
+        "receiptSha256": "a01062177f02126d251a80edd7bb29c12a9225b2a781b05e800c1af2e20a9524",
+        "method": "Portable NVDA with a disposable profile, Windows OneCore and I/O logging in an isolated Windows session. Keyboard input operated the packaged Desk. The receipt retains fixture control names, roles and states from NVDA speech sequences between key presses.",
+        "observedAnnouncements": [
+          [
+            "Keyboard fixture 1",
+            "toggle button",
+            "pressed"
+          ],
+          [
+            "Keyboard fixture 2",
+            "toggle button",
+            "not pressed"
+          ],
+          [
+            "Oak (recommended)",
+            "button"
+          ],
+          [
+            "Willow",
+            "button"
+          ],
+          [
+            "Oak (recommended)",
+            "button"
+          ],
+          [
+            "Willow",
+            "button"
+          ],
+          [
+            "Keyboard fixture 2",
+            "toggle button",
+            "pressed"
+          ],
+          [
+            "Harbor (recommended)",
+            "button"
+          ],
+          [
+            "Meadow",
+            "button"
+          ],
+          [
+            "Other actions",
+            "button"
+          ],
+          [
+            "Mark as not needed",
+            "button"
+          ]
+        ],
+        "secondOwnerPendingUntilDismissal": true,
+        "secondOwnerReceivedNotNeededWithoutChoice": true,
+        "scope": "The child session had no audio output device. This checks outgoing speech text, keyboard navigation and answer delivery. Listening quality, other readers and other Desk pages remain unverified.",
+        "nonDefaultAnswerReceivedByRequestingOwner": "Willow"
+      },
+      "androidPhoneReplies": {
+        "androidApi": 34,
+        "client": "ntfy Android 1.25.2, F-Droid release flavor",
+        "androidAppRelease": "https://github.com/binwiederhier/ntfy-android/releases/tag/v1.25.2",
+        "apkSha256": "8a1075c0963caa1e0dc404996531bc641cb2b982f92a4bc692d4999f9eb53f39",
+        "apkSignerSha256": "6e145d7ae685eff75468e5067e03a6c3645453343e4e181dac8b6b17ff67489d",
+        "server": "ntfy 2.38.3 on loopback, default-deny topics",
+        "windowsClientAndDesk": "Unmodified Windows release executables",
+        "testDaemon": "Built from the packaging revision with TLS trust scoped to the disposable CA. The packaged daemon rejected the private CA. A separate setup helper seeded the test settings before startup.",
+        "testDaemonSha256": "741da7021948874f49aefa36e8e009914269e5b31e182b073de40b913754bd73",
+        "interaction": "Android System UI displayed both choices on the same notification in the Silent section. A touch on the non-default action went through the native ntfy app. The client displayed the acknowledgement and its original ask ID in each case.",
+        "cases": [
+          {
+            "questionState": "open",
+            "tapped": "Test B",
+            "ownerReceived": "Test B",
+            "savedAnswerRows": 1,
+            "acknowledgementSeenInAndroid": "Answer recorded: Test B",
+            "receiptHashes": {
+              "result.json": "00aed1ec63f06858f4ae28da8ce4e2370a2830211a0679c0cb90eaa827e47c8b",
+              "android-notification.json": "2a2c700c6f2494d1c061090b7d6734124bd7ee47bc9d6db7a8a88cb09c589565",
+              "app-acknowledged.json": "5fbcf81b4053009adef6466c8709245ec97fbbfa141fd82fe839f10fb2d7dccc"
+            }
+          },
+          {
+            "questionState": "withdrawn",
+            "tapped": "Test B",
+            "ownerReceived": null,
+            "savedAnswerRows": 0,
+            "acknowledgementSeenInAndroid": "This reply was not applied",
+            "receiptHashes": {
+              "result.json": "85bb0986319f0c487c566610cc0e144587e822e73e3af8da10f9034ad60befcc",
+              "android-notification.json": "d5dda3ab1247a7a2b93d443eb7b4455417d22cf38d6f482cf63cfaa6c2917907",
+              "app-acknowledged.json": "6f8473cb0a00158418ce941f3143081165621f6265d95f039caeee3760839da0"
+            }
+          }
+        ],
+        "physicalHandsetTested": false,
+        "audibleOutputTested": false,
+        "publiclyTrustedDeploymentTested": false,
+        "isolatedAvdRemoved": true
+      }
+    },
+    "antigravity": {
+      "cliVersion": "1.5.22",
+      "printedAddRemoveCommandsPreservedOtherServer": true,
+      "setupReceiptSha256": "96ce9570cc82eec0d0fbdd08b92485728a6c44af77c4cfb49120b26d2d67c7b1",
+      "dedicatedOwnerRoundTrip": {
+        "processes": 2,
+        "resumedSameConversationId": true,
+        "firstProcessLeftAskPending": true,
+        "nativeDeskChoice": "Test B",
+        "resumedHostReportedSavedChoice": true,
+        "receiptSha256": "8672996618e7db75feba593e337c2c091d70ad9104c7143c97907fc6693dab72"
+      },
+      "separateGlobalAndWorkspaceRegistrations": {
+        "cli": {
+          "toolCounts": {
+            "global": 12,
+            "project": 12
+          },
+          "receiptSha256": "b806cd89a34158f8541ded3a30ff247198027077b02d300e9b097f34a2c95ba3",
+          "registrations": {
+            "global": true,
+            "project": true
+          }
+        },
+        "app": {
+          "toolCounts": {
+            "global": 12,
+            "project": 0
+          },
+          "receiptSha256": "04bb4907dab7c2dfffaa0d748431136da1917bea8699edac1643e758f7382680",
+          "observationSeconds": 3.56,
+          "markedFixtureWorkspaceTrusted": false,
+          "seatReceiptSha256": "5129232f6b986f45c221faca5e481ddcf1d30ee66cba771791e9089351a42127"
+        },
+        "ide": {
+          "toolCounts": {
+            "global": 12,
+            "project": 0
+          },
+          "receiptSha256": "1c6f41137d36bc5435f5d7fb963157b26390f3ffd566a014fdedf7c817a98e12",
+          "observationSeconds": 65.25,
+          "markedFixtureWorkspaceTrusted": true,
+          "seatReceiptSha256": "e611fe171607d247046a1dc137b452a9a73ffe05614c0a84c1c8424ca1b5be20"
+        }
+      },
+      "appVersion": "2.35.1",
+      "ideVersion": "2.8.0"
+    },
+    "codexWake": {
+      "cliVersion": "codex-cli 0.172.0",
+      "provider": "deterministic loopback Responses provider",
+      "intendedCompletedChatRetrievedDeskAnswer": true,
+      "comparisonChatReceivedAnswer": false,
+      "context": {
+        "approval": "never",
+        "sandbox": {
+          "type": "read-only"
+        },
+        "originalFolder": true
+      },
+      "queueAcceptanceMarkedUnconfirmed": true,
+      "receiptSha256": "8044a90811543d3088da9cf3455534566c93b0a623208fd3bc380cd8db4cdedc"
+    },
+    "boardRecovery": {
+      "clients": 3,
+      "oneConcurrentWinner": true,
+      "durableClaimAfterDaemonCrash": true,
+      "originalMcpConnectionsRecovered": true,
+      "renewReleaseReclaim": true,
+      "supersededFenceRejected": true,
+      "finalResultVisibleToRequester": true,
+      "receiptSha256": "aae971728c4b78959ce65c884c56be3c8bedd65550b8e31e029bfd7b1ca072f4"
+    },
+    "packagingChecks": {
+      "winGetManifestSha256": "f845c01fcc6fe1dd67c4c1d247bec1e54cac46ee6f6ebf52f0841086d5c92b8d",
+      "claudeStrictValidationSha256": "6749d6e88dc4b061681fb924c46378c266c36ebc1f61a14003b18874d6694e1a",
+      "mcpProtocolVersions": [
+        "2025-06-18",
+        "2026-07-28"
+      ],
+      "twelveToolsWithoutOutputSchema": {
+        "windows": "7fc1ef3e0696e8aa26ab22dc6963612f70696a3fdbc6bea83c009decb29b0b64",
+        "linux": "7fc1ef3e0696e8aa26ab22dc6963612f70696a3fdbc6bea83c009decb29b0b64"
+      },
+      "hostedWinGetPreflight": {
+        "job": "https://github.com/skulitom/Agentbolt/actions/runs/46965408777/job/143764838310",
+        "environment": "Disposable Windows Server 2025 VM, standard user with separate profile",
+        "clientVersion": "1.11.510",
+        "candidateInstallAttempted": false
+      }
+    },
+    "hostedSourceCi": {
+      "url": "https://github.com/skulitom/Agentbolt/actions/runs/46950066130",
+      "jobs": {
+        "licenses": "success",
+        "windows": "success",
+        "linux": "success"
+      }
+    },
+    "hostedReleaseRehearsal": {
+      "workflowRevision": "858d0fc8534d913650e0862a4464e8b1566dfb7b",
+      "run": "https://github.com/skulitom/Agentbolt/actions/runs/46953476079",
+      "trigger": "manual branch run with validate_only=true",
+      "conclusion": "success",
+      "jobs": {
+        "windows": {
+          "url": "https://github.com/skulitom/Agentbolt/actions/runs/46953476079/job/143721099047",
+          "completedUtc": "2026-12-02T19:56:21Z",
+          "checks": [
+            "Formatting",
+            "Windows checks",
+            "License policy and notices",
+            "Package and derive manifests from the real archive",
+            "Verify packaged file checksums",
+            "Validate distribution schemas"
+          ],
+          "upload": "skipped"
+        },
+        "linux": {
+          "url": "https://github.com/skulitom/Agentbolt/actions/runs/46953476079/job/143721099893",
+          "completedUtc": "2026-12-02T19:41:32Z",
+          "checks": [
+            "Formatting",
+            "Linux checks",
+            "License policy and notices",
+            "Package and derive manifests from the real archive",
+            "Verify packaged file checksums"
+          ],
+          "upload": "skipped"
+        }
+      },
+      "uploadedArtifacts": 0,
+      "draftAndAttestationJob": "skipped",
+      "scope": "Both hosted ZIPs were built at the workflow revision. The local review ZIPs were built at the packaging revision. Their application source, Rust toolchain and dependency lockfile match."
+    }
+  },
+  "remaining": [
+    "72 uninterrupted hours on these executables; the 1ce409b run has its own evidence.",
+    "Desktop notification actions on a supported desktop and full Windows handoff to Claude Desktop and Codex Desktop.",
+    "Antigravity asks from the graphical hosts and visible resume into the intended Windows Terminal transcript.",
+    "Real handset/public TLS, a second physical computer, live workflow adoption, broader accessibility and independent final security review."
+  ]
+}

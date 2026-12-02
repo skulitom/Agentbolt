@@ -64,8 +64,14 @@ Before collecting status, bounded directory-entry walks refuse symbolic links/re
 metadata and the working tree, and refuse unlisted nested repositories. The working-tree walk skips
 already-checked Git metadata and indexed submodule contents. Unreadable entries
 or more than 100,000 entries/two seconds make the scan unknown; large or linked working trees may therefore
-need a smaller dedicated checkout. This protects ordinary path boundaries, not malicious same-user
-directory replacement races. Actual Windows junction behavior still needs a fixture check.
+need a smaller dedicated checkout. Concurrent directory replacement by another same-user process
+remains outside this check.
+
+The packaged Windows daemon scanned three disposable repositories configured in the Desk. Both
+PR and merge checks cleared an unrelated file in the ordinary repository and reported a collision
+on the edited file. Each check returned unknown and exit code 1 for a repository containing an
+NTFS directory junction and for one containing a directory Windows denied permission to list.
+[Candidate evidence](CANDIDATE-f7f28d7.json).
 
 Before opening a PR, pass the actual changed paths (both sides of a rename) to `work_holds` with
 `action: check` and `stage: pr_open`; repeat with `stage: merge` immediately before merging. Relative

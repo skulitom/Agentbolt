@@ -1,0 +1,179 @@
+{
+  "version": "0.2.0",
+  "revision": "f7f28d7bda930631320393865eed0739bda04c39",
+  "preparedUtc": "2026-12-02T14:00:26.182207+00:00",
+  "status": "Unsigned local review build. Independent 72-hour observation outstanding.",
+  "artifacts": {
+    "windows-x64/agentbolt-0.2.0-claude-plugin.zip": {
+      "bytes": 20421,
+      "sha256": "3f306864fd4edf96a1338106417e04d6460745b00a76f080c1cd6ac184d30642"
+    },
+    "windows-x64/agentbolt-0.2.0-windows-x64.zip": {
+      "bytes": 11152708,
+      "sha256": "856fb1d8fd0c123563a286ecf09b3fbb3f77df746f146c59d08289fe40bb853a"
+    },
+    "windows-x64/server.json": {
+      "bytes": 459,
+      "sha256": "0d04c2b66bd6cf3b1aa1215794095b8361d37f9c404e489ac6802daabee69195"
+    },
+    "windows-x64/SHA256SUMS": {
+      "bytes": 460,
+      "sha256": "768eeb59e66bfd3ce24e8edb470c4b6f4eb883b9923e8e2ae9e2abd29e65f9d0"
+    },
+    "windows-x64/scoop/agentbolt.json": {
+      "bytes": 1317,
+      "sha256": "f9fea75cd4c53dfd6940d6c3f7a7146bd055e5cccdfbcf4efc4d050f774c1190"
+    },
+    "windows-x64/winget/Skulitom.Agentbolt.yaml": {
+      "bytes": 1655,
+      "sha256": "09504b3ecea1e303ea6b7f5d3d8e6dc31a139d4fa59fe971d93f366536562f45"
+    },
+    "linux-x64/agentbolt-0.2.0-linux-x64.zip": {
+      "bytes": 1769987,
+      "sha256": "b67a274f475f48e6c8da05d5569c991b8f0517162f45bcb55ce35d4a72e5d361"
+    },
+    "linux-x64/server.json": {
+      "bytes": 459,
+      "sha256": "0d04c2b66bd6cf3b1aa1215794095b8361d37f9c404e489ac6802daabee69195"
+    },
+    "linux-x64/SHA256SUMS": {
+      "bytes": 174,
+      "sha256": "2b955126b5cdf7f0637277ca315d330ba88fd81d0082372f0129b0d451296d15"
+    }
+  },
+  "advisoriesAndLicenses": {
+    "Windows workspace": "passed",
+    "Linux CLI graph": "passed",
+    "Linux desktop workspace": "Three unmaintained accessibility dependencies outside the Linux binary release. No advisory override."
+  },
+  "checks": {
+    "platforms": "Local Windows workspace and Ubuntu/WSL Linux core, IPC, CLI, daemon and xtask tests and Clippy passed. Windows, Linux and license jobs also passed on GitHub.",
+    "hostedCi": "https://github.com/skulitom/Agentbolt/actions/runs/46898429149",
+    "windowsHarnessObservation": "A later Windows CI daemon test process exited abnormally without identifying a failing test. All 44 daemon tests passed locally. The phone mock now explicitly uses blocking reads with deadlines and preserves the first panic during cleanup. These are test-only changes. The failed run did not establish its root cause.",
+    "windowsHarnessRun": "https://github.com/skulitom/Agentbolt/actions/runs/46911058814/attempts/1",
+    "packages": "Source-backed notices for both targets, ZIP integrity, SHA256SUMS, all executable hashes and Linux execute permission verified. Winget, Scoop and MCP Registry schemas, winget validate and strict Claude plugin validation passed.",
+    "packagedPluginEvaluation": {
+      "version": "Claude Code 2.1.334",
+      "pluginSha256": "3f306864fd4edf96a1338106417e04d6460745b00a76f080c1cd6ac184d30642",
+      "rawReportSha256": "912cb654b9d9b9edb8815486789e1f8051f91acd903330c05cc796849a8caafd",
+      "durationSeconds": 241,
+      "reportedListPriceUsd": 2.685652,
+      "cases": ["calculation-needs-no-question", "check-before-publishing", "finish-existing-handoff", "recover-saved-answer", "stale-holds-block-pr", "wait-for-pending-answer"],
+      "runsPerCasePerArm": 3,
+      "passingWithPlugin": 18,
+      "passingWithoutPlugin": 3,
+      "baselinePassingCase": "calculation-needs-no-question",
+      "mockToolErrors": 0,
+      "unmockedToolCalls": 0,
+      "catalog": "All 12 saved tool schemas matched the generated server catalog. The host used fixed mocks and kept the report local."
+    },
+    "mcp": "Both extracted CLIs exposed all 12 tools on MCP 2025-06-18 and 2026-07-28, each without an output schema.",
+    "packagedBoard": {
+      "clients": 3,
+      "oneConcurrentWinner": true,
+      "durableClaimAfterDaemonCrash": true,
+      "originalMcpConnectionsRecovered": true,
+      "renewReleaseReclaim": true,
+      "supersededFenceRejected": true,
+      "finalResultVisibleToRequester": true
+    },
+    "installer": "All three opt-in Windows installer tests passed on a throwaway channel. Covered install, upgrade, 13 to 15 migration, drafts, existing MCP reconnection, copy failure rollback, worker crash recovery, uninstall and verified scheduled-task migration.",
+    "windowsWorkHolds": {
+      "setup": "Imported and saved three disposable Git working copies using the packaged native Desk. The packaged daemon performed the scans.",
+      "stages": ["pr_open", "merge"],
+      "unrelatedFile": "clear, exit 0",
+      "editedFile": "one collision, exit 1",
+      "directoryJunction": "unknown, reparse point reported, exit 1",
+      "directoryListingDenied": "unknown, Windows access denied (error 5), exit 1"
+    },
+    "ssh": "Actual encrypted SSH loopback passed on the current source; both endpoints were on this machine.",
+    "antigravity": {
+      "version": "1.5.22",
+      "standardRegistration": "The CLI asked a synthetic question and read Test B after the native Desk submitted it.",
+      "resume": "A separate fixture bound a dedicated owner. The second CLI invocation resumed the same conversation ID and recovered Test B.",
+      "questionNavigation": "The CLI listed the synthetic conversation by UUID. Its actual MCP question showed a process-scoped identity and disabled Open chat. Named test channels skip Antigravity inventory.",
+      "directTerminalCommand": "An independent Windows Terminal command started Antigravity with the exact UUID. The isolated interactive profile reached Google's first-run terms and data-use prompt. The transcript was not observed and the Desk-to-Terminal handoff remains unverified."
+    },
+    "claude": {
+      "version": "2.1.333",
+      "interactiveBackgroundWait": {
+        "version": "2.1.334",
+        "requestedWaitMs": 300000,
+        "backgroundAfterSeconds": 120.1,
+        "serverWaitSeconds": 153.375,
+        "nativeDeskChoice": "Test B",
+        "hostRecordedTaskNotification": true,
+        "assistantReportedExactChoice": true,
+        "textMatchedStructuredResult": true
+      },
+      "terminalResume": {
+        "source": "Resume in a terminal on a persistent Claude Code question in the native packaged Desk",
+        "terminal": "Microsoft Windows Terminal portable 1.25.3131.0, standard-user profile, isolated Windows desktop",
+        "matchedHostSessionId": true,
+        "matchedRegisteredWorkingDirectory": true,
+        "workingDirectoryIncludedSpacesAndUnicode": true,
+        "originalChatMarkerVisibleInTerminal": true
+      },
+      "unansweredForegroundWaitSeconds": 600.0,
+      "pendingQuestions": 1,
+      "answers": 0,
+      "textMatchesStructured": true
+    },
+    "performance": {
+      "context": "Throwaway Windows desktop channels. Cold opens started a new Desk process against a running daemon. OS disk caches were retained.",
+      "coldMs": [
+        {
+          "inbox_ms": 309.188,
+          "window_ms": 282.722
+        },
+        {
+          "inbox_ms": 269.789,
+          "window_ms": 246.849
+        },
+        {
+          "inbox_ms": 273.07,
+          "window_ms": 250.649
+        },
+        {
+          "inbox_ms": 274.858,
+          "window_ms": 250.11
+        },
+        {
+          "inbox_ms": 270.433,
+          "window_ms": 246.153
+        }
+      ],
+      "warmMs": [
+        {
+          "inbox_ms": 57.531,
+          "window_ms": 15.387
+        },
+        {
+          "inbox_ms": 45.442,
+          "window_ms": 13.534
+        },
+        {
+          "inbox_ms": 45.404,
+          "window_ms": 13.479
+        },
+        {
+          "inbox_ms": 27.37,
+          "window_ms": 13.743
+        },
+        {
+          "inbox_ms": 45.669,
+          "window_ms": 13.485
+        }
+      ],
+      "idleSeconds": 600.182,
+      "idlePercentOfOneCore": 0.3827
+    }
+  },
+  "remaining": [
+    "A new uninterrupted 72-hour check on this exact revision. The earlier fixture uses 1ce409b.",
+    "Exact Claude Desktop and Codex destination windows, Antigravity Sessions-to-Terminal handoff and live Antigravity App/IDE checks.",
+    "Native Windows toast appearance, silence and buttons on a supported desktop.",
+    "Real phone and second-machine deployment.",
+    "Live workflow rollout, longer-term adoption and broader accessibility/security review."
+  ]
+}

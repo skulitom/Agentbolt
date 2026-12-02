@@ -243,10 +243,16 @@ async fn encrypted_relay_preserves_identity_state_and_uncertain_write_semantics(
         })
         .unwrap();
     drop(service);
-    let exe = PathBuf::from(env!("CARGO_BIN_EXE_agentbolt"));
+    let exe = std::env::var_os("AGENTBOLT_SSH_TEST_EXE")
+        .map(PathBuf::from)
+        .unwrap_or_else(|| PathBuf::from(env!("CARGO_BIN_EXE_agentbolt")));
+    assert!(
+        exe.is_absolute() && exe.is_file(),
+        "expected an absolute path to the fixture CLI"
+    );
     let daemon = exe.with_file_name(format!("agentbolt-daemon{}", std::env::consts::EXE_SUFFIX));
     let _daemon = Process(
-        command(daemon)
+        command(&daemon)
             .args(["--channel", &channel, "--headless"])
             .env("AGENTBOLT_CHANNEL", &channel)
             .stdin(Stdio::null())
@@ -257,7 +263,9 @@ async fn encrypted_relay_preserves_identity_state_and_uncertain_write_semantics(
     );
     let mut ready = false;
     for _ in 0..200 {
-        if let Ok(mut client) = Client::connect(&names, Pipe::Mcp).await {
+        if let Ok(mut client) =
+            Client::connect_to(&names, Pipe::Mcp, std::slice::from_ref(&daemon)).await
+        {
             assert_eq!(
                 client.call(&McpOp::Status).await.unwrap()["channel"],
                 channel

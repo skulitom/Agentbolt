@@ -28,8 +28,12 @@ with your actual installed path.
 }
 ```
 
-The standard global file is `~/.gemini/config/mcp_config.json`. For an isolated Agentbolt channel,
-`agentbolt clients --channel NAME` prints the matching registration and removal commands.
+The global file, `~/.gemini/config/mcp_config.json`, worked in the CLI, App and IDE. For a
+project-only CLI setup, use `.agents/mcp_config.json` in the workspace. In CLI 1.5.22,
+`agy mcp list` showed the global entry only. A chat started in the workspace connected to both
+entries and registered with the Desk through each one.
+For an isolated Agentbolt channel, `agentbolt clients --channel NAME` prints the matching
+registration and removal commands.
 [Google's MCP configuration guide](https://antigravity.google/docs/mcp).
 
 ## Find a chat or pick up a reply
@@ -49,10 +53,37 @@ The standard global file is `~/.gemini/config/mcp_config.json`. For an isolated 
 
 ## Verified on Windows
 
+The PowerShell commands printed by the packaged `612a19a` CLI added and removed a global
+Antigravity registration in a fresh profile. The executable path contained spaces and an accented
+character. Running the add command twice kept one entry, and removal preserved an unrelated server.
+[Package and host checks](PACKAGE-612a19a.json).
+
 Antigravity CLI 1.5.22 asked a question using the standard registration above on a throwaway channel.
 The tester chose **Test B** in the native Desk. The active CLI conversation then read **Test B** through
 `desk_answers`. A second check used a dedicated owner across two MCP processes. Resuming that
 conversation by ID retrieved the exact saved choice after the first CLI process had exited.
-Opening Windows Terminal by clicking the Desk action and working inside the Antigravity App or IDE
-still need end-to-end checks.
-[Candidate evidence](CANDIDATE-1ce409b.json) · [Google's conversation commands](https://antigravity.google/docs/cli/conversations).
+The latest Windows package repeated that round trip with CLI 1.5.22. The first process asked and
+exited while the reply was pending. After the Desk saved **Test B**, a second process resumed the
+same conversation ID and reported **Test B**. [Current package evidence](PACKAGE-612a19a.json).
+In a fresh CLI 1.5.22 conversation, the CLI listed the exact ID while **Open chat** on the question
+was disabled. If that happens, use **Sessions → Antigravity** in your normal Desk to find the chat.
+Named test channels skip the Antigravity conversation list to keep ordinary chats out of test fixtures.
+
+On December 2, 2026, Antigravity App 2.35.1 and Antigravity IDE 2.8.0 each connected to the
+`f707dcc` Windows package in a fresh profile. Each client sent `server/discover` and `tools/list`,
+received all 12 Agentbolt tools and cached their schemas. The IDE workspace contained only fixture
+files and was marked trusted. The same synthetic server entry was present at both configuration
+locations, so this check establishes client discovery without identifying which file took precedence.
+An ask and reply initiated from each graphical client still need verification.
+[Packaged-client evidence](PACKAGE-f707dcc.json).
+
+On `612a19a`, the global and project files used different server names. The App discovered all 12
+tools from the global entry during onboarding. In the IDE, the tester trusted the fixture
+workspace, and the global entry returned all 12 tools. Project-entry discovery in the IDE
+was still unobserved after 65 seconds. The CLI registered through both entries. Use the global
+entry for the verified graphical setup. [Configuration checks](PACKAGE-612a19a.json).
+
+A separate Windows Terminal launch passed the exact conversation ID to Antigravity. Google's first-run
+terms and data-use prompt appeared before the transcript. Opening the intended transcript through
+the Desk's **Resume in a terminal** button remains unverified.
+[Candidate evidence](CANDIDATE-f7f28d7.json) · [Google's conversation commands](https://antigravity.google/docs/cli/conversations).

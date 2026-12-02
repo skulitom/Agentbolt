@@ -7,7 +7,9 @@ accepted = [
 ignore-build-dependencies = true
 ignore-dev-dependencies = true
 
-workarounds = ["chrono"]
+[constant_time_eq.clarify]
+license = "CC0-1.0 OR MIT-0 OR Apache-2.0"
+files = [{ path = "LICENSE-APACHE", license = "Apache-2.0", checksum = "62c7a1e35f56406896d7aa7ca52d0cc0d272ac022b5d2796e7d6905db8a3636a" }]
 
 [xtask.clarify]
 license = "MIT"

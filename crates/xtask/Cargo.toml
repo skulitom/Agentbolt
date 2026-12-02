@@ -12,4 +12,4 @@ anyhow.workspace = true
 serde_json.workspace = true
 sha2.workspace = true
 hex.workspace = true
-zip = { version = "6", default-features = false, features = ["deflate"] }
+zip = { version = "9.0.5", default-features = false, features = ["deflate"] }

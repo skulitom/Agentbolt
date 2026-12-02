@@ -1,0 +1,243 @@
+{
+  "packagingRevision": "f707dccace167cfa37b267c740666ea39744be86",
+  "runtimeEvidenceRevision": "f707dccace167cfa37b267c740666ea39744be86",
+  "artifacts": {
+    "windows-x64/SHA256SUMS": {
+      "bytes": 460,
+      "sha256": "1afccb6753f815a72554f894a9d9b1a3e5dd80ef876e2d6f36684a13a7db13b9"
+    },
+    "windows-x64/agentbolt-0.2.0-claude-plugin.zip": {
+      "bytes": 20419,
+      "sha256": "e5067360a548ae7e78ed7aafd770b8074f7c1ad1658f7a6391e46ac95b56b0c2"
+    },
+    "windows-x64/agentbolt-0.2.0-windows-x64.zip": {
+      "bytes": 11163874,
+      "sha256": "80def8dff2027f9bb0192a8a652339b661b5059cd160239dbf99f513dde41052"
+    },
+    "windows-x64/scoop/agentbolt.json": {
+      "bytes": 1317,
+      "sha256": "8afe3536e3d0a8f9c3a5f71885782034813153c2c145b9df2e80d4d3bd27db13"
+    },
+    "windows-x64/server.json": {
+      "bytes": 459,
+      "sha256": "0d04c2b66bd6cf3b1aa1215794095b8361d37f9c404e489ac6802daabee69195"
+    },
+    "windows-x64/winget/Skulitom.Agentbolt.yaml": {
+      "bytes": 1655,
+      "sha256": "43de396ade0362779d98f7aebfebec68e0fe093f5f17f89b12dc285cf87f9790"
+    },
+    "linux-x64/SHA256SUMS": {
+      "bytes": 174,
+      "sha256": "2a7e8375c42bf17c2b54454909508b12f75659768683a170d3d8172aa3f15ab9"
+    },
+    "linux-x64/agentbolt-0.2.0-linux-x64.zip": {
+      "bytes": 1777469,
+      "sha256": "fafe0c2a258d1b38ff5e176c063fa7aa46f7e8b57904e68289fdfd3662241ff3"
+    },
+    "linux-x64/server.json": {
+      "bytes": 459,
+      "sha256": "0d04c2b66bd6cf3b1aa1215794095b8361d37f9c404e489ac6802daabee69195"
+    }
+  },
+  "binarySha256": {
+    "agentbolt-daemon.exe": "2fcb2f692e0a06fd49dc897d7eb839d1b185e0f4b39f9471e7446aa2ed0df0a5",
+    "agentbolt-desk.exe": "76c3c772868e6693d92bbc197e8600790f1eb88eecffac8964306dfee42000f3",
+    "agentbolt.exe": "2fd2d8364ee1c88a4dd662c9bb94cd62402bb3ee533a308d715623b2e298041c",
+    "agentbolt": "7bd959266d989c64c0b3094e19c900b5425e2a43c40e7bcac3dda14bca6f3631"
+  },
+  "verified": {
+    "windows-x64": {
+      "projectMarkdownLinksResolved": 103,
+      "checkedExecutableNames": [
+        "agentbolt-daemon.exe",
+        "agentbolt-desk.exe",
+        "agentbolt.exe"
+      ]
+    },
+    "linux-x64": {
+      "projectMarkdownLinksResolved": 103,
+      "checkedExecutableNames": [
+        "agentbolt"
+      ]
+    },
+    "plugin": {
+      "changedFromEvaluatedPlugin": [
+        "README.md"
+      ],
+      "readmeChange": "pinned documentation URLs point to the packaging commit",
+      "projectMarkdownLinksResolved": 0
+    }
+  },
+  "validation": {
+    "passed": [
+      "Windows workspace tests and all-target Clippy",
+      "Linux CLI, core, IPC, daemon and packaging tests and all-target Clippy for those crates",
+      "Target-specific cargo-deny advisory and license checks for the Windows workspace and Linux CLI",
+      "Packaged MCP discovery on Windows and Linux at revisions 2025-06-18 and 2026-07-28, 12 tools each",
+      "Windows Package Manager manifest validation and Claude strict plugin validation (one optional listing-icon warning)"
+    ],
+    "unchangedFrom9c7818b": [
+      "agentbolt-daemon.exe",
+      "agentbolt-desk.exe",
+      "agentbolt"
+    ],
+    "codexCli": {
+      "dateUtc": "2026-12-02",
+      "version": "0.172.0",
+      "channel": "codex-nav-21f814e93af7",
+      "fixture": "Two native CLI chats in a disposable profile. A loopback Responses provider issued deterministic tool calls. No host metadata or Desk answers were injected.",
+      "agentboltCliSha256": "2fd2d8364ee1c88a4dd662c9bb94cd62402bb3ee533a308d715623b2e298041c",
+      "packagedAskMatchedSourceUuidAndWorkingDirectory": true,
+      "enabledOpenChatInNativeDesk": true,
+      "nativeDeskChoice": "Test B",
+      "resumeOlderChat": "A new exec resume process received the original ask ID and choice through desk_answers. The other chat had zero answers.",
+      "interactiveResume": "The native interactive CLI rendered the original marker, ask ID and saved Desk choice in a Windows pseudoconsole. The newer chat's marker was absent.",
+      "desktopPackage": "OpenAI.Codex 26.1120.6357.0 registers the codex protocol and contains the codex://threads/ route. The destination of an actual Desktop link remains unverified.",
+      "localReceiptSha256": "afca9e30c7b08e5f21b15f07e506ce451a2c0644cb6144d827ddc58758668f07",
+      "localReceiptAvailability": "A later fixture run overwrote this raw scratch file. The committed summary preserves the original observation. PACKAGE-dd88039.json records an independent repeat using the current binaries and a separately saved trace."
+    },
+    "inboxControls": {
+      "dateUtc": "2026-12-02",
+      "channel": "inbox-7d46718561",
+      "fixture": "Packaged CLI, headless daemon and native Desk in a separate Windows desktop session. All answers and mute changes went through the native Desk.",
+      "automaticAgentName": true,
+      "repeatedAskReturnedOriginalId": true,
+      "oneHourMuteSurvivedDaemonAndDeskRestart": true,
+      "notNeeded": "The original MCP client read a not_needed answer with no selected choice before and after restart.",
+      "unmute": "The second Desk showed Unmute. Clearing the mute and answering a later question recorded Test B and cleared the persisted mute deadline.",
+      "localReceiptSha256": "f4d76bbf26dc31527d66ec47b0349e0fee136d49752691cf55656068ba06a35e"
+    },
+    "windowsInstaller": {
+      "immediate-1": {
+        "passed": 1
+      },
+      "immediate-2": {
+        "passed": 1
+      },
+      "immediate-3": {
+        "passed": 1
+      },
+      "expanded": {
+        "passed": 3
+      }
+    },
+    "startup": {
+      "measuredWith": "9c7818b packaged daemon and Desk, byte-identical in f707dcc",
+      "context": "Process-cold launches against an already running daemon, OS caches retained. Warm launches reused the hidden Desk.",
+      "cold": [
+        {
+          "windowMs": 485.77,
+          "inboxMs": 509.82
+        },
+        {
+          "windowMs": 245.64,
+          "inboxMs": 267.27
+        },
+        {
+          "windowMs": 242.71,
+          "inboxMs": 265.39
+        },
+        {
+          "windowMs": 244.94,
+          "inboxMs": 266.75
+        },
+        {
+          "windowMs": 240.55,
+          "inboxMs": 266.08
+        }
+      ],
+      "warm": [
+        {
+          "windowMs": 16.8,
+          "inboxMs": 61.84
+        },
+        {
+          "windowMs": 14.13,
+          "inboxMs": 30.66
+        },
+        {
+          "windowMs": 13.41,
+          "inboxMs": 50.15
+        },
+        {
+          "windowMs": 13.0,
+          "inboxMs": 29.01
+        },
+        {
+          "windowMs": 13.13,
+          "inboxMs": 48.29
+        }
+      ],
+      "allColdWindowsWithin300ms": false,
+      "idleSeconds": 600.187,
+      "idlePercentOneCore": 0.36187
+    },
+    "phone": {
+      "service": "Stock ntfy 2.38.3 on loopback with SQLite cache",
+      "upstreamArchiveSHA256": "b47bbfb7f93f0993aa19fc0412a686f11ea350644fcea598b8c37bcae3ced9e8",
+      "context": "Native packaged f707dcc CLI and Desk with a disposable daemon trusting the private fixture CA. The stock daemon refused that CA. Both fixture runs seeded only phone settings before starting the daemon. The caller executed the advertised HTTP action as a scripted subscriber.",
+      "readAccessHTTP": {
+        "anonymous fixture-questions": 403,
+        "anonymous fixture-replies": 403,
+        "desk fixture-questions": 200,
+        "desk fixture-replies": 200,
+        "subscriber fixture-questions": 200,
+        "publisher fixture-replies": 403
+      },
+      "openQuestion": {
+        "case": "open",
+        "answerRows": 1,
+        "acknowledgement": "Answer recorded: Test B",
+        "completedReceipts": 1,
+        "cursorReachedSecondTap": true
+      },
+      "withdrawnQuestion": {
+        "case": "withdrawn",
+        "answerRows": 0,
+        "acknowledgement": "This reply was not applied",
+        "completedReceipts": 1,
+        "cursorReachedSecondTap": true
+      },
+      "serverRestartWhileDaemonOffline": true,
+      "observedSameSecondReplay": {
+        "afterFirst": [
+          "second"
+        ],
+        "afterSecond": [
+          "first"
+        ]
+      }
+    },
+    "previousPackageFailure": "9c7818b stopped an immediate reinstall when a newly started Desk had no ready control endpoint. f707dcc adds a bounded connection wait. Both builds preserve the existing installation when preparation fails.",
+    "antigravityDesktopDiscovery": {
+      "platform": "Windows, separate desktop with fresh disposable profiles",
+      "server": "f707dcc packaged agentbolt.exe mcp --client antigravity over stdio on unique named channels",
+      "configuration": "Same test entry in global and workspace MCP files. The temporary IDE workspace was trusted. A local stdio bridge recorded protocol method names and returned tool names.",
+      "hosts": {
+        "app": {
+          "version": "2.35.1",
+          "observedMethods": [
+            "server/discover",
+            "tools/list"
+          ],
+          "returnedTools": 12,
+          "cachedToolSchemas": 12
+        },
+        "ide": {
+          "version": "2.8.0",
+          "observedMethods": [
+            "server/discover",
+            "tools/list"
+          ],
+          "returnedTools": 12,
+          "cachedToolSchemas": 12
+        }
+      }
+    }
+  },
+  "remaining": [
+    "An uninterrupted 72-hour observation on the current candidate. The ongoing run started on 1ce409b.",
+    "Normal-desktop notification behavior, exact Claude Desktop and Codex navigation, the visual Antigravity Sessions-to-Terminal handoff and a complete ask and reply initiated from the graphical Antigravity App and IDE.",
+    "A physical handset and publicly trusted ntfy deployment, a physical second machine, live workflow rollout, adoption and broader accessibility review."
+  ]
+}

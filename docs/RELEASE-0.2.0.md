@@ -4,11 +4,42 @@ The expanded M2–M7 features are implemented, with integration fixes and releas
 progress. This candidate has not been tagged or published. See [NEXT.md](../NEXT.md), the
 [feature inventory](FEATURE-INVENTORY.md) and [expanded validation](EXPANDED-VALIDATION.md) for current
 coverage and outstanding checks. Earlier [release evidence](PRODUCTION-READINESS.md) describes older code.
+
+With wake enabled in the Desk, the `612a19a` Windows daemon resumed a completed Codex chat on
+CLI 0.172.0. That chat retrieved its answer in its original working directory with its original
+sandbox and approval settings. Four of five process-cold windows met 300 ms and all five inboxes
+were ready within 624 ms. Ten direct reopens showed the resident window within 24 ms and the Inbox
+within 87 ms. The hidden app averaged 0.29% of one CPU core over ten minutes. The 72-hour run on
+these binaries is still outstanding. [Release measurements](PACKAGE-612a19a.json).
+
+Nine tray clicks and three double-clicks on the installed shortcut in File Explorer focused the
+existing Desk. The slowest window appeared in 155 ms and the slowest new Inbox row in 406 ms.
+Programmatic shortcut activation took up to 839 ms. One background activation showed the window
+without focus. In a repeat, the new Inbox row appeared within 22 ms of observed focus.
+[Windows launch measurements](PACKAGE-612a19a.json).
+
+An isolated Windows installation upgraded from 0.1 with two active MCP clients. The installer
+stopped with the old Desk open and succeeded on retry after it closed. Both clients kept working, an existing
+answer retained its details, and a client retrieved a new Desk answer to its formerly held question.
+In a separate check, Windows opened a notification body URL and revealed the intended question in the
+existing Desk in 398 ms on first use and about 20–26 ms on repeat opens. Actual popup appearance, silence
+and button clicks still need a check on the current package. [Upgrade and notification evidence](PACKAGE-612a19a.json).
+
+When an MCP client is still running during Windows uninstall, Agentbolt parks its executable in the
+user's temporary folder. Uninstalling the same channel again after that client exits reclaims the
+file. Temporary executables left by older versions have no channel identifier and are left for
+Windows or the user to clean up.
+
 Isolated validation resumed on 2 December 2026 after the October pause. The current Windows and Linux
 builds include the later UX, local session search, automatic agent access and Google Antigravity
-integration. The current candidate passed platform tests, license and notice checks, local package
-validation, isolated installer checks and cold and warm Desk latency targets. The 72-hour reliability
-observation is in progress. [Candidate hashes, measurements and remaining checks](CANDIDATE-1ce409b.json).
+integration. The dependency refresh at `f7f28d7` passed platform tests, license and notice checks,
+local package validation, isolated installer checks and cold and warm Desk latency targets.
+[Candidate hashes and measurements](CANDIDATE-f7f28d7.json).
+
+The subsequent phone polling fix keeps the saved checkpoint stable when ntfy replays earlier taps.
+Private ntfy tests covered offline recovery, double taps and withdrawn questions using a fixture
+certificate authority and the packaged Desk. A physical handset, a publicly trusted deployment and
+72 hours on the updated binaries remain open. [Phone service validation](PHONE-REPLIES.md#isolated-service-validation).
 
 Antigravity can register Agentbolt through its local MCP configuration. **Sessions → Antigravity**
 searches CLI-listed chats by title or conversation ID and offers terminal resume. The CLI reports
@@ -30,8 +61,9 @@ and deadline. Daily budgets and the Digest are gone. **Not needed** tells an age
 **Mute this agent** keeps its questions silent and at the bottom. Notifications remain silent and are grouped
 per agent. **Open chat** links questions and agents to their originating session where the host supplies one.
 Local CLI sessions also offer **Copy resume command**, with the original folder in its tooltip. Remote
-sessions and older questions without a recorded source computer remain copy-only. Automatic terminal
-resume still needs confirmation on this PC, whose default Terminal profile requests administrator consent.
+sessions and older questions without a recorded source computer remain copy-only. On an isolated Windows
+desktop, **Resume in a terminal** reopened the exact Claude Code conversation and its original project
+folder in a standard-user Terminal profile. The normal elevated Terminal profile still needs verification.
 
 Edited answers can be sent as an atomic batch. Unsent drafts survive restarts and coordinated upgrades.
 Optional yes/no fields retain “Not answered” unless a value is chosen or supplied as the question's default.
@@ -51,14 +83,12 @@ Unicode paste and Activity exports use the system clipboard. Activity records di
 answers; historical answers without interaction evidence remain unknown. Linked Beads handoffs preserve
 the exact issue identity even when titles match, and imports disable Beads write commands and automatic pushes.
 
-Codex answer wake remains explicitly opt-in per owner. Live checks confirm receipt in active and idle loaded
-chats with their original sandbox and approval policy. An unloaded chat did not automatically resume on the
-tested Codex version even though its queue command succeeded. Queue acceptance is now recorded separately
-from confirmed delivery; answers remain in normal checkpoint reads when the chat resumes. The database
-upgrade preserves explicit relay confirmations and resurfaces older unconfirmed queue records within the
-normal 14-day checkpoint window. Exact-ID reads remain available afterward. Archived chats reject the
-queue command. See the live-client evidence before
-relying on unattended wake for a particular host version.
+Codex wake is opt-in per owner. With the `1a90dbc` Windows daemon and Codex CLI 0.172.0, answering
+a completed chat in the Desk started its next turn in the original folder with its original
+sandbox and approval policy. The daemon requests resume on supporting CLIs and uses plain queueing
+on older clients. An idle chat held by a separate Codex server picked up its message by the 11.5-second observation. Archived
+chats reject the queue command. Answers remain available at normal checkpoints for 14 days and by
+exact ID afterward. [Host checks and limitations](LIVE-CLIENT-CHECKS.md#opt-in-codex-wake-on-01720).
 
 ## Install or upgrade on Windows x64
 
@@ -86,6 +116,20 @@ with the source revision and executable hashes. The Claude plugin ZIP contains t
 manifest, MCP configuration and skills. The release workflow creates a draft release with SHA-256
 checksums and GitHub build attestations. Windows code signing is deferred beyond 0.2.
 
-Winget, Scoop and MCP Registry manifests are prepared from the archive's actual checksum. Their presence is
-not a claim that a public package repository has accepted them. Do not publish a manifest before its matching
-release URL is available and the remaining readiness checks pass.
+To rehearse the build on GitHub, select a branch under **Actions → Release candidate → Run workflow**
+and enable **Build and check the release without uploading packages or creating a draft**. Both runners
+check the packages and put their file checksums in the run summary.
+
+On 2 December 2026, the Windows and Linux runners completed this rehearsal at `858d0fc`. Both built
+unsigned 0.2.0 ZIPs and verified their checksums. Windows also validated the WinGet, Scoop and MCP Registry
+manifests. The run uploaded zero artifacts and skipped the draft and attestation job. The separate local
+review ZIPs are from `612a19a`. Both revisions have the same application source, Rust toolchain and
+dependency lockfile. [GitHub Actions run](https://github.com/skulitom/Agentbolt/actions/runs/46953476079).
+
+Scoop 0.6.0 installed, upgraded and uninstalled the Windows app using a local bucket and the actual
+candidate ZIP. It checked the archive hash and the original open question survived the upgrade and
+uninstall. WinGet validated the manifest. The test host has local-manifest installation disabled.
+A separate disposable Windows Server 2025 runner launched WinGet 1.11.510 under a standard account.
+Installation of Agentbolt through WinGet and public distribution through Scoop, WinGet and the MCP
+Registry remain open. [Hosted WinGet preflight](https://github.com/skulitom/Agentbolt/actions/runs/46965408777/job/143764838310).
+[Package-manager checks](PACKAGE-612a19a.json).

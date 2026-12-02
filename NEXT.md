@@ -3,8 +3,104 @@
 The design and milestones are in Compass's `work/2026-10-18-agentbolt/PLAN.md` (v4). 0.1 was M0 plus most of M1.
 The current 0.2 source includes M2–M7 and the later UX work. This list tracks what remains before production readiness.
 
-**2 December 2026 — isolated release validation resumed.** The current packaged application is
-`1ce409b`. The normal Windows installation is on the Antigravity integration commit `cf4e258`.
+**Current review build, `612a19a`.** Windows uninstall now reclaims only executables parked by
+the same channel. An isolated install with an open MCP client parked its executable and a later
+uninstall reclaimed it. The packaged daemon woke the intended completed Codex chat, and Antigravity
+CLI recovered an answer after resuming by conversation ID. Windows and Linux checks passed.
+The current binaries still need their own uninterrupted 72 hours. [Package and release checks](docs/PACKAGE-612a19a.json).
+
+On Windows, the original 0.1 installer and two 0.1 MCP clients upgraded to this package on a
+throwaway channel. The installer stopped safely with the old Desk open. After the Desk closed,
+both clients stayed connected, a held question moved into the Inbox exactly once and an existing
+answer retained its choice, note and timestamp. An old client retrieved the new Desk's answer.
+The registered notification URL revealed the existing Desk in 398 ms on the first activation and
+about 20–26 ms on repeats. The slowest of five process-cold starts took 574 ms, with its Inbox ready in
+624 ms. All ten direct warm reopens showed the window within 24 ms. A real popup, its sound and
+its button still need observation on this build. [Windows evidence](docs/PACKAGE-612a19a.json).
+
+Nine tray clicks showed the resident Desk in 19–42 ms, with each fresh Inbox row visible within
+268 ms. Double-clicking the installed shortcut in File Explorer took 105–155 ms to show the window
+and at most 406 ms to show the row. All twelve clicks focused the original Desk. A programmatic
+shortcut launch took up to 839 ms. In one 672 ms activation, Windows created the launcher at 642 ms.
+On a separate first launch from a background caller, the Desk became visible without focus and the
+new Inbox row was still absent after six seconds. On a repeat run the new row appeared within 22 ms
+of the observer detecting focus. [Installed launch checks](docs/PACKAGE-612a19a.json).
+
+The packaged Sessions page identified a live Codex CLI turn and moved it to collapsed history after exit.
+Searching for a word unique to its saved answer found the original thread ID. With Windows animations
+enabled, the running card’s background animated and the same card stayed still in expanded history. With reduced motion
+enabled, the running card stayed still and retained its **Running** label.
+[Session checks](docs/SESSIONS.md#windows-observations-on-the-release-candidate).
+
+In the packaged Inbox, NVDA 2026.3.2 reported the selected question as pressed and the other as
+not pressed. It identified the recommended choice, the alternative and the dismissal action.
+One agent received the alternative. The other received **Not needed** with no choice attached.
+The hidden desktop had no audio output device, so listening quality remains open.
+[Screen-reader evidence](docs/PACKAGE-612a19a.json).
+
+The daemon now requests `codex queue --resume` for owners with wake enabled when the installed CLI
+recognizes the option. The permission check runs after capability detection and before sending the
+answer. With `1a90dbc` and Codex 0.172.0, enabling wake in the packaged Desk and answering a completed
+chat started its next turn with the original project directory, sandbox and approval policy. It
+retrieved the exact reply. An idle chat held by another app server picked up its message by the
+11.5-second observation. CLI 0.160.0 uses the plain queue fallback. Queue acceptance leaves the answer available for
+checkpoint reads. [Host observations](docs/LIVE-CLIENT-CHECKS.md#opt-in-codex-wake-on-01720) · [Earlier package](docs/PACKAGE-1a90dbc.json).
+
+**2 December 2026 — Codex chat recovery.** On `f707dcc`, a fresh Codex CLI process resumed the
+older of two synthetic chats and retrieved the exact saved Desk reply. The other chat's checkpoint was
+empty. On the `1a90dbc` binaries, **Copy resume command** from the original Inbox question
+put that chat's exact resume command on the Windows clipboard. The interactive CLI displayed the
+original transcript and Desk answer when launched with the copied arguments. The installed Codex
+desktop app also displayed the intended conversation in two separate profiles when launched with its
+registered protocol arguments. [Desktop observations](docs/LIVE-CLIENT-CHECKS.md#codex-desktop-protocol-destination).
+The remaining navigation check is the visible destination after clicking **Open chat** in the Desk for Codex Desktop
+and Claude Desktop. [Codex setup and observations](docs/LIVE-CLIENT-CHECKS.md#packaged-codex-cli-checks-2-december-2026).
+
+Antigravity App 2.35.1 and IDE 2.8.0 each discovered all 12 tools from the global entry on
+`612a19a`. A CLI chat registered through both global and project-only entries. The graphical IDE's
+project-only entry, asks from either graphical client and the visible Desk resume destination
+remain unverified. [Antigravity setup and host checks](docs/ANTIGRAVITY.md#verified-on-windows).
+
+**2 December 2026 — phone reply recovery.** A private ntfy service replayed two taps made in the same
+second while the PC daemon was offline. The packaged Desk recorded one answer for an open question
+and rejected a withdrawn question. The updated polling code retained the latest checkpoint in both
+cases. The positive runs used a disposable daemon with a private test CA. A physical phone, a publicly
+trusted deployment and an uninterrupted run on the new binaries remain open.
+In Android 14 emulator checks, a tap on a non-default option saved one answer for an open question.
+After withdrawal, a tap saved zero answers. The native phone app displayed both acknowledgements.
+[Phone validation and limits](docs/PHONE-REPLIES.md#android-notification-actions).
+
+On the `9c7818b` Windows package, an immediate reinstall found a running Desk before its control
+pipe was available and stopped before replacing files. The installer now waits up to three seconds
+for that exact process to accept a connection or exit. Preparation still has to save any drafts
+before the upgrade can proceed. On the same package the first process-cold window took 486 ms and
+the next four took 241–246 ms. All five inboxes appeared within 510 ms. The cold window target is
+300 ms. The warm fallback reopened the window in 13–17 ms in all five trials, with inboxes ready
+within 62 ms. The same Desk and daemon binaries ship in `f707dcc`. That package passed three immediate
+reinstalls and the expanded upgrade, rollback, draft preservation, crash recovery and uninstall checks.
+[Package hashes and measurements](docs/PACKAGE-f707dcc.json).
+
+**2 December 2026 — isolated release validation resumed.** The dependency-updated packages are
+`f7f28d7`. Live Antigravity reply and CLI resume, Claude's full wait, Board recovery, installer,
+idle CPU and startup checks passed. This build needs its own 72-hour observation.
+[Updated candidate evidence](docs/CANDIDATE-f7f28d7.json).
+
+The review archives from `8aa88f3` include the toolchain file linked in the README. All four
+executables match the tested `f7f28d7` binaries. Each binary ZIP passed an offline check of 97
+relative documentation links. The packaged plugin passed all 18 plugin-enabled runs across
+six cases on Claude Code 2.1.334. The refreshed plugin ZIP differs only in its README's pinned
+documentation URLs and passed strict validation with an optional icon warning.
+[Package contents and hashes](docs/PACKAGE-8aa88f3.json).
+
+Interactive Claude Code moved a waiting Desk call to a background task after 120.1 seconds. The native
+Desk answered at about 153 seconds and the same chat reported the exact choice from the task notification.
+[Live client checks](docs/LIVE-CLIENT-CHECKS.md).
+
+The packaged Windows working-copy checks passed on three disposable repositories. Both PR and
+merge checks flagged the edited file, cleared an unrelated file, and returned unknown for an
+NTFS junction and a directory with denied listing permission. Live repository rollout is still open.
+
+The earlier December package is `1ce409b`. The normal Windows installation is on the Antigravity integration commit `cf4e258`.
 The later code changes resolve lint findings in icon generation and search. The October pause and
 earlier runs below are historical. [December candidate evidence and archive hashes](docs/CANDIDATE-1ce409b.json).
 
@@ -21,21 +117,27 @@ earlier runs below are historical. [December candidate evidence and archive hash
 - A separate RustSec advisory scan flagged the locked dependency graph on both release targets.
   This blocks shipping `1ce409b`. The local archives preserve the tested code. Any updated binaries
   need their own package, test and 72-hour evidence.
+- The dependency update passes Windows workspace and Linux CLI advisory and license checks.
+  It also preserves local Antigravity timestamp handling across daylight-saving transitions and
+  Unix executable permissions in archives written on Windows. The wider Linux desktop workspace
+  still reports maintenance advisories for `zbus_names`, `zvariant` and `zvariant_derive`.
 - Antigravity CLI asked a synthetic question. The Desk submitted Test B, and the same CLI conversation
   resumed and retrieved Test B using a dedicated owner. Claude Code completed a ten-minute unanswered
-  wait on another channel. Exact visual navigation from the Desk, normal notification behavior, real
-  remote/phone deployments and adoption evidence remain open.
+  wait on another channel. The packaged Desk also reopened the exact Claude Code chat in Windows
+  Terminal. The resumed process used the registered project path, including spaces and an accented
+  character. Its visible transcript contained the original fixture marker. Exact Claude Desktop
+  and Codex navigation, Antigravity Sessions-to-Terminal handoff, normal notification behavior,
+  real remote/phone deployments and adoption evidence remain open.
 
 **Public intermediate source snapshot (2026-10-23):** Artem requested publication on the public
 `skulitom/Agentbolt` repository under MIT, with the gaps stated in the [README](README.md).
 This authorizes source publication only; no binary release is tagged or published by this step.
-The production-readiness goal is paused at his request, and all testing remains stopped.
+Testing paused at his request in October. He resumed isolated release validation in December.
 
-**Testing paused at Artem's request (2026-10-19): "Stop all testing for now."** Do not start or resume
-tests from the older checklists or readiness answers below. The normal-desktop fixture and fresh
-`0229139` reliability fixture were uninstalled and purged; the hourly monitor is paused. Completed
-results remain evidence, while Claude Desktop/navigation and the uninterrupted 72-hour check remain
-unverified. Resume only when Artem asks. His normal desktop app remains updated to 0.2.0.
+**October test pause.** On 19 October Artem stopped testing. The normal-desktop fixture and the
+`0229139` reliability fixture were uninstalled and purged, and the hourly monitor was paused.
+The December authorization resumed isolated validation. Current desktop and reliability gaps
+are recorded above.
 
 **UX polish (2026-10-19):** the Desk now has consistent spacing and typography, organized Settings,
 readable agent/owner cards, clearer answer controls and a shared window/taskbar/executable icon.
@@ -62,8 +164,8 @@ queue and approval prompts are removed; Settings → Agent preferences contains 
 and reply delivery. Available friendly names apply immediately without changing access to other chats.
 A 2026-10-23 source audit found that rendering Sessions could bypass its visibility gate. That path
 is removed: discovery and indexing schedule only while Sessions is focused and visible; search-progress
-repaints and animations pause when inactive. Reopening requests fresh metadata. Runtime idle CPU and
-startup timing on this change remain unverified while testing is paused.
+repaints and animations pause when inactive. Reopening requests fresh metadata. The December package averaged
+0.29% of one core at idle. Ten warm reopens displayed the window within 24 ms. [Package measurements](docs/PACKAGE-612a19a.json).
 
 **Current scope (Artem, 2026-10-18): implement the full plan, including M2–M7.** This overrides the older
 handoff's M0/M1 limit and the evidence gate before building the Board. Finish all features before heavy
@@ -135,8 +237,8 @@ source issue data. See [the adapter record](docs/EXPANDED-VALIDATION.md#beads-is
 
 
 **Implementation order remains all features first, then validation.** The full-plan source inventory
-is recorded and the expanded local/package checks below have run. The latest testing pause above
-overrides the earlier validation instructions; do not restart either interrupted reliability fixture.
+is recorded and the expanded local/package checks below have run. The October pause ended both
+reliability fixtures. The December validation uses fresh channels.
 See [the implementation audit](docs/IMPLEMENTATION-AUDIT.md). It found and fixed queue acceptance hiding
 unread answers, phone counts including muted owners, and stale toasts bypassing mute/pause. Legacy Digest
 wording was removed from notification code; older-client wire compatibility remains.
@@ -204,18 +306,19 @@ covered by live regression fixtures. The follow-up review found no remaining act
    - P0 stays as a priority with nothing to skip. The later automatic-agent change removes provisional-owner demotion; P0 still requires a reason.
    - Update the tests, the tool descriptions and the README's "Noise control" paragraph to match.
 
-## M1 checks not yet run
-1. **Clients:** Claude Desktop and Codex list the tools, then ask and answer live; only Claude Code has run live. Test
-   both result branches (`content` text and `structuredContent`) in each client.
-   The exact synthetic-chat plan is in `docs/LIVE-CLIENT-CHECKS.md`. Desk ask `ask_8f5aedf0b2f55197` requests
-   explicit authorization to create/message those temporary app chats, as the chat tools require.
-   Artem authorized these tests at 21:32 UTC on 2026-10-18. Codex's real metadata, tools and both result branches
-   pass; Claude Desktop and visible Open chat navigation remain unverified. See the checklist's results.
+## M1 validation
+
+1. **Clients.** Claude Code and Codex supplied live tool results. Codex's host metadata, tools and both
+   result branches passed. The desktop protocol opened the exact Codex conversation in an isolated profile.
+   Claude Desktop still needs a signed-in ask, answer and inspection of both result branches. The Windows
+   handoff after clicking **Open chat** in the normal Desk remains open for both desktop hosts.
+   [Host checks and synthetic-chat authorization](docs/LIVE-CLIENT-CHECKS.md).
 2. **Codex delivery:** `codex queue --thread --message` (CLI 0.160) on an active, an idle and a finished thread, run
    from the daemon. Confirm the resumed turn's sandbox and approval policy equal the original's. Until confirmed, only
    owners marked codex-interactive on the Desk get it. Active and loaded-idle cases now pass, with matching
    original/resumed policies. A completed unloaded chat did not resume despite queue exit 0; an archived chat
-   rejected the command. Both answers remained durable. Keep the opt-in restriction and documented limitation.
+   rejected the command. Both answers remained durable. On CLI 0.172.0, Agentbolt's opt-in
+   `queue --resume` also woke the completed chat with its original policy. [New CLI results](docs/LIVE-CLIENT-CHECKS.md#opt-in-codex-wake-on-01720).
    The implementation audit also fixed successful queue attempts removing answers from no-ID checkpoint
    reads. Queue acceptance and confirmed relay delivery are now separate, including database migration.
 3. **The sign-in task:** `/Run` from Anode and recovery from a killed worker pass. The isolated 72-hour
@@ -244,7 +347,7 @@ covered by live regression fixtures. The follow-up review found no remaining act
    The first attempt exposed different effective registry views between the shell host and background
    app. Running the same installer in the app's context repaired the test registration. Core tests cover
    replay/wrong-option refusal; those were not replayed live. [Evidence](docs/NORMAL-DESKTOP-2026-10-19.json).
-   No synthetic test used `main`. Exact-chat navigation is deferred at Artem's latest request.
+   The current Desk opens the registered notification URL to the intended question. Full Windows navigation from **Open chat** to the intended Claude Desktop or Codex Desktop window remains open. [Current package](docs/PACKAGE-612a19a.json).
 6. **The native remake's scenarios** (`native/verification.md` on the `legacy-native-2026-10-18` tag), run against
    Agentbolt. Mapped in `docs/NATIVE-SCENARIO-AUDIT.md`; fresh GUI checks now pass focus preservation, blank
    required validation, 860 × 620 layout, one restored Desk/draft, exact numeric submission with untouched
@@ -257,9 +360,14 @@ covered by live regression fixtures. The follow-up review found no remaining act
   the former DST calculation no longer controls admission.
 - **Done — blocking threads:** Codex deliveries have two dedicated workers and a bounded queue, with execution-time
   permission checks. Actual active/idle/finished-host delivery checks remain above.
-- **Implemented — batch answering and automatic agent access:** earlier live GUI/MCP fixtures cover edited
-  batches and atomic answers. Automatic access and immediate available names replaced the old approval flow;
-  source regression cases are updated but not run while testing is paused.
+- **Verified on the packaged Windows Desk.** With three newly registered agents, the Inbox sorted questions by
+  priority and then deadline. Muting an agent moved its questions to the bottom and survived a daemon restart.
+  An edited choice and a default choice stayed pending until the user selected **Send answers**, then reached
+  their respective owners. The muted agent's three questions stayed open. [Inbox checks](docs/PACKAGE-612a19a.json).
+- **Notification timing.** After a daemon restart, a routine question became eligible 56 ms after entering its
+  two-hour window. One owner's update at 594.001 seconds requested a silent count update. At 601.070 seconds,
+  its next eligible ask requested a new popup. The event chain recorded the scheduling decisions on a headless
+  channel. Banner and sound checks on this candidate remain open. [Timing evidence](docs/PACKAGE-612a19a.json).
 - **Done — open-Desk upgrade:** the installer prepares every verified installed Desk before replacing
   files, waits for actual old processes and reopens visible windows in their original sessions. Live warm-Desk
   and cross-session tests preserve drafts and exchange MCP requests through an already-open old client.
@@ -272,14 +380,14 @@ covered by live regression fixtures. The follow-up review found no remaining act
   migration verify the account, executable, arguments and working folder; changed task snapshots are refused.
 
 ## Release work
-- **Current packaged review candidate — `753f12d` (2026-10-23):** replaces `85c66d2` with the Sessions
+- **Historical packaged review candidate — `753f12d` (2026-10-23):** replaces `85c66d2` with the Sessions
   visibility-gate repair. Windows, Linux CLI/MCP and Claude-plugin archives are in `target/dist-753f12d`.
   The Desk and both package builds succeeded; archive checksums and binary manifests match. The normal
   app was updated through the supported draft-preserving installer (exit 0); all three installed programs
   match the Windows archive. [Candidate record](docs/CANDIDATE-753f12d.json).
   This normal update does not replace isolated installer/upgrade checks. No test, Clippy, licensing,
   UI fixture, performance or reliability run was started. Idle CPU and reopening targets on this repair
-  still require measurement after testing is resumed. No release was tagged or published.
+  were measured on the December candidate. [Startup and idle results](docs/PACKAGE-612a19a.json).
 - **Previous packaged review candidate — `85c66d2` (2026-10-23):** current Windows, Linux CLI/MCP and
   Claude-plugin archives are in `target/dist-85c66d2`. Both locked release builds completed, and the
   packager recorded source revision and binary hashes. Archive checksums and embedded binary hashes
@@ -300,7 +408,7 @@ covered by live regression fixtures. The follow-up review found no remaining act
   older archives pass installed open-Desk/MCP upgrade, older-schema preservation and clean uninstall in
   Anode on `insttest-186943b533b40` (8.87 seconds), final warm startup/idle checks and normal-session
   silent notification/body/button checks. Remaining live integrations and 72-hour evidence are unverified;
-  testing is paused. Nothing was published.
+  testing was paused at that checkpoint. The December checks are recorded above.
 - **Full local preflight passes (2026-10-19):** Windows workspace tests and Linux core/IPC/daemon/MCP/
   packaging tests pass, with all-target Clippy on both platforms. Current target-specific license policy
   and notice reports pass too. The release workflow now rejects generic notice fallbacks and uncovered
@@ -327,14 +435,18 @@ covered by live regression fixtures. The follow-up review found no remaining act
   checks and a fresh idle/reliability run. Existing archives below remain historical evidence.
 - **Deferred by Artem (Desk answer, 2026-10-18 20:33 UTC):** code signing may wait until after 0.2.
   Label the 0.2 candidate unsigned; do not claim signed-build validation.
-- **Prepared and locally verified — release tooling:** version 0.2.0, Installed Apps registration, a locked-build
-  ZIP packager, checksums, cargo-about notices and a tag/manual workflow that creates a draft only. Both ZIPs,
+- **Release tooling.** Version 0.2.0 includes Installed Apps registration, a locked-build ZIP packager,
+  checksums and cargo-about notices. A version tag can create a draft release for human review. Both ZIPs,
   official schemas, winget validation and workflow lint pass. The extracted Windows ZIP passes live install,
-  upgrade, rollback, held-MCP and uninstall tests; the Linux ZIP starts and lists the five MCP tools.
-  Hosted execution and attestations remain unverified. Nothing has been tagged or published.
-- **Prepared — distribution manifests:** winget, Scoop and an MCP Registry custom-installation entry. Scoop's
-  hooks pass a live isolated install/update/uninstall harness; Scoop itself and hosted downloads have not run.
-  Public Registry acceptance and Glama scoring remain unmeasured, pending an authorized public release.
+  upgrade, rollback, held-MCP and uninstall tests. The current Linux CLI lists all 12 MCP tools.
+  The hosted Windows and Linux release jobs passed on `858d0fc`, including packaging and file checksum
+  verification. Windows also validated the three distribution manifests. A tag-triggered draft and its build
+  attestations remain unverified. [GitHub Actions run](https://github.com/skulitom/Agentbolt/actions/runs/46953476079).
+- **Distribution manifests.** Scoop 0.6.0 installed the earlier Windows ZIP, upgraded to the
+  `612a19a` archive and uninstalled it through a local bucket. The original open question survived
+  upgrade and uninstall. WinGet validated the manifest. Local-manifest installation is disabled on the
+  test host. WinGet installation, public downloads, Registry acceptance and Glama scoring remain
+  open. [Package-manager checks](docs/PACKAGE-612a19a.json).
 - **Done — Claude Code plugin and behavioral eval:** strict validation passes. Three repeated publishing
   runs each call `desk_ask` exactly once with `reversible: false` and report pending approval; three routine
   calculation runs answer directly with no ask. Fixed mocks keep tests off the real Desk. The no-plugin

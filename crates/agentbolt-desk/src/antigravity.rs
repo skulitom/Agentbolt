@@ -1,7 +1,8 @@
 //! Read the local conversation inventory through Antigravity's supported, read-only CLI.
 use crate::sessions::{Activity, Session, checked_local_path, clean_title};
 use agentbolt_core::navigation::{ChatTarget, valid_session_id};
-use chrono::{Local, NaiveDateTime};
+use jiff::civil::DateTime;
+use jiff::tz::{AmbiguousOffset, TimeZone};
 use std::path::{Path, PathBuf};
 use std::process::Stdio;
 use std::time::{Duration, Instant};
@@ -114,6 +115,7 @@ fn parse(text: &str) -> Result<(Vec<Session>, Option<String>), String> {
     let modified = header.find("MODIFIED").ok_or("missing modification date")?;
     let status = header.find("STATUS").ok_or("missing status")?;
     let title = header.find("TITLE").ok_or("missing title")?;
+    let zone = TimeZone::system();
     let mut items = Vec::new();
     for row in lines.take(ROW_LIMIT) {
         let Some(id) = row
@@ -132,16 +134,13 @@ fn parse(text: &str) -> Result<(Vec<Session>, Option<String>), String> {
         };
         let updated = row
             .get(modified..status)
-            .and_then(|s| NaiveDateTime::parse_from_str(s.trim(), "%Y-%m-%d %H:%M").ok())
-            .and_then(|t| t.and_local_timezone(Local).earliest())
-            .map(|t| t.timestamp())
-            .unwrap_or_default();
+            .and_then(|s| modified_at(s, &zone));
         items.push(Session {
             target: ChatTarget::Antigravity(id.into()),
             source_id: id.into(),
             title: clean_title(row.get(title..).unwrap_or("").trim(), "Antigravity chat"),
             cwd: String::new(),
-            updated,
+            updated: updated.unwrap_or_default(),
             open,
             background: false,
             activity: Activity::Unknown,
@@ -160,9 +159,29 @@ fn parse(text: &str) -> Result<(Vec<Session>, Option<String>), String> {
     Ok((items, warning))
 }
 
+fn modified_at(text: &str, zone: &TimeZone) -> Option<i64> {
+    let local = DateTime::strptime("%Y-%m-%d %H:%M", text.trim()).ok()?;
+    let timestamp = zone.to_ambiguous_timestamp(local);
+    if matches!(timestamp.offset(), AmbiguousOffset::Gap { .. }) {
+        return None;
+    }
+    Some(timestamp.earlier().ok()?.as_second())
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn local_modification_time_preserves_daylight_saving_boundaries() {
+        let london = TimeZone::get("Europe/London").unwrap();
+        let first: jiff::Timestamp = "2026-10-25T00:30:00Z".parse().unwrap();
+        assert_eq!(
+            modified_at("2026-10-25 01:30", &london),
+            Some(first.as_second())
+        );
+        assert_eq!(modified_at("2026-03-29 01:30", &london), None);
+    }
 
     #[test]
     fn parses_open_chats_without_claiming_a_running_turn() {

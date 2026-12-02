@@ -5,7 +5,7 @@ use agentbolt_core::phone::{
     self, Config, Incoming, Notification, ResultValue, Secret, State, Work,
 };
 use serde_json::{Value, json};
-use std::{process::Stdio, sync::Arc, time::Duration};
+use std::{collections::HashSet, process::Stdio, sync::Arc, time::Duration};
 
 #[cfg(test)]
 #[path = "phone_tests.rs"]
@@ -66,11 +66,19 @@ async fn cycle(shared: &Arc<Shared>, state: State) -> Result<(), String> {
         work(shared, &cfg.generation, Work::Verified).await?;
     }
     let config = cfg.clone();
-    let (messages, cursor) =
-        tokio::task::spawn_blocking(move || poll(&config, state.cursor.as_deref()))
+    let (messages, recent_ids) =
+        tokio::task::spawn_blocking(move || poll(&config, state.recent_ids))
             .await
             .map_err(|_| "phone poll interrupted".to_string())??;
-    work(shared, &cfg.generation, Work::Receive { messages, cursor }).await?;
+    work(
+        shared,
+        &cfg.generation,
+        Work::Receive {
+            messages,
+            recent_ids,
+        },
+    )
+    .await?;
     if let ResultValue::Pending {
         ids,
         acknowledgements,
@@ -201,9 +209,13 @@ fn publish(cfg: &Config, payload: Value) -> Result<(), String> {
     Ok(())
 }
 
-fn poll(cfg: &Config, cursor: Option<&str>) -> Result<(Vec<Incoming>, Option<String>), String> {
-    let since = cursor
-        .map(str::to_owned)
+fn poll(
+    cfg: &Config,
+    mut recent_ids: Vec<String>,
+) -> Result<(Vec<Incoming>, Option<Vec<String>>), String> {
+    let since = recent_ids
+        .last()
+        .cloned()
         .unwrap_or_else(|| cfg.since.to_string());
     let url = format!(
         "{}/{}/json?poll=1&since={since}",
@@ -237,11 +249,12 @@ fn poll(cfg: &Config, cursor: Option<&str>) -> Result<(Vec<Incoming>, Option<Str
                 .to_string()
         })?;
     let mut messages = Vec::new();
-    let mut last = None;
+    let original_len = recent_ids.len();
+    let mut seen: HashSet<String> = recent_ids.iter().cloned().collect();
     let mut count = 0;
     for line in body.lines().filter(|s| !s.trim().is_empty()) {
         count += 1;
-        if count > 500 {
+        if count > phone::MAX_REPLY_PAGE {
             return Err("too many phone replies in one page; no checkpoint advanced".into());
         }
         let message: Value = serde_json::from_str(line)
@@ -256,7 +269,12 @@ fn poll(cfg: &Config, cursor: Option<&str>) -> Result<(Vec<Incoming>, Option<Str
             .as_str()
             .filter(|s| phone::identifier(s))
             .ok_or("phone reply history contained an invalid id")?;
-        last = Some(id.to_owned());
+        // A since=<id> response can repeat earlier messages from that second. Only new
+        // IDs can advance the marker, including delayed messages with older timestamps.
+        if !seen.insert(id.to_owned()) {
+            continue;
+        }
+        recent_ids.push(id.to_owned());
         if message["time"].as_i64().is_none_or(|t| t < cfg.since) {
             continue;
         }
@@ -267,7 +285,11 @@ fn poll(cfg: &Config, cursor: Option<&str>) -> Result<(Vec<Incoming>, Option<Str
             });
         }
     }
-    Ok((messages, last))
+    let checkpoint = (recent_ids.len() > original_len).then(|| {
+        recent_ids.drain(..recent_ids.len().saturating_sub(phone::MAX_RECENT_IDS));
+        recent_ids
+    });
+    Ok((messages, checkpoint))
 }
 
 async fn deliver(shared: &Arc<Shared>, id: &str) -> Result<(), String> {

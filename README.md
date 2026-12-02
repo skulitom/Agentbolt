@@ -12,46 +12,69 @@ remote machines use your SSH setup. [MIT licensed](LICENSE). The desktop targets
 builds are available from source. macOS support has not been validated.
 
 > **0.2.0 release candidate, 2 December 2026.** The M2–M7 features, session search and automatic agent
-> access are implemented. Windows and Linux packages have passed local checks. The 72-hour run and
-> live-client checks are still open. [Candidate evidence](docs/CANDIDATE-1ce409b.json).
+> access are implemented. The updated Windows and Linux CLI packages passed isolated checks. The
+> 72-hour qualification for the current `612a19a` binaries is outstanding. [Candidate evidence](docs/PACKAGE-612a19a.json).
 
-**Google Antigravity** connects to the local Desk over MCP. In an isolated check, an Antigravity CLI
-conversation asked a question. After the Desk submitted an answer, resuming the exact conversation
-retrieved the saved choice. The Sessions tab finds CLI-listed chats by title or ID and offers terminal
-resume. The visual handoff into Windows Terminal still needs verification. [Antigravity setup and limits](docs/ANTIGRAVITY.md).
+**Google Antigravity** connects to the local Desk over MCP. The App and IDE each discovered all 12
+tools through a global registration in fresh profiles. A project-only entry also worked in the CLI.
+An Antigravity CLI chat asked a question and retrieved the saved Desk answer
+after resuming by conversation ID. **Sessions → Antigravity** finds CLI-listed chats by title or ID.
+An ask initiated from the App or IDE and the visual handoff into Windows Terminal still need
+verification. [Antigravity setup and limits](docs/ANTIGRAVITY.md).
 
 ## Known gaps and unfinished work
 
-The unsigned Windows, Linux CLI and Claude plugin archives were prepared locally from `1ce409b`.
-The [candidate record](docs/CANDIDATE-1ce409b.json) identifies the files and checksums.
+The Windows and Linux ZIPs include a `release.json` with their exact source revision and executable hashes.
+The current review archives were packaged from `612a19a`. Windows uninstall now cleans up locked
+executables by channel, so removing a test installation leaves other channels' files alone.
+With Codex wake enabled, a completed chat retrieved its Desk reply once and retained its project
+and permissions. [Current archive hashes and checks](docs/PACKAGE-612a19a.json).
+In the packaged Desk, mute survived a restart and kept new questions from that agent at the bottom.
+Two other agents received their batch answers only after **Send answers**. A separate real-time check
+confirmed the ten-minute notification cooldown survived a daemon restart. [Inbox and timing checks](docs/PACKAGE-612a19a.json).
+
+The Windows workspace and shipped Linux CLI pass advisory and license checks. The optional Linux
+desktop build still pulls in three unmaintained accessibility dependencies.
+[Updated archive hashes and evidence](docs/CANDIDATE-f7f28d7.json).
 
 | Area | Current implementation and remaining gap |
 |---|---|
-| Chat navigation and replies | Exact-chat links and terminal resume controls are implemented. End-to-end Claude Desktop/Codex navigation and terminal resume still need verification on the current build. Codex wake-up is opt-in; a successful queue command does not prove delivery. Earlier checks found that a finished, unloaded chat did not resume. Answers remain available through durable reads. |
-| Claude delivery (M2) | Claude Code completed a ten-minute unanswered wait. Host background behavior, Claude Desktop use and the live dispatcher workflow remain unverified or undeployed. |
+| Chat navigation and replies | The Desk reopened the exact Claude Code conversation. Codex CLI resumed the original chat using the command copied from the Desk, and opt-in wake delivered its answer. Codex Desktop displayed the original chat when launched with its registered protocol arguments. The full Windows handoff from **Open chat** to Codex Desktop and Claude Desktop still needs observation. [Live-client results](docs/LIVE-CLIENT-CHECKS.md). |
+| Claude delivery (M2) | Claude Code completed a ten-minute unanswered wait. In an interactive terminal, it moved a waiting call to the background after two minutes and reported the exact choice when the Desk answered. Claude Desktop and live dispatcher delivery still need verification. |
 | Activity and adoption (M3) | Baseline and 14-day reporting are implemented. A real baseline, observation period and maintainer verdict have not been completed. No adoption or productivity benefit has been established. |
-| Working-copy holds (M4) | Allowlisted Git scans, advisory holds and PR/merge checks are implemented. Real repository/workflow rollout and Windows junction/permission cases remain open. Missing or stale scans mean unknown, never clearance to merge. |
+| Working-copy holds (M4) | The packaged Windows PR and merge checks reported a collision for a changed file and returned unknown for a directory junction and a folder Windows denied permission to list. Rollout to real repositories and workflows remains open. |
 | Agent Board (M5) | Three local MCP clients verified that only one concurrent claim succeeded, a claimed request survived a daemon crash, and the old claimant could no longer complete it after reassignment. Board coordination between two physical machines still needs validation. |
-| Phone replies and integrations (M6) | Protected ntfy replies, Beads links, the Claude plugin and workflow adapters are implemented. Real phone-service delivery, offline/replay/revocation behavior and external configurations remain unverified. Phone buttons support only simple reversible questions with at most three short choices; other questions require the Desk. |
+| Phone replies and integrations (M6) | A private local ntfy server retained replies while Agentbolt was offline. The packaged Desk recorded a double tap once and rejected a withdrawn question. In an Android 14 emulator, ntfy displayed both choices under **Silent**. A tap on the alternative answered the open question. Tapping a question after withdrawal produced a rejection on the phone. These checks used a test certificate authority. A physical handset, a publicly trusted deployment and external workflow configurations still need validation. Phone buttons support simple reversible questions with up to three short choices. [Phone setup and validation](docs/PHONE-REPLIES.md). |
 | Other machines (M7) | The current build passed encrypted SSH loopback. Deployment to an actual second computer remains unverified. Remote sessions use copy controls. |
-| Session discovery and search | Discovery covers local Windows Codex, Claude Code, Claude Desktop Code and Antigravity CLI-listed chats. Antigravity supports title and ID search. Codex and Claude also support bounded local message search. Browser chats, Cowork VM sessions, remote sessions and archived Codex chats are outside discovery. [Full limits](docs/SESSIONS.md). |
-| Desktop polish and automatic access | The packaged Desk kept recent chats collapsed and found an older title and a message-only keyword in an isolated preview with 2,000 Codex chats and 100 Claude transcripts. Automatic agent naming and deduplication passed an MCP check. Broader screen-reader and activity-animation checks remain open. |
+| Session discovery and search | Discovery covers local Windows Codex, Claude Code, Claude Desktop Code and Antigravity CLI-listed chats. Antigravity supports title and ID search. Codex and Claude also support bounded local message search. On the packaged Desk, a keyword unique to one Codex reply found the originating chat and its exact thread ID. Browser chats, Cowork VM sessions, remote sessions and archived Codex chats are outside discovery. [Full limits](docs/SESSIONS.md). |
+| Desktop polish and automatic access | In the packaged Windows Desk, a live Codex card animated under **Running now**. Once the CLI exited, the chat moved to collapsed **Recent chats** and stayed still when expanded. Reduced motion kept the **Running** label and a static background. NVDA’s speech log identified the selected question, recommended choice and **Mark as not needed** during a keyboard reply and dismissal. Audible output still needs a listening check. Automatic naming and deduplication passed. [Desktop checks](docs/PACKAGE-612a19a.json). |
 
 Windows workspace tests, Linux core/CLI/IPC/daemon tests, all-target Clippy on those packages and both
-target license checks passed. The packaged Windows app passed installation, upgrade, rollback, draft
-preservation, scheduler migration, crash recovery and uninstall checks. Across five isolated opens each,
-the window appeared in 241–280 ms cold and 13–16 ms warm. The Inbox was ready within 308 ms cold and
-58 ms warm. The hidden app averaged 0.32% of one core over ten minutes.
+target license checks passed. The packaged Windows app passed installation, upgrade with an open MCP
+client, rollback, draft preservation, scheduler migration, crash recovery and uninstall checks.
+In an upgrade from 0.1, two running MCP clients kept their connections. A held question appeared in
+the new Inbox and an earlier answer kept its choice, note and timestamp.
+Four of five process-cold windows met the 300 ms target. The slowest took 574 ms and had its Inbox
+ready in 624 ms. Ten direct reopens, including five after ten minutes idle, showed the resident
+window within 24 ms and the Inbox within 87 ms. In nine clicks on the installed tray icon, the Desk
+opened in 19–42 ms and showed each new question within 268 ms. Three double-clicks on its installed
+shortcut in File Explorer opened the Desk in 105–155 ms. A programmatic shortcut launch took up to
+839 ms. The app averaged 0.29% of one CPU core while idle.
+Windows took 398 ms to open a newly registered notification URL
+the first time and about 20–26 ms on four repeat opens. The resident Desk showed the intended question.
+[Measurements on `612a19a`](docs/PACKAGE-612a19a.json).
 
-- **Dependency advisories block release of these archives.** RustSec flags the pinned SQLite and TLS
-  dependencies, as well as other packages in the workspace. The license check passed separately. A
-  dependency update requires fresh packages and validation. [SQLite advisory](https://rustsec.org/advisories/RUSTSEC-2026-0459.html) · [TLS advisory](https://rustsec.org/advisories/RUSTSEC-2026-0382.html).
-- **Reliability is still under observation.** The uninterrupted 72-hour check started on 2 December at
-  12:40 UTC. It can first qualify on 5 December at 12:41 UTC.
+- **Reliability is still open for this build.** The observation started on 2 December at 12:40 UTC
+  uses the earlier `1ce409b` binaries. That revision has outstanding dependency advisories. The
+  updated binaries require their own uninterrupted 72-hour observation. [Earlier record](docs/CANDIDATE-1ce409b.json).
 - Silent toast appearance, button activation and exact destination windows still need current-build
   verification on a desktop that supports them. The full candidate security review is also outstanding.
-- Windows code signing is deferred beyond 0.2. The archives are local. Hosted release execution,
-  package-manager distribution and registry acceptance remain unverified.
+- Scoop installed, upgraded and uninstalled the Windows app from a local bucket. The original question
+  stayed open through upgrade and uninstall. WinGet validated the manifest. WinGet installation, public
+  distribution and registry acceptance remain open. [Package-manager checks](docs/PACKAGE-612a19a.json).
+- GitHub Actions built and checksum-verified the Windows and Linux release packages. The Windows runner also
+  validated the WinGet, Scoop and MCP Registry manifests. Tag-triggered drafts and build attestations remain
+  unverified. Windows code signing is deferred beyond 0.2. [GitHub Actions run](https://github.com/skulitom/Agentbolt/actions/runs/46953476079).
 
 See [the feature inventory](docs/FEATURE-INVENTORY.md), [implementation tracker](docs/FULL-PLAN.md)
 and [remaining work](NEXT.md) for detailed evidence and scope. These are recorded gaps, not claims
@@ -89,8 +112,9 @@ agent ──stdio──► agentbolt mcp ──user-only pipe──► agentbolt
   Names cannot claim another agent's answers or enable relay/wake permissions. To share an existing identity
   across sessions, configure `agentbolt mcp --owner NAME` in the host. An unconfigured process without a host
   session ID gets a new identity when it restarts.
-- **Codex delivery:** waking a chat is opt-in per owner. A queue command succeeding does not prove that
-  a chat resumed, so its answer remains in normal `desk_answers` and `desk_register` checkpoint reads.
+- **Codex delivery:** waking a chat is opt-in per owner. Agentbolt requests a resume when the local
+  CLI supports `codex queue --resume`. Older CLIs receive a plain queue request. A queue command can
+  succeed while the chat stays idle, so the answer remains in `desk_answers` and `desk_register` checkpoint reads.
   Repeated reads return the same answer ID; agents should avoid acting twice on the same answer.
 - **Question history:** answered and withdrawn questions keep their evidence, answer notes, delivery history
   and Open chat, including when the Inbox is empty.
