@@ -62,6 +62,26 @@ The three temporary Codex chats were archived after testing. The project-only MC
 The installed test channel uninstalled/purged successfully, including its task, registrations, shortcut,
 programs and data; the main connection and global client configuration were unchanged.
 
+## Packaged Codex CLI checks, 2 December 2026
+
+Codex CLI 0.172.0 opened two chats in a disposable profile using a deterministic model on loopback.
+The first chat registered and asked a question through the packaged `f707dcc` MCP server. Agentbolt
+recorded the same chat UUID and project directory that the CLI used. The second chat had a different
+UUID and was the more recently opened chat. Both CLI processes exited before the answer arrived.
+
+On a separate Windows desktop, the first question showed an enabled **Open chat** button, and the
+tester chose **Test B** in the native Desk. A new `codex exec resume <id>` process for the first chat
+called `desk_answers` and received the original ask ID and saved Desk choice. Resuming the second
+chat returned zero answers. Interactive `codex resume <id>` then rendered the first chat's unique
+transcript marker, ask ID and **Test B** in a Windows pseudoconsole. The second marker was absent.
+The loopback model supplied fixed tool calls. The installed Codex CLI managed the conversations.
+The MCP server, daemon and Desk came from the Windows review package.
+
+The installed Codex Desktop package `26.1120.6357.0` declares the `codex` protocol and contains
+the `codex://threads/` route used by Agentbolt. The destination window after a Desk click still needs
+direct observation. The terminal check used an explicit resume command. Automatic wake-up of an
+unloaded chat remains a separate open issue. [Candidate evidence](PACKAGE-f707dcc.json).
+
 ## Observed Claude Code CLI results, 2026-10-19
 
 Runtime `10bc4ad` was built locally and run on `claude-wait-107156` in Anode session 4. Claude Code

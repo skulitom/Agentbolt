@@ -3,6 +3,12 @@
 The design and milestones are in Compass's `work/2026-10-18-agentbolt/PLAN.md` (v4). 0.1 was M0 plus most of M1.
 The current 0.2 source includes M2–M7 and the later UX work. This list tracks what remains before production readiness.
 
+**2 December 2026 — Codex chat recovery.** On `f707dcc`, a fresh Codex CLI process resumed the
+older of two synthetic chats and retrieved the exact saved Desk reply. The other chat's checkpoint was
+empty. Interactive terminal resume displayed the original transcript and choice. The remaining
+navigation check is the visible destination after clicking **Open chat** in the Desk for Codex Desktop
+and Claude Desktop. [Codex setup and observations](docs/LIVE-CLIENT-CHECKS.md#packaged-codex-cli-checks-2-december-2026).
+
 Antigravity App 2.35.1 and IDE 2.8.0 each discovered and cached all 12 tools from the `f707dcc` Windows
 package in an isolated profile. Asking from either graphical client and visually confirming the Desk
 resume destination remain open. [Verified Antigravity behavior](docs/ANTIGRAVITY.md#verified-on-windows).

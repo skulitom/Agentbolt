@@ -34,7 +34,7 @@ desktop build still pulls in three unmaintained accessibility dependencies.
 
 | Area | Current implementation and remaining gap |
 |---|---|
-| Chat navigation and replies | In the packaged Desk, **Resume in a terminal** reopened the exact Claude Code conversation in its original project folder. Claude Desktop and Codex destination windows still need verification. Codex wake-up is opt-in. An earlier check found that a finished, unloaded chat did not resume. Agents can still read saved answers. |
+| Chat navigation and replies | The Desk reopened the exact Claude Code conversation in its original project folder. Codex CLI resumed the correct one of two chats and displayed the saved Desk answer. The destination window after clicking **Open chat** for Codex Desktop or Claude Desktop still needs verification. Codex wake-up is opt-in. A finished, unloaded chat stayed unloaded in an earlier wake-up check. [Live-client results](docs/LIVE-CLIENT-CHECKS.md). |
 | Claude delivery (M2) | Claude Code completed a ten-minute unanswered wait. In an interactive terminal, it moved a waiting call to the background after two minutes and reported the exact choice when the Desk answered. Claude Desktop and live dispatcher delivery still need verification. |
 | Activity and adoption (M3) | Baseline and 14-day reporting are implemented. A real baseline, observation period and maintainer verdict have not been completed. No adoption or productivity benefit has been established. |
 | Working-copy holds (M4) | The packaged Windows PR and merge checks reported a collision for a changed file and returned unknown for a directory junction and a folder Windows denied permission to list. Rollout to real repositories and workflows remains open. |
