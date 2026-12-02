@@ -49,6 +49,8 @@
   "checks": {
     "platforms": "Local Windows workspace and Ubuntu/WSL Linux core, IPC, CLI, daemon and xtask tests and Clippy passed. Windows, Linux and license jobs also passed on GitHub.",
     "hostedCi": "https://github.com/skulitom/Agentbolt/actions/runs/46898429149",
+    "windowsHarnessObservation": "A later Windows CI daemon test process exited abnormally without identifying a failing test. All 44 daemon tests passed locally. The phone mock now explicitly uses blocking reads with deadlines and preserves the first panic during cleanup. These are test-only changes. The failed run did not establish its root cause.",
+    "windowsHarnessRun": "https://github.com/skulitom/Agentbolt/actions/runs/46911058814/attempts/1",
     "packages": "Source-backed notices for both targets, ZIP integrity, SHA256SUMS, all executable hashes and Linux execute permission verified. Winget, Scoop and MCP Registry schemas, winget validate and strict Claude plugin validation passed.",
     "mcp": "Both extracted CLIs exposed all 12 tools on MCP 2025-06-18 and 2026-07-28, each without an output schema.",
     "packagedBoard": {

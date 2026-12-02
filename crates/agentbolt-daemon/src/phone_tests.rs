@@ -36,6 +36,9 @@ struct Request {
     body: String,
 }
 fn read_request(stream: &TcpStream) -> Request {
+    // Winsock can carry the listener's nonblocking mode onto the accepted stream.
+    // The fixture reads a complete HTTP request with a deadline.
+    stream.set_nonblocking(false).unwrap();
     stream
         .set_read_timeout(Some(Duration::from_secs(2)))
         .unwrap();
@@ -115,7 +118,8 @@ impl Fixture {
                         Err(e) => panic!("mock accept: {e}"),
                     }
                 };
-                recorded.lock().unwrap().push(read_request(&stream));
+                let request = read_request(&stream);
+                recorded.lock().unwrap().push(request);
                 let response = format!(
                     "HTTP/1.1 {} Fixture\r\nContent-Length: {}\r\nConnection: close\r\nContent-Type: application/json\r\n{}\r\n{}",
                     reply.status,
@@ -141,7 +145,11 @@ impl Fixture {
 impl Drop for Fixture {
     fn drop(&mut self) {
         self.stop.store(true, Ordering::Relaxed);
-        self.thread.take().unwrap().join().unwrap();
+        if let Err(panic) = self.thread.take().unwrap().join()
+            && !std::thread::panicking()
+        {
+            std::panic::resume_unwind(panic);
+        }
     }
 }
 
