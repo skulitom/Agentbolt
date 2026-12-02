@@ -21,15 +21,19 @@ pub struct CodexExe {
     pub env: Vec<(String, String)>,
 }
 
-/// Find the native codex executable on PATH.
+/// Find the native Codex executable independently of the daemon's working directory.
 pub fn find() -> Option<CodexExe> {
     let path = std::env::var_os("PATH")?;
     find_in(&std::env::split_paths(&path).collect::<Vec<_>>())
 }
 
-pub fn find_in(dirs: &[PathBuf]) -> Option<CodexExe> {
+fn installation_dirs(dirs: &[PathBuf]) -> impl Iterator<Item = &PathBuf> {
+    dirs.iter().filter(|dir| dir.is_absolute())
+}
+
+fn find_in(dirs: &[PathBuf]) -> Option<CodexExe> {
     let exe = format!("codex{}", std::env::consts::EXE_SUFFIX);
-    if let Some(dir) = dirs.iter().find(|d| d.join(&exe).is_file()) {
+    if let Some(dir) = installation_dirs(dirs).find(|d| d.join(&exe).is_file()) {
         return Some(CodexExe {
             path: dir.join(&exe),
             env: Vec::new(),
@@ -44,7 +48,7 @@ pub fn find_in(dirs: &[PathBuf]) -> Option<CodexExe> {
     } else {
         ("codex-win32-x64", "x86_64-pc-windows-msvc")
     };
-    for dir in dirs.iter().filter(|d| d.join("codex.cmd").is_file()) {
+    for dir in installation_dirs(dirs).filter(|d| d.join("codex.cmd").is_file()) {
         let root = dir.join("node_modules").join("@openai").join("codex");
         let candidates = [
             root.join("node_modules")
@@ -169,6 +173,21 @@ fn display(path: &Path) -> String {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn only_fully_qualified_path_entries_are_searched() {
+        let installed = std::env::current_exe().unwrap();
+        let bin = installed.parent().unwrap().to_path_buf();
+        let entries = [
+            PathBuf::new(),
+            PathBuf::from("."),
+            PathBuf::from("tools/bin"),
+            PathBuf::from(r"C:tools"),
+            PathBuf::from(r"\tools"),
+            bin.clone(),
+        ];
+        assert_eq!(installation_dirs(&entries).collect::<Vec<_>>(), [&bin]);
+    }
 
     #[test]
     fn args_carry_no_sandbox_or_approval_flags() {
