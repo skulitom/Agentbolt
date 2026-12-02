@@ -11,46 +11,44 @@ Local by default, with no account or API key for the Desk. Optional phone delive
 remote machines use your SSH setup. [MIT licensed](LICENSE). The desktop targets Windows; Linux CLI/MCP
 builds are available from source. macOS support has not been validated.
 
-> **Public intermediate snapshot — 0.2.0 development, 23 October 2026.** The M2–M7 features are implemented,
-> alongside the later UI, session search and automatic agent access changes. **Production readiness is
-> unverified.** Isolated release validation resumed on 2 December 2026.
+> **0.2.0 release candidate, 2 December 2026.** The M2–M7 features, session search and automatic agent
+> access are implemented. Windows and Linux packages have passed local checks. The 72-hour run and
+> live-client checks are still open. [Candidate evidence](docs/CANDIDATE-1ce409b.json).
 
-**2 December update.** Google Antigravity can connect to the local Desk over MCP. The Sessions tab finds
-conversations listed by the Antigravity CLI and offers terminal resume. Live reply delivery and resume
-still need end-to-end verification. [Antigravity setup and limits](docs/ANTIGRAVITY.md).
+**Google Antigravity** connects to the local Desk over MCP. In an isolated check, an Antigravity CLI
+conversation asked a question. After the Desk submitted an answer, resuming the exact conversation
+retrieved the saved choice. The Sessions tab finds CLI-listed chats by title or ID and offers terminal
+resume. The visual handoff into Windows Terminal still needs verification. [Antigravity setup and limits](docs/ANTIGRAVITY.md).
 
 ## Known gaps and unfinished work
 
-The October application source (`753f12d`) has successful Windows and Linux release builds, locally
-prepared archives, and a normal Windows app update. The [candidate record](docs/CANDIDATE-753f12d.json)
-pins their source and hashes. Earlier test reports cover older revisions; they do not validate the
-current snapshot. The following gaps remain:
+The unsigned Windows, Linux CLI and Claude plugin archives were prepared locally from `1ce409b`.
+The [candidate record](docs/CANDIDATE-1ce409b.json) identifies the files and checksums.
 
 | Area | Current implementation and remaining gap |
 |---|---|
 | Chat navigation and replies | Exact-chat links and terminal resume controls are implemented. End-to-end Claude Desktop/Codex navigation and terminal resume still need verification on the current build. Codex wake-up is opt-in; a successful queue command does not prove delivery. Earlier checks found that a finished, unloaded chat did not resume. Answers remain available through durable reads. |
-| Claude delivery (M2) | Long waits, relay handoffs and next-run recovery are implemented. Full timeout/background behavior, Claude Desktop use and the live dispatcher workflow remain unverified or undeployed. |
+| Claude delivery (M2) | Claude Code completed a ten-minute unanswered wait. Host background behavior, Claude Desktop use and the live dispatcher workflow remain unverified or undeployed. |
 | Activity and adoption (M3) | Baseline and 14-day reporting are implemented. A real baseline, observation period and maintainer verdict have not been completed. No adoption or productivity benefit has been established. |
 | Working-copy holds (M4) | Allowlisted Git scans, advisory holds and PR/merge checks are implemented. Real repository/workflow rollout and Windows junction/permission cases remain open. Missing or stale scans mean unknown, never clearance to merge. |
 | Agent Board (M5) | Messages, requests, claims and renewable leases are implemented. Current-build multi-client, crash/restart and cross-machine behavior still needs validation. |
 | Phone replies and integrations (M6) | Protected ntfy replies, Beads links, the Claude plugin and workflow adapters are implemented. Real phone-service delivery, offline/replay/revocation behavior and external configurations remain unverified. Phone buttons support only simple reversible questions with at most three short choices; other questions require the Desk. |
-| Other machines (M7) | SSH transport and remote identity are implemented. Earlier checks used encrypted local loopback; deployment to an actual second computer remains unverified. Remote sessions use copy controls rather than local chat launch. |
+| Other machines (M7) | The current build passed encrypted SSH loopback. Deployment to an actual second computer remains unverified. Remote sessions use copy controls. |
 | Session discovery and search | Discovery covers local Windows Codex, Claude Code, Claude Desktop Code and Antigravity CLI-listed chats. Antigravity supports title and ID search. Codex and Claude also support bounded local message search. Browser chats, Cowork VM sessions, remote sessions and archived Codex chats are outside discovery. [Full limits](docs/SESSIONS.md). |
-| Desktop polish and automatic access | Collapsed history, activity animation, local message search and automatic agent registration are implemented. Their current-build UI, accessibility and regression checks have not been completed. |
+| Desktop polish and automatic access | The packaged Desk kept recent chats collapsed and found an older title and a message-only keyword in an isolated preview with 2,000 Codex chats and 100 Claude transcripts. Automatic agent naming and deduplication passed an MCP check. Broader screen-reader and activity-animation checks remain open. |
 
-Release verification also remains unfinished:
+Windows workspace tests, Linux core/CLI/IPC/daemon tests, all-target Clippy on those packages and both
+target license checks passed. The packaged Windows app passed installation, upgrade, rollback, draft
+preservation, scheduler migration, crash recovery and uninstall checks. Across five isolated opens each,
+the window appeared in 241–280 ms cold and 13–16 ms warm. The Inbox was ready within 308 ms cold and
+58 ms warm. The hidden app averaged 0.32% of one core over ten minutes.
 
-- Current-source Windows/Linux tests, lint checks, repository checks, dependency-policy review and
-  security review have not been completed after the later changes.
-- Final-build installation, upgrade/rollback, draft preservation, uninstall and silent notification
-  checks need repeating. The successful normal app update is narrower evidence.
-- Startup latency, hidden-window behavior and idle CPU need measuring again after the session/search
-  changes. Earlier performance measurements apply to older binaries.
-- **No uninterrupted 72-hour reliability run has passed.** The October runs were stopped. The current
-  candidate requires a fresh run on an isolated Windows installation.
-- Windows binaries are unsigned; signing is deferred beyond 0.2. Locally prepared archives have not
-  been published as a GitHub release. Hosted release execution, package-manager distribution and
-  registry acceptance remain unverified.
+- **Reliability is still under observation.** The uninterrupted 72-hour check started on 2 December at
+  12:40 UTC. It can first qualify on 5 December at 12:41 UTC.
+- Silent toast appearance, button activation and exact destination windows still need current-build
+  verification on a desktop that supports them. The full candidate security review is also outstanding.
+- Windows code signing is deferred beyond 0.2. The archives are local. Hosted release execution,
+  package-manager distribution and registry acceptance remain unverified.
 
 See [the feature inventory](docs/FEATURE-INVENTORY.md), [implementation tracker](docs/FULL-PLAN.md)
 and [remaining work](NEXT.md) for detailed evidence and scope. These are recorded gaps, not claims

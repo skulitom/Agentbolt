@@ -3,16 +3,25 @@
 The design and milestones are in Compass's `work/2026-10-18-agentbolt/PLAN.md` (v4). 0.1 was M0 plus most of M1.
 The current 0.2 source includes M2–M7 and the later UX work. This list tracks what remains before production readiness.
 
-**2 December 2026 — isolated release validation resumed.** The maintainer approved preparing fresh
-archives and resuming checks on throwaway channels. The earlier testing pause and stopped runs below
-are historical. The current application source is `cf4e258`, which adds Google Antigravity MCP setup,
-local conversation discovery and terminal resume. Windows and Linux release builds succeeded.
-The installed Windows programs match the preserved build. The global Antigravity registration points
-at the installed CLI. Live ask/reply and exact-chat resume still need verification.
+**2 December 2026 — isolated release validation resumed.** The current packaged application is
+`1ce409b`. The normal Windows installation is on the Antigravity integration commit `cf4e258`.
+The later code changes resolve lint findings in icon generation and search. The October pause and
+earlier runs below are historical. [December candidate evidence and archive hashes](docs/CANDIDATE-1ce409b.json).
 
-The October archives and their notice files are absent from this checkout. The previous candidate
-records identify older source and checksums. The new candidate needs its own packages, platform
-checks, isolated installer and native checks, performance measurements and uninterrupted reliability run.
+- Windows workspace and Linux CLI/core/IPC/daemon tests, Clippy, target license checks and generated
+  notices passed. Both packaged CLIs exposed all 12 tools on both supported MCP revisions. The plugin
+  passed strict host validation. Package manifest schemas and Windows Package Manager validation passed.
+- On a separate Windows desktop the packaged installer preserved drafts and live MCP connections,
+  recovered a crashed daemon in 2.0 seconds, rolled back a failed copy and retained schema 13 data
+  through migration to 15. Isolated uninstall and historical-task migration passed.
+- All five cold opens and five warm opens met the latency targets. During a ten-minute idle sample the
+  hidden Desk, daemon and supervisor averaged 0.32% of one CPU core combined.
+- The scheduled 72-hour check started on 2 December at 12:40 UTC. Check the original process identities
+  and event chain through **5 December 12:41 UTC** before recording a pass.
+- Antigravity CLI asked a synthetic question. The Desk submitted Test B, and the same CLI conversation
+  resumed and retrieved Test B using a dedicated owner. Claude Code completed a ten-minute unanswered
+  wait on another channel. Exact visual navigation from the Desk, normal notification behavior, real
+  remote/phone deployments and adoption evidence remain open.
 
 **Public intermediate source snapshot (2026-10-23):** Artem requested publication on the public
 `skulitom/Agentbolt` repository under MIT, with the gaps stated in the [README](README.md).

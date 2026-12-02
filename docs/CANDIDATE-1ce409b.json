@@ -1,0 +1,198 @@
+{
+  "version": "0.2.0",
+  "date": "2026-12-02",
+  "sourceRevision": "1ce409ba269d669a318aeeb1e9db31fcdb5ea4cf",
+  "sourceLockSha256": "0a67c0e21e6b569b6c4b6d6925ffd665dc00a69df5ffe48dd1a9f59e20ebd97f",
+  "status": "Local unsigned candidate. Release validation in progress.",
+  "artifacts": {
+    "windows-x64/agentbolt-0.2.0-claude-plugin.zip": {
+      "bytes": 20482,
+      "sha256": "d44f248b140797ec6082ed1bf0e07d0abbca3076a6b6d84ac7107aef93ab87a4"
+    },
+    "windows-x64/agentbolt-0.2.0-windows-x64.zip": {
+      "bytes": 10811510,
+      "sha256": "6214d04048ffa808b60c1d812aeb1609770c5bb2f76fa17bc0b1b6d1bb5a7ace"
+    },
+    "windows-x64/scoop/agentbolt.json": {
+      "bytes": 1317,
+      "sha256": "bfc5319e94552241b135b387f41cc925030e80984d730376b2e86f0f3be9b2b6"
+    },
+    "windows-x64/server.json": {
+      "bytes": 459,
+      "sha256": "0d04c2b66bd6cf3b1aa1215794095b8361d37f9c404e489ac6802daabee69195"
+    },
+    "windows-x64/SHA256SUMS": {
+      "bytes": 460,
+      "sha256": "e1bb04939f00c6c0714cf338a08f8d7d46ce7ecb45e856bc2a466192dbe25909"
+    },
+    "windows-x64/winget/Skulitom.Agentbolt.yaml": {
+      "bytes": 1655,
+      "sha256": "f9802494eb4af05efe1dd23d674e407517a7bd99d74b3f571631ab6860bf0809"
+    },
+    "linux-x64/agentbolt-0.2.0-linux-x64.zip": {
+      "bytes": 1650036,
+      "sha256": "e9056741856acd01f01fc0e7f2d4cb01ee3321f89b6b1ac29c68ae95fee40c5b"
+    },
+    "linux-x64/server.json": {
+      "bytes": 459,
+      "sha256": "0d04c2b66bd6cf3b1aa1215794095b8361d37f9c404e489ac6802daabee69195"
+    },
+    "linux-x64/SHA256SUMS": {
+      "bytes": 174,
+      "sha256": "04c2e76ff2797e8920818f95d62ad199a8bc1b26b8c5c967c7221b0d2a1621f9"
+    }
+  },
+  "packagedPrograms": {
+    "windows-x64": {
+      "binarySha256": {
+        "agentbolt-daemon.exe": "3854407bc28330c65f6794a2ad0eb269697b54720f83576d7bc994ff9831036f",
+        "agentbolt-desk.exe": "15a97af8967366a7e58e15a813012112095ccde080f76005e2b26b25cc351504",
+        "agentbolt.exe": "a5df8bae693b1ca7a40fd13c44eaeb40b1b0f8d69db5caa6dde6b04235aed5ec"
+      },
+      "codeSigned": false,
+      "linuxSupport": "CLI/MCP discovery, tools and SSH client; the installed Desk requires Windows",
+      "name": "Agentbolt",
+      "revision": "1ce409ba269d669a318aeeb1e9db31fcdb5ea4cf",
+      "target": "windows-x64",
+      "version": "0.2.0"
+    },
+    "linux-x64": {
+      "binarySha256": {
+        "agentbolt": "5f13beef426cebfeabb340fd6841d4f6159d7cb1def900956fb45a5a58e73554"
+      },
+      "codeSigned": false,
+      "linuxSupport": "CLI/MCP discovery, tools and SSH client; the installed Desk requires Windows",
+      "name": "Agentbolt",
+      "revision": "1ce409ba269d669a318aeeb1e9db31fcdb5ea4cf",
+      "target": "linux-x64",
+      "version": "0.2.0"
+    }
+  },
+  "platformChecks": {
+    "windows": "Locked workspace tests including repository guard and all-target Clippy with warnings denied.",
+    "ubuntuWSL": "Locked core, IPC, CLI/MCP, daemon and xtask tests and all-target Clippy on those packages.",
+    "dependencies": "cargo-deny license policy and cargo-about source-backed notices for both package targets.",
+    "archives": "Verified SHA256SUMS, binary hashes and embedded revisions. Validated Winget, Scoop and MCP Registry manifest schemas, winget validate and strict Claude plugin validation.",
+    "mcp": "Extracted Windows and Linux CLIs each advertised twelve tools on MCP 2025-06-18 and 2026-07-28. Every tool omitted outputSchema.",
+    "ssh": "Encrypted loopback through the system SSH client. Both endpoints were on one computer.",
+    "registration": "Automatic owner naming, retained ask, deduplication and re-registration passed through MCP on a throwaway channel.",
+    "deskLifecycle": "Current-source release test passed ordinary and warm Desk lifecycle checks with offline drafts, independent of the packaged installer checks."
+  },
+  "isolatedWindowsInstaller": {
+    "archiveBinaries": true,
+    "installUpgradeUninstall": "passed",
+    "schemaMigration": "13 to 15. Retained answer, Board reference, baseline and unknown historical evidence.",
+    "rollback": "Third-file copy failure restored all original bytes. Processes stayed alive.",
+    "deskAndMcp": "Visible Desk reopened with its draft. Existing MCP client reconnected and read the new answer.",
+    "workerCrashRecoverySeconds": 2.0,
+    "scheduler": "Verified migration of the historical task, preservation of an unrelated task and rollback after a concurrent task change."
+  },
+  "deskPerformance": {
+    "context": "A throwaway Windows channel in a separate desktop session. The cold series launched a new Desk process each time against a running daemon. OS caches were not flushed. The channel excludes personal chat inventories.",
+    "coldMs": [
+      {
+        "window_ms": 279.535,
+        "inbox_ms": 307.259
+      },
+      {
+        "window_ms": 252.661,
+        "inbox_ms": 278.551
+      },
+      {
+        "window_ms": 252.288,
+        "inbox_ms": 275.952
+      },
+      {
+        "window_ms": 241.268,
+        "inbox_ms": 268.596
+      },
+      {
+        "window_ms": 252.913,
+        "inbox_ms": 278.691
+      }
+    ],
+    "warmMs": [
+      {
+        "window_ms": 15.789,
+        "inbox_ms": 57.999
+      },
+      {
+        "window_ms": 13.24,
+        "inbox_ms": 48.185
+      },
+      {
+        "window_ms": 13.058,
+        "inbox_ms": 31.67
+      },
+      {
+        "window_ms": 13.746,
+        "inbox_ms": 30.998
+      },
+      {
+        "window_ms": 13.153,
+        "inbox_ms": 31.877
+      }
+    ],
+    "idle": {
+      "duration_seconds": 600.175991,
+      "combined_percent_one_core": 0.320219,
+      "daemon_percent_one_core": 0.083309,
+      "desk_percent_one_core": 0.23691,
+      "supervisor_percent_one_core": 0.0
+    },
+    "hiddenPreloadAndUnseenDefaults": "passed"
+  },
+  "reliability": {
+    "status": "running",
+    "startedUtc": "2026-12-02T12:40:29.3717318+00:00",
+    "firstFinalObservationUtc": "2026-12-05T12:41:29.3717318+00:00",
+    "requirement": "Original scheduled supervisor, daemon and Desk must survive 72 hours with their original creation times and an intact event chain."
+  },
+  "remaining": [
+    "Uninterrupted 72-hour observation",
+    "Current-build normal Windows notification appearance, silence and native action activation",
+    "Exact visible chat navigation through the installed Desk into Claude, Codex and Antigravity",
+    "Claude host background transition and live dispatcher/PR workflow rollout",
+    "Phone service and actual second computer",
+    "Real adoption baseline, observation period and maintainer verdict",
+    "Full current-candidate security and accessibility review",
+    "Hosted release, package distribution and registry acceptance"
+  ],
+  "releaseActions": {
+    "tagged": false,
+    "binaryReleasePublished": false,
+    "codeSigned": false
+  },
+  "antigravity": {
+    "host": "Antigravity CLI 1.5.22",
+    "channel": "throwaway",
+    "serverListedInIsolatedGlobalConfig": true,
+    "directCallsObserved": [
+      "desk_answers",
+      "desk_ask",
+      "desk_register"
+    ],
+    "syntheticAskReturnedWaiting": true,
+    "sameCliConversationResumed": true,
+    "deskChoiceReadThroughMcp": true,
+    "hostReportedExactChoice": true,
+    "standardRegistrationLiveDeskReply": true,
+    "cliResumeContext": "A second fixture used a dedicated owner across MCP process restarts. Both CLI invocations returned the same conversation ID."
+  },
+  "nativeSessionSearch": {
+    "syntheticCodexRows": 2000,
+    "syntheticClaudeTranscripts": 100,
+    "recentSectionCollapsed": true,
+    "runningSessions": 0,
+    "oldestTitleSearch": "Found the oldest Codex title outside the 200 most recent displayed entries. Open chat was visible.",
+    "messageOnlySearch": "Found one Claude chat by a word present only in an assistant message. The excerpt and resume action were visible."
+  },
+  "claudeCode": {
+    "host": "Claude Code 2.1.333, non-persistent print mode",
+    "requestedWaitMs": 600000,
+    "observedSeconds": 600.015,
+    "returnedAnswers": 0,
+    "stillWaiting": 1,
+    "textMirrorVerifiedInThisRun": true
+  }
+}

@@ -57,3 +57,9 @@ timeout, a host background-task transition, Claude Desktop navigation, or delive
 Compass dispatcher. The test used non-persistent CLI sessions with only the three necessary MCP tools.
 Its processes stopped; automatic approval review blocked the exact-path temporary data cleanup, so
 the stopped fixture folder remains as recorded in the evidence.
+
+On 2 December, Claude Code 2.1.333 used the packaged server to ask a synthetic question in an isolated
+non-persistent chat. Its `desk_answers` call waited the requested 600,000 ms and returned zero answers
+with that question still pending. This covers a full unanswered foreground wait. Background transitions,
+the Claude Desktop window and the live dispatcher still need separate observations.
+[December candidate evidence](CANDIDATE-1ce409b.json).

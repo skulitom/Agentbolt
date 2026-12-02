@@ -6,12 +6,15 @@ progress. This candidate has not been tagged or published. See [NEXT.md](../NEXT
 coverage and outstanding checks. Earlier [release evidence](PRODUCTION-READINESS.md) describes older code.
 Isolated validation resumed on 2 December 2026 after the October pause. The current Windows and Linux
 builds include the later UX, local session search, automatic agent access and Google Antigravity
-integration. Production readiness still depends on checks against the current candidate.
+integration. The current candidate passed platform tests, license and notice checks, local package
+validation, isolated installer checks and cold and warm Desk latency targets. The 72-hour reliability
+observation is in progress. [Candidate hashes, measurements and remaining checks](CANDIDATE-1ce409b.json).
 
 Antigravity can register Agentbolt through its local MCP configuration. **Sessions → Antigravity**
 searches CLI-listed chats by title or conversation ID and offers terminal resume. The CLI reports
 which chats are open. The Desk lists them under Other open chats. Message-body search covers Codex
-and Claude. Live Antigravity ask/reply and resume remain unverified. [Setup and scope](ANTIGRAVITY.md).
+and Claude. Antigravity CLI asked a question and recovered the Desk reply after resuming the exact
+conversation by ID. The visual handoff from the Desk into Windows Terminal remains open. [Setup and scope](ANTIGRAVITY.md).
 
 The expanded candidate adds Board handoffs/claims, advisory working-copy holds, adoption reporting,
 protected phone choices, an SSH relay for other machines, Beads issue links and durable Reception/PR
@@ -19,9 +22,8 @@ workflow adapters. Focused Windows/Linux checks cover their service behavior, th
 catalog, mocked Claude scenarios, synthetic Desk navigation and encrypted local SSH transport. Real Claude
 Code waiting and recovery in a new process now pass, as do real Beads 1.3.1 imports in a disposable
 workspace. Remote evidence stays on its originating computer, and SSH accounts can select PowerShell
-command syntax. These results do not establish a deployed phone service, an actual second computer,
-Claude Desktop navigation, dispatcher/PR workflow rollout, or the final candidate's installation and
-reliability checks. The full Claude wait timeout and background transition remain unverified.
+command syntax. A deployed phone service, an actual second computer, Claude Desktop navigation,
+dispatcher/PR workflow rollout and an uninterrupted 72-hour run remain outstanding.
 
 The Desk stays warm so opening it is fast. Every question goes directly into the Inbox, ordered by priority
 and deadline. Daily budgets and the Digest are gone. **Not needed** tells an agent that a question was unnecessary;

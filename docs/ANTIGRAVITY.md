@@ -47,5 +47,12 @@ The standard global file is `~/.gemini/config/mcp_config.json`. For an isolated 
   that needs its own replies across restarts, add `--owner` and a unique stable name to **that agent's**
   server arguments. A global owner would share that identity across every chat using the entry.
 
-The October release checks predate this integration. Live Antigravity ask/reply and exact-chat resume
-remain unverified. [Google's conversation list and resume commands](https://antigravity.google/docs/cli/conversations).
+## Verified on Windows
+
+Antigravity CLI 1.5.22 asked a question using the standard registration above on a throwaway channel.
+The tester chose **Test B** in the native Desk. The active CLI conversation then read **Test B** through
+`desk_answers`. A second check used a dedicated owner across two MCP processes. Resuming that
+conversation by ID retrieved the exact saved choice after the first CLI process had exited.
+Opening Windows Terminal by clicking the Desk action and working inside the Antigravity App or IDE
+still need end-to-end checks.
+[Candidate evidence](CANDIDATE-1ce409b.json) · [Google's conversation commands](https://antigravity.google/docs/cli/conversations).
