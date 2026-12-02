@@ -32,3 +32,44 @@ jobs:
             Write-Output 'WinGet command is unavailable in the runner profile.'
           }
 
+      - name: Exercise WinGet as the signed-in standard user
+        shell: powershell
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $script = Join-Path $env:RUNNER_TEMP 'agentbolt-winget-user.ps1'
+          $output = Join-Path $env:RUNNER_TEMP 'agentbolt-winget-user-result.json'
+          @'
+          param([string]$Output)
+          $ErrorActionPreference = 'Stop'
+          try {
+            $identity = [Security.Principal.WindowsIdentity]::GetCurrent()
+            $principal = [Security.Principal.WindowsPrincipal]::new($identity)
+            if ($principal.IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)) { throw 'The WinGet test requires a standard user token.' }
+            $version = & winget.exe --version
+            if ($LASTEXITCODE) { throw 'WinGet could not start under the standard token.' }
+            @{elevated=$false; version=$version} | ConvertTo-Json | Set-Content -LiteralPath $Output
+          } catch {
+            @{error=$_.Exception.Message} | ConvertTo-Json | Set-Content -LiteralPath $Output
+            exit 1
+          }
+          '@ | Set-Content -LiteralPath $script -Encoding UTF8
+          $taskName = 'Agentbolt WinGet release check'
+          $actualUser = [Security.Principal.WindowsIdentity]::GetCurrent().Name
+          $principal = New-ScheduledTaskPrincipal -UserId $actualUser -LogonType Interactive -RunLevel Limited
+          $action = New-ScheduledTaskAction -Execute "$env:SystemRoot\System32\WindowsPowerShell\v1.0\powershell.exe" -Argument "-NoProfile -NonInteractive -WindowStyle Hidden -File ""$script"" -Output ""$output"""
+          Register-ScheduledTask -TaskName $taskName -Principal $principal -Action $action | Out-Null
+          try {
+            Start-ScheduledTask -TaskName $taskName
+            $until = [datetime]::UtcNow.AddSeconds(45)
+            while (!(Test-Path -LiteralPath $output) -and [datetime]::UtcNow -lt $until) { Start-Sleep -Milliseconds 300 }
+            if (!(Test-Path -LiteralPath $output)) {
+              $info = Get-ScheduledTaskInfo -TaskName $taskName
+              throw "No result from the standard token task. Scheduler result $($info.LastTaskResult)."
+            }
+            $result = Get-Content -LiteralPath $output -Raw | ConvertFrom-Json
+            if ($result.error) { throw $result.error }
+            Write-Output "Standard token WinGet version: $($result.version)"
+          } finally {
+            Unregister-ScheduledTask -TaskName $taskName -Confirm:$false
+          }
+
