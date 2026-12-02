@@ -61,6 +61,14 @@
       "finalResultVisibleToRequester": true
     },
     "installer": "All three opt-in Windows installer tests passed on a throwaway channel. Covered install, upgrade, 13 to 15 migration, drafts, existing MCP reconnection, copy failure rollback, worker crash recovery, uninstall and verified scheduled-task migration.",
+    "windowsWorkHolds": {
+      "setup": "Imported and saved three disposable Git working copies using the packaged native Desk. The packaged daemon performed the scans.",
+      "stages": ["pr_open", "merge"],
+      "unrelatedFile": "clear, exit 0",
+      "editedFile": "one collision, exit 1",
+      "directoryJunction": "unknown, reparse point reported, exit 1",
+      "directoryListingDenied": "unknown, Windows access denied (error 5), exit 1"
+    },
     "ssh": "Actual encrypted SSH loopback passed on the current source; both endpoints were on this machine.",
     "antigravity": {
       "version": "1.5.22",
