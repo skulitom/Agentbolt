@@ -79,8 +79,39 @@ The MCP server, daemon and Desk came from the Windows review package.
 
 The installed Codex Desktop package `26.1120.6357.0` declares the `codex` protocol and contains
 the `codex://threads/` route used by Agentbolt. The destination window after a Desk click still needs
-direct observation. The terminal check used an explicit resume command. Automatic wake-up of an
-unloaded chat remains a separate open issue. [Candidate evidence](PACKAGE-f707dcc.json).
+direct observation. The terminal check used an explicit resume command. [Candidate evidence](PACKAGE-f707dcc.json).
+
+## Opt-in Codex wake on 0.172.0
+
+The packaged `1a90dbc` daemon delivered a native Desk answer to a **completed, unloaded** Codex
+chat. The test used two disposable chats, a loopback model and a local Codex app server with a
+private control socket. After the original CLI exited, the tester enabled wake for its owner under
+**Settings → Agent preferences** and chose **Test B** in the Desk. Codex started one new turn in the
+original chat. Its call to `desk_answers` returned the matching ask ID and choice. The new turn kept
+the original read-only sandbox, approval policy and working directory even though the app server
+had different defaults. Agentbolt recorded one accepted, unconfirmed delivery.
+
+Separate CLI checks on 0.172.0 compared the host states below. Each model request contained a unique
+marker so that receipt, timing and destination could be checked independently of the queue exit code.
+
+| Chat at submission | Observed result |
+|---|---|
+| Completed and unloaded | A plain queue request returned success and the chat stayed unloaded during observation. With `--resume`, the chat loaded and processed its message. |
+| Idle on the delivery app server | One new turn received the message with the original sandbox, approval policy and folder. |
+| Active on the delivery app server | The running turn finished before the queued message reached the next turn. Its policy and folder matched. |
+| Active on a separate app server sharing the fixture profile | The original server retained the chat. One turn received the message after the active turn finished. |
+| Idle on that separate server | The first check found no new turn. With longer observation, the original server retained the chat and processed its message once by the 11.5-second sample. The sandbox, approval policy and folder matched. |
+| Archived | The queue returned failure. The chat stayed unloaded and the model received no message. |
+
+The official Windows CLI 0.160.0 accepted `queue --help` and rejected `queue --resume --help`.
+Agentbolt uses plain queueing when that probe fails. [Package and fixture evidence](PACKAGE-1a90dbc.json).
+
+## Claude Desktop in an isolated profile
+
+Claude Desktop 18.19841.1 opened its **Get started** screen on a separate Windows desktop with fresh
+profile directories and a disposable MCP entry. The recorder saw no server launch or discovery
+request during the 38-second onboarding observation. Tool discovery, a Desk reply and the destination
+of **Open chat** from a signed-in Claude Desktop Code session still need direct verification.
 
 ## Observed Claude Code CLI results, 2026-10-19
 

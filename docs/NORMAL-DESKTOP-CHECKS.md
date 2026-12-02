@@ -1,9 +1,9 @@
 # Remaining normal-desktop checks
 
-**2 December 2026.** Isolated release validation resumed on the packaged candidate `f7f28d7`.
-The Claude Code terminal resume check passed on a separate Windows desktop. The normal-session
-notification checks and exact Claude Desktop and Codex windows remain open for this build.
-[Current candidate evidence](CANDIDATE-f7f28d7.json).
+**2 December 2026.** The isolated checks cover Claude Code terminal resume, Codex CLI terminal
+resume and opt-in wake of a completed Codex chat. A fresh Claude Desktop profile reached onboarding.
+Current-package notification behavior and the destination windows after clicking **Open chat** in
+signed-in Claude Desktop and Codex still need observation. [Current host evidence](LIVE-CLIENT-CHECKS.md).
 
 The October run on `0229139` verified silent notification appearance, body activation and the Blue
 button. Artem then stopped testing and the temporary installation and project MCP connection were

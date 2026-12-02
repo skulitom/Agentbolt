@@ -1,0 +1,215 @@
+{
+  "packagingRevision": "1a90dbc1e1106a6d59684d58f92e8cfbacbc8113",
+  "runtimeEvidenceRevision": "1a90dbc1e1106a6d59684d58f92e8cfbacbc8113",
+  "artifacts": {
+    "windows-x64/SHA256SUMS": {
+      "bytes": 460,
+      "sha256": "129a6098c4f3a12009837623a46c15dd109baa18e2f6be8cda32a2d981348d3e"
+    },
+    "windows-x64/agentbolt-0.2.0-claude-plugin.zip": {
+      "bytes": 20419,
+      "sha256": "4552cf1a3d5a8a98f1ba3fef05a0933683d766e738dfab1c44f7b6b57126c0ce"
+    },
+    "windows-x64/agentbolt-0.2.0-windows-x64.zip": {
+      "bytes": 11170975,
+      "sha256": "838b5616b6c1e9a3943778a990e1aff296e3370feebdeeb6b03d770182f48fef"
+    },
+    "windows-x64/scoop/agentbolt.json": {
+      "bytes": 1317,
+      "sha256": "218441b44ccf5aef830becda1c5aa63c0a241ec848be1a190ec5df5fecc70086"
+    },
+    "windows-x64/server.json": {
+      "bytes": 459,
+      "sha256": "0d04c2b66bd6cf3b1aa1215794095b8361d37f9c404e489ac6802daabee69195"
+    },
+    "windows-x64/winget/Skulitom.Agentbolt.yaml": {
+      "bytes": 1655,
+      "sha256": "56e9f805e49b2a1aa584f9a7cb83da7371d841d8256c8afd7593d8289cb980e8"
+    },
+    "linux-x64/SHA256SUMS": {
+      "bytes": 174,
+      "sha256": "f2460163530f61b12c6740345b4411c9b6b20fa9f782e77d5e707dec480f2f5e"
+    },
+    "linux-x64/agentbolt-0.2.0-linux-x64.zip": {
+      "bytes": 1782939,
+      "sha256": "35db1dc090feca16888e91ccc81f37ae2ebe632ba8b331d7362e476845e6f2a0"
+    },
+    "linux-x64/server.json": {
+      "bytes": 459,
+      "sha256": "0d04c2b66bd6cf3b1aa1215794095b8361d37f9c404e489ac6802daabee69195"
+    }
+  },
+  "binarySha256": {
+    "agentbolt-daemon.exe": "60dc13c77e50620e26e584a03e009e61267d84602579c8a79f54ddc6cbacea27",
+    "agentbolt-desk.exe": "76c3c772868e6693d92bbc197e8600790f1eb88eecffac8964306dfee42000f3",
+    "agentbolt.exe": "2fd2d8364ee1c88a4dd662c9bb94cd62402bb3ee533a308d715623b2e298041c",
+    "agentbolt": "7bd959266d989c64c0b3094e19c900b5425e2a43c40e7bcac3dda14bca6f3631"
+  },
+  "verified": {
+    "windows-x64": {
+      "projectMarkdownLinksResolved": 122,
+      "checkedExecutableNames": [
+        "agentbolt-daemon.exe",
+        "agentbolt-desk.exe",
+        "agentbolt.exe"
+      ]
+    },
+    "linux-x64": {
+      "projectMarkdownLinksResolved": 122,
+      "checkedExecutableNames": [
+        "agentbolt"
+      ]
+    },
+    "plugin": {
+      "changedFromEvaluatedPlugin": [
+        "README.md"
+      ],
+      "readmeChange": "pinned documentation URLs point to the packaging commit",
+      "projectMarkdownLinksResolved": 0
+    }
+  },
+  "validation": {
+    "dateUtc": "2026-12-02",
+    "byteIdenticalToF707dcc": [
+      "agentbolt",
+      "agentbolt-desk.exe",
+      "agentbolt.exe"
+    ],
+    "windowsWorkspaceTests": {
+      "passed": 254,
+      "ignored": 10
+    },
+    "linuxCliCoreIpcDaemonAndPackagingTests": {
+      "passed": 203,
+      "ignored": 1
+    },
+    "checksPassed": [
+      "Windows workspace and Linux shipped crates all-target Clippy",
+      "Windows workspace and Linux CLI advisory and license checks",
+      "Windows and Linux packaged MCP discovery at 2025-06-18 and 2026-07-28, all 12 tools and no outputSchema",
+      "winget manifest validation and strict Claude plugin validation (one optional marketplace README warning)"
+    ],
+    "windowsInstaller": "All three expanded native installer tests passed, including open-client upgrade, migration, drafts, rollback, crash recovery, scheduler checks and uninstall.",
+    "packagedWake": {
+      "channel": "codex-wake-9419d4c790d2",
+      "host": "codex-cli 0.172.0",
+      "model": "deterministic loopback Responses provider",
+      "method": "The native Desk enabled wake for the original owner and posted Test B after both CLI processes exited. The packaged daemon submitted to the private local Codex control socket. The fixture issued no manual resume.",
+      "newTurns": 1,
+      "recordedDeliveries": 1,
+      "actualReceipt": "The original chat read its exact ask ID and choice through desk_answers.",
+      "savedChoice": "Test B",
+      "decoyReceivedAnswer": false,
+      "deliveryMarkedConfirmed": false,
+      "policiesBeforeAndAfter": [
+        {
+          "approval": "never",
+          "sandbox": {
+            "type": "read-only"
+          },
+          "originalFolder": true
+        },
+        {
+          "approval": "never",
+          "sandbox": {
+            "type": "read-only"
+          },
+          "originalFolder": true
+        }
+      ],
+      "appServerDefaults": {
+        "sandbox": "workspace-write",
+        "approval": "on-request"
+      },
+      "receiptSha256": "856f0d894f82884bc7a0a94e781ca286409c5f0496d88d891eae79f4473f784e"
+    },
+    "codexHostCases": {
+      "cli": "0.172.0",
+      "plainQueueUnloaded": "accepted, no observed turn",
+      "withResumeUnloaded": "one new turn on the intended chat",
+      "idleInSameServer": "received once",
+      "activeInSameServer": "received once after current turn",
+      "idleInSeparateServer": {
+        "received": 1,
+        "observedBySeconds": 11.5,
+        "originalServerRetainedChat": true
+      },
+      "activeInSeparateServer": "one receipt after the active turn, on the original server",
+      "archived": {
+        "queueExit": 1,
+        "loaded": false,
+        "receiptCount": 0
+      },
+      "policiesAndProject": "All observed new turns matched their original sandbox policy, approval policy and working folder.",
+      "receiptSha256": "d4d612c0c9571c52b54859e8373c1646adb769ed39b1089bdf86156b73a5f27d"
+    },
+    "olderCliProbe": {
+      "cliVersion": "codex-cli 0.160.0",
+      "verifiedNpmIntegrity": "sha512-/gCFcuOmGlQkgGivWCtY8BNEDixh70Pue0HZOk9S8bj2vUIE1GLD9zcNB/KqqDJmn0S+lIttauLpzQnw6HOCHA==",
+      "plainQueueHelp": 0,
+      "queueResumeHelp": 2,
+      "advertisesResume": false
+    },
+    "claudeDesktop": {
+      "version": "18.19841.1",
+      "freshProfileOpened": true,
+      "visibleScreen": "Get started",
+      "preOnboardingDiscoveryObserved": false,
+      "traceSeconds": 38
+    },
+    "startup": {
+      "context": "Process-cold means a new Desk process against a running daemon with OS caches retained. Warm reopens use the existing hidden Desk.",
+      "cold": [
+        {
+          "windowMs": 298.55,
+          "inboxMs": 325.1
+        },
+        {
+          "windowMs": 262.54,
+          "inboxMs": 283.34
+        },
+        {
+          "windowMs": 256.11,
+          "inboxMs": 281.48
+        },
+        {
+          "windowMs": 243.06,
+          "inboxMs": 266.5
+        },
+        {
+          "windowMs": 248.55,
+          "inboxMs": 275.05
+        }
+      ],
+      "warm": [
+        {
+          "windowMs": 17.95,
+          "inboxMs": 40.37
+        },
+        {
+          "windowMs": 12.97,
+          "inboxMs": 50.22
+        },
+        {
+          "windowMs": 14.57,
+          "inboxMs": 31.53
+        },
+        {
+          "windowMs": 12.33,
+          "inboxMs": 50.55
+        },
+        {
+          "windowMs": 13.24,
+          "inboxMs": 46.14
+        }
+      ],
+      "idleSeconds": 600.187,
+      "idlePercentOneCore": 0.27596
+    }
+  },
+  "remaining": [
+    "72 uninterrupted hours on the current binaries. The older 1ce409b fixture is a separate observation.",
+    "Current normal-desktop silent notifications and exact destination windows for Claude Desktop and Codex, signed-in graphical asks and visible Antigravity resume.",
+    "Physical phone with publicly trusted ntfy, physical second machine, live workflow rollout, adoption, broader accessibility and independent final security review."
+  ]
+}

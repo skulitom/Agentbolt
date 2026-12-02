@@ -4,6 +4,12 @@ The expanded M2–M7 features are implemented, with integration fixes and releas
 progress. This candidate has not been tagged or published. See [NEXT.md](../NEXT.md), the
 [feature inventory](FEATURE-INVENTORY.md) and [expanded validation](EXPANDED-VALIDATION.md) for current
 coverage and outstanding checks. Earlier [release evidence](PRODUCTION-READINESS.md) describes older code.
+
+With wake enabled in the Desk, the `1a90dbc` Windows daemon resumed a completed Codex chat on
+CLI 0.172.0. That chat retrieved its answer in its original working directory with its original
+sandbox and approval settings. All five process-cold launches met the 300 ms window and one-second
+Inbox targets. The 72-hour run on these binaries is still outstanding. [Release measurements](PACKAGE-1a90dbc.json).
+
 Isolated validation resumed on 2 December 2026 after the October pause. The current Windows and Linux
 builds include the later UX, local session search, automatic agent access and Google Antigravity
 integration. The dependency refresh at `f7f28d7` passed platform tests, license and notice checks,
@@ -57,14 +63,12 @@ Unicode paste and Activity exports use the system clipboard. Activity records di
 answers; historical answers without interaction evidence remain unknown. Linked Beads handoffs preserve
 the exact issue identity even when titles match, and imports disable Beads write commands and automatic pushes.
 
-Codex answer wake remains explicitly opt-in per owner. Live checks confirm receipt in active and idle loaded
-chats with their original sandbox and approval policy. An unloaded chat did not automatically resume on the
-tested Codex version even though its queue command succeeded. Queue acceptance is now recorded separately
-from confirmed delivery; answers remain in normal checkpoint reads when the chat resumes. The database
-upgrade preserves explicit relay confirmations and resurfaces older unconfirmed queue records within the
-normal 14-day checkpoint window. Exact-ID reads remain available afterward. Archived chats reject the
-queue command. See the live-client evidence before
-relying on unattended wake for a particular host version.
+Codex wake is opt-in per owner. With the `1a90dbc` Windows daemon and Codex CLI 0.172.0, answering
+a completed chat in the Desk started its next turn in the original folder with its original
+sandbox and approval policy. The daemon requests resume on supporting CLIs and uses plain queueing
+on older clients. An idle chat held by a separate Codex server picked up its message by the 11.5-second observation. Archived
+chats reject the queue command. Answers remain available at normal checkpoints for 14 days and by
+exact ID afterward. [Host checks and limitations](LIVE-CLIENT-CHECKS.md#opt-in-codex-wake-on-01720).
 
 ## Install or upgrade on Windows x64
 

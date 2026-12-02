@@ -13,7 +13,7 @@ builds are available from source. macOS support has not been validated.
 
 > **0.2.0 release candidate, 2 December 2026.** The M2–M7 features, session search and automatic agent
 > access are implemented. The updated Windows and Linux CLI packages passed isolated checks. The
-> 72-hour qualification for the current `f707dcc` binaries is outstanding. [Candidate evidence](docs/PACKAGE-f707dcc.json).
+> 72-hour qualification for the current `1a90dbc` binaries is outstanding. [Candidate evidence](docs/PACKAGE-1a90dbc.json).
 
 **Google Antigravity** connects to the local Desk over MCP. The App and IDE each discovered all 12
 tools in a fresh profile. An Antigravity CLI chat asked a question and retrieved the saved Desk answer
@@ -24,17 +24,17 @@ verification. [Antigravity setup and limits](docs/ANTIGRAVITY.md).
 ## Known gaps and unfinished work
 
 The Windows and Linux ZIPs include a `release.json` with their exact source revision and executable hashes.
-The unsigned `f707dcc` packages include the phone checkpoint and Windows installer fixes. The private
-phone service, upgrade and Antigravity App and IDE discovery results cover this build. The live
-Claude and Antigravity CLI conversations used the earlier dependency refresh at `f7f28d7`.
-[Current package hashes and validation](docs/PACKAGE-f707dcc.json).
+The unsigned `1a90dbc` package adds opt-in wake for completed Codex chats. The Windows daemon
+changed. The Desk, Windows CLI and Linux CLI match `f707dcc`, which passed the private phone service
+and graphical Antigravity discovery checks. The live Claude and Antigravity CLI conversations used
+`f7f28d7`. [Current package hashes and validation](docs/PACKAGE-1a90dbc.json) · [Earlier package checks](docs/PACKAGE-f707dcc.json).
 The Windows workspace and shipped Linux CLI pass advisory and license checks. The optional Linux
 desktop build still pulls in three unmaintained accessibility dependencies.
 [Updated archive hashes and evidence](docs/CANDIDATE-f7f28d7.json).
 
 | Area | Current implementation and remaining gap |
 |---|---|
-| Chat navigation and replies | The Desk reopened the exact Claude Code conversation in its original project folder. Codex CLI resumed the correct one of two chats and displayed the saved Desk answer. The destination window after clicking **Open chat** for Codex Desktop or Claude Desktop still needs verification. Codex wake-up is opt-in. A finished, unloaded chat stayed unloaded in an earlier wake-up check. [Live-client results](docs/LIVE-CLIENT-CHECKS.md). |
+| Chat navigation and replies | The Desk reopened the exact Claude Code conversation. With wake enabled, a completed Codex chat resumed and read its Desk answer on CLI 0.172.0. Active and idle chats also received their queued messages in isolated host checks. The destination window after clicking **Open chat** for Codex Desktop or Claude Desktop still needs verification. [Live-client results](docs/LIVE-CLIENT-CHECKS.md). |
 | Claude delivery (M2) | Claude Code completed a ten-minute unanswered wait. In an interactive terminal, it moved a waiting call to the background after two minutes and reported the exact choice when the Desk answered. Claude Desktop and live dispatcher delivery still need verification. |
 | Activity and adoption (M3) | Baseline and 14-day reporting are implemented. A real baseline, observation period and maintainer verdict have not been completed. No adoption or productivity benefit has been established. |
 | Working-copy holds (M4) | The packaged Windows PR and merge checks reported a collision for a changed file and returned unknown for a directory junction and a folder Windows denied permission to list. Rollout to real repositories and workflows remains open. |
@@ -45,11 +45,12 @@ desktop build still pulls in three unmaintained accessibility dependencies.
 | Desktop polish and automatic access | The packaged Desk kept recent chats collapsed and found an older title and a message-only keyword in an isolated preview with 2,000 Codex chats and 100 Claude transcripts. Automatic agent naming and deduplication passed an MCP check. Broader screen-reader and activity-animation checks remain open. |
 
 Windows workspace tests, Linux core/CLI/IPC/daemon tests, all-target Clippy on those packages and both
-target license checks passed. The packaged Windows app passed installation, upgrade, rollback, draft
-preservation, scheduler migration, crash recovery and uninstall checks, including three immediate
-reinstalls. The first cold Desk window took 486 ms against a 300 ms target. The other four took
-241–246 ms. All five warm reopens took 13–17 ms and their inboxes were ready within 62 ms.
-The hidden app averaged 0.36% of one CPU core over ten minutes. [Measurements](docs/PACKAGE-f707dcc.json).
+target license checks passed. The packaged Windows app passed installation, upgrade with an open MCP
+client, rollback, draft preservation, scheduler migration, crash recovery and uninstall checks.
+Across five launches with a new Desk process and OS caches retained, the window opened in 243–299 ms
+and the Inbox was ready within 326 ms. All five warm reopens took under 18 ms and their inboxes were
+ready within 51 ms. The hidden app averaged 0.28% of one CPU core over ten minutes.
+[Measurements on `1a90dbc`](docs/PACKAGE-1a90dbc.json).
 
 - **Reliability is still open for this build.** The observation started on 2 December at 12:40 UTC
   uses the earlier `1ce409b` binaries. That revision has outstanding dependency advisories. The

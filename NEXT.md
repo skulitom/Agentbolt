@@ -5,8 +5,11 @@ The current 0.2 source includes M2–M7 and the later UX work. This list tracks 
 
 The daemon now requests `codex queue --resume` for owners with wake enabled when the installed CLI
 recognizes the option. The permission check runs after capability detection and before sending the
-answer. A private Codex 0.172.0 server resumed a completed chat with its original project directory,
-sandbox and approval policy. Queue acceptance still leaves the answer available for checkpoint reads.
+answer. With `1a90dbc` and Codex 0.172.0, enabling wake in the packaged Desk and answering a completed
+chat started its next turn with the original project directory, sandbox and approval policy. It
+retrieved the exact reply. An idle chat held by another app server picked up its message by the
+11.5-second observation. CLI 0.160.0 uses the plain queue fallback. Queue acceptance leaves the answer available for
+checkpoint reads. [Host observations](docs/LIVE-CLIENT-CHECKS.md#opt-in-codex-wake-on-01720) · [Current package](docs/PACKAGE-1a90dbc.json).
 
 **2 December 2026 — Codex chat recovery.** On `f707dcc`, a fresh Codex CLI process resumed the
 older of two synthetic chats and retrieved the exact saved Desk reply. The other chat's checkpoint was
