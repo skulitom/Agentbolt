@@ -183,7 +183,7 @@ impl Library {
                     "Message search is limited to 5,000 local Claude transcript files.".into(),
                 );
             }
-            files.sort_by(|a, b| b.0.cmp(&a.0));
+            files.sort_by_key(|entry| std::cmp::Reverse(entry.0));
             let mut seen = HashSet::new();
             for (modified, path, id, len) in files {
                 if !seen.insert(id.clone()) {
@@ -221,7 +221,7 @@ impl Library {
                     .into(),
             );
         }
-        sources.sort_by(|a, b| b.session.updated.cmp(&a.session.updated));
+        sources.sort_by_key(|source| std::cmp::Reverse(source.session.updated));
         self.total = sources.len();
         let wanted: HashSet<_> = sources.iter().map(|s| s.key.clone()).collect();
         let stale: Vec<_> = self
@@ -386,7 +386,7 @@ impl Library {
             }
         }
         // Stable sort preserves FTS relevance among message matches.
-        hits.sort_by(|a, b| b.score.cmp(&a.score));
+        hits.sort_by_key(|hit| std::cmp::Reverse(hit.score));
         Ok(())
     }
 

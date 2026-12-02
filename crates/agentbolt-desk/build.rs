@@ -34,7 +34,7 @@ fn bitmap(size: usize) -> Vec<u8> {
     dib.extend_from_slice(&32u16.to_le_bytes());
     dib.extend_from_slice(&[0; 24]); // BI_RGB, no palette.
     for row in pixels.chunks_exact(size * 4).rev() {
-        for px in row.chunks_exact(4) {
+        for px in row.as_chunks::<4>().0 {
             dib.extend_from_slice(&[px[2], px[1], px[0], px[3]]);
         }
     }

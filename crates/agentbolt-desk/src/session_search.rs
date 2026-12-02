@@ -137,7 +137,7 @@ impl Field {
                 .contains(&format!(" {} ", term.text))
                 .then_some(4);
         }
-        if self.words.iter().any(|word| *word == term.text) {
+        if self.words.contains(&term.text) {
             return Some(4);
         }
         if self.words.iter().any(|word| word.starts_with(&term.text)) {
