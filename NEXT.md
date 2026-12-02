@@ -65,7 +65,9 @@ second while the PC daemon was offline. The packaged Desk recorded one answer fo
 and rejected a withdrawn question. The updated polling code retained the latest checkpoint in both
 cases. The positive runs used a disposable daemon with a private test CA. A physical phone, a publicly
 trusted deployment and an uninterrupted run on the new binaries remain open.
-[Phone validation and limits](docs/PHONE-REPLIES.md#isolated-service-validation).
+In Android 14 emulator checks, a tap on a non-default option saved one answer for an open question.
+After withdrawal, a tap saved zero answers. The native phone app displayed both acknowledgements.
+[Phone validation and limits](docs/PHONE-REPLIES.md#android-notification-actions).
 
 On the `9c7818b` Windows package, an immediate reinstall found a running Desk before its control
 pipe was available and stopped before replacing files. The installer now waits up to three seconds

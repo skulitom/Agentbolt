@@ -78,5 +78,17 @@ live runs kept the checkpoint on the second tap. Existing stores resume from the
 The packaged daemon refused the fixture's private certificate and published nothing. The positive
 runs used the packaged CLI and Desk with a disposable daemon build that trusted the fixture CA.
 The setup helper saved credentials through the core settings function before daemon startup. A
-publicly trusted deployment, Settings entry on that deployment, handset rendering, sound and touch
-delivery still need validation. [Core and mock checks](EXPANDED-VALIDATION.md).
+publicly trusted deployment, setup through its Settings screen and a physical handset still need validation. [Core and mock checks](EXPANDED-VALIDATION.md).
+
+## Android notification actions
+
+On an Android 14 emulator, the signed ntfy 1.25.2 app subscribed to a private test topic.
+Android placed the question under **Silent** and showed **Test A** and **Test B** on the same
+notification. Tapping **Test B** saved exactly one answer. The requesting agent retrieved it,
+and the phone showed **Answer recorded: Test B** with the original question ID.
+
+In a second run, the question was withdrawn after Android displayed its buttons. Tapping **Test B**
+then produced **This reply was not applied** on the phone. The Desk saved zero answers.
+Both runs used the packaged CLI and Desk. A test build of the daemon trusted the private
+certificate authority. The emulator ran with audio disabled. Physical-device sound, background
+delivery and a deployment with a publicly trusted certificate remain open. [Package evidence](PACKAGE-612a19a.json).

@@ -613,6 +613,48 @@
         "secondOwnerReceivedNotNeededWithoutChoice": true,
         "scope": "The child session had no audio output device. This checks outgoing speech text, keyboard navigation and answer delivery. Listening quality, other readers and other Desk pages remain unverified.",
         "nonDefaultAnswerReceivedByRequestingOwner": "Willow"
+      },
+      "androidPhoneReplies": {
+        "androidApi": 34,
+        "client": "ntfy Android 1.25.2, F-Droid release flavor",
+        "androidAppRelease": "https://github.com/binwiederhier/ntfy-android/releases/tag/v1.25.2",
+        "apkSha256": "8a1075c0963caa1e0dc404996531bc641cb2b982f92a4bc692d4999f9eb53f39",
+        "apkSignerSha256": "6e145d7ae685eff75468e5067e03a6c3645453343e4e181dac8b6b17ff67489d",
+        "server": "ntfy 2.38.3 on loopback, default-deny topics",
+        "windowsClientAndDesk": "Unmodified Windows release executables",
+        "testDaemon": "Built from the packaging revision with TLS trust scoped to the disposable CA. The packaged daemon rejected the private CA. A separate setup helper seeded the test settings before startup.",
+        "testDaemonSha256": "741da7021948874f49aefa36e8e009914269e5b31e182b073de40b913754bd73",
+        "interaction": "Android System UI displayed both choices on the same notification in the Silent section. A touch on the non-default action went through the native ntfy app. The client displayed the acknowledgement and its original ask ID in each case.",
+        "cases": [
+          {
+            "questionState": "open",
+            "tapped": "Test B",
+            "ownerReceived": "Test B",
+            "savedAnswerRows": 1,
+            "acknowledgementSeenInAndroid": "Answer recorded: Test B",
+            "receiptHashes": {
+              "result.json": "00aed1ec63f06858f4ae28da8ce4e2370a2830211a0679c0cb90eaa827e47c8b",
+              "android-notification.json": "2a2c700c6f2494d1c061090b7d6734124bd7ee47bc9d6db7a8a88cb09c589565",
+              "app-acknowledged.json": "5fbcf81b4053009adef6466c8709245ec97fbbfa141fd82fe839f10fb2d7dccc"
+            }
+          },
+          {
+            "questionState": "withdrawn",
+            "tapped": "Test B",
+            "ownerReceived": null,
+            "savedAnswerRows": 0,
+            "acknowledgementSeenInAndroid": "This reply was not applied",
+            "receiptHashes": {
+              "result.json": "85bb0986319f0c487c566610cc0e144587e822e73e3af8da10f9034ad60befcc",
+              "android-notification.json": "d5dda3ab1247a7a2b93d443eb7b4455417d22cf38d6f482cf63cfaa6c2917907",
+              "app-acknowledged.json": "6f8473cb0a00158418ce941f3143081165621f6265d95f039caeee3760839da0"
+            }
+          }
+        ],
+        "physicalHandsetTested": false,
+        "audibleOutputTested": false,
+        "publiclyTrustedDeploymentTested": false,
+        "isolatedAvdRemoved": true
       }
     },
     "antigravity": {
