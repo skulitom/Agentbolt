@@ -13,7 +13,7 @@ builds are available from source. macOS support has not been validated.
 
 > **0.2.0 release candidate, 2 December 2026.** The M2–M7 features, session search and automatic agent
 > access are implemented. The updated Windows and Linux CLI packages passed isolated checks. The
-> 72-hour qualification for the current `336a3e4` binaries is outstanding. [Candidate evidence](docs/PACKAGE-336a3e4.json).
+> 72-hour qualification for the current `612a19a` binaries is outstanding. [Candidate evidence](docs/PACKAGE-612a19a.json).
 
 **Google Antigravity** connects to the local Desk over MCP. The App and IDE each discovered all 12
 tools through a global registration in fresh profiles. A project-only entry also worked in the CLI.
@@ -25,11 +25,10 @@ verification. [Antigravity setup and limits](docs/ANTIGRAVITY.md).
 ## Known gaps and unfinished work
 
 The Windows and Linux ZIPs include a `release.json` with their exact source revision and executable hashes.
-The current review archives were packaged from `336a3e4`. When an owner has enabled Codex wake,
-the daemon searches fully qualified PATH directories for the installed CLI. In an isolated check,
-the original completed chat retrieved its Desk reply once and retained its project and permissions.
-The newer comparison chat received no reply. The Desk and both CLIs are byte-identical to `dd88039`.
-[Current archive hashes and checks](docs/PACKAGE-336a3e4.json).
+The current review archives were packaged from `612a19a`. Windows uninstall now cleans up locked
+executables by channel, so removing a test installation leaves other channels' files alone.
+With Codex wake enabled, a completed chat retrieved its Desk reply once and retained its project
+and permissions. [Current archive hashes and checks](docs/PACKAGE-612a19a.json).
 The Windows workspace and shipped Linux CLI pass advisory and license checks. The optional Linux
 desktop build still pulls in three unmaintained accessibility dependencies.
 [Updated archive hashes and evidence](docs/CANDIDATE-f7f28d7.json).
@@ -51,12 +50,12 @@ target license checks passed. The packaged Windows app passed installation, upgr
 client, rollback, draft preservation, scheduler migration, crash recovery and uninstall checks.
 In an upgrade from 0.1, two running MCP clients kept their connections. A held question appeared in
 the new Inbox and an earlier answer kept its choice, note and timestamp.
-Across five launches with a new Desk process and OS caches retained, the window opened within 294 ms
-and the Inbox was ready within 319 ms. All five warm windows opened within 19 ms and their inboxes
-were ready within 55 ms. The hidden app averaged 0.35% of one CPU core over ten minutes.
-In a separate check, Windows opened the registered notification URL and showed the resident Desk in
-392 ms. The intended Inbox question and answer button were visible.
-[Measurements on `336a3e4`](docs/PACKAGE-336a3e4.json).
+Four of five process-cold windows met the 300 ms target. The slowest took 574 ms and had its Inbox
+ready in 624 ms. Ten direct reopens, including five after ten minutes idle, showed the resident
+window within 24 ms and the Inbox within 87 ms. The app averaged 0.29% of one CPU core while idle.
+Windows took 398 ms to open a newly registered notification URL
+the first time and about 20–26 ms on four repeat opens. The resident Desk showed the intended question.
+[Measurements on `612a19a`](docs/PACKAGE-612a19a.json).
 
 - **Reliability is still open for this build.** The observation started on 2 December at 12:40 UTC
   uses the earlier `1ce409b` binaries. That revision has outstanding dependency advisories. The

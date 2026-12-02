@@ -5,18 +5,19 @@ progress. This candidate has not been tagged or published. See [NEXT.md](../NEXT
 [feature inventory](FEATURE-INVENTORY.md) and [expanded validation](EXPANDED-VALIDATION.md) for current
 coverage and outstanding checks. Earlier [release evidence](PRODUCTION-READINESS.md) describes older code.
 
-With wake enabled in the Desk, the `336a3e4` Windows daemon resumed a completed Codex chat on
+With wake enabled in the Desk, the `612a19a` Windows daemon resumed a completed Codex chat on
 CLI 0.172.0. That chat retrieved its answer in its original working directory with its original
-sandbox and approval settings. All five process-cold launches met the 300 ms window and one-second
-Inbox targets. This daemon resolves Codex from fully qualified installation directories. The 72-hour
-run on these binaries is still outstanding. [Release measurements](PACKAGE-336a3e4.json).
+sandbox and approval settings. Four of five process-cold windows met 300 ms and all five inboxes
+were ready within 624 ms. Ten direct reopens showed the resident window within 24 ms and the Inbox
+within 87 ms. The hidden app averaged 0.29% of one CPU core over ten minutes. The 72-hour run on
+these binaries is still outstanding. [Release measurements](PACKAGE-612a19a.json).
 
 An isolated Windows installation upgraded from 0.1 with two active MCP clients. The installer
 stopped with the old Desk open and succeeded on retry after it closed. Both clients kept working, an existing
 answer retained its details, and a client retrieved a new Desk answer to its formerly held question.
 In a separate check, Windows opened a notification body URL and revealed the intended question in the
-existing Desk in 392 ms. Actual popup appearance, silence and button clicks still need a check on the
-current package. [Upgrade and notification evidence](PACKAGE-336a3e4.json).
+existing Desk in 398 ms on first use and about 20–26 ms on repeat opens. Actual popup appearance, silence
+and button clicks still need a check on the current package. [Upgrade and notification evidence](PACKAGE-612a19a.json).
 
 When an MCP client is still running during Windows uninstall, Agentbolt parks its executable in the
 user's temporary folder. Uninstalling the same channel again after that client exits reclaims the

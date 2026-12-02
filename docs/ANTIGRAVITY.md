@@ -53,15 +53,18 @@ registration and removal commands.
 
 ## Verified on Windows
 
-The PowerShell commands printed by the packaged `336a3e4` CLI added and removed a global
+The PowerShell commands printed by the packaged `612a19a` CLI added and removed a global
 Antigravity registration in a fresh profile. The executable path contained spaces and an accented
 character. Running the add command twice kept one entry, and removal preserved an unrelated server.
-[Package and host checks](PACKAGE-336a3e4.json).
+[Package and host checks](PACKAGE-612a19a.json).
 
 Antigravity CLI 1.5.22 asked a question using the standard registration above on a throwaway channel.
 The tester chose **Test B** in the native Desk. The active CLI conversation then read **Test B** through
 `desk_answers`. A second check used a dedicated owner across two MCP processes. Resuming that
 conversation by ID retrieved the exact saved choice after the first CLI process had exited.
+The latest Windows package repeated that round trip with CLI 1.5.22. The first process asked and
+exited while the reply was pending. After the Desk saved **Test B**, a second process resumed the
+same conversation ID and reported **Test B**. [Current package evidence](PACKAGE-612a19a.json).
 In a fresh CLI 1.5.22 conversation, the CLI listed the exact ID while **Open chat** on the question
 was disabled. If that happens, use **Sessions → Antigravity** in your normal Desk to find the chat.
 Named test channels skip the Antigravity conversation list to keep ordinary chats out of test fixtures.
@@ -74,11 +77,11 @@ locations, so this check establishes client discovery without identifying which 
 An ask and reply initiated from each graphical client still need verification.
 [Packaged-client evidence](PACKAGE-f707dcc.json).
 
-On `336a3e4`, the global and project files used different server names. The App discovered all 12
+On `612a19a`, the global and project files used different server names. The App discovered all 12
 tools from the global entry during onboarding. In the IDE, the tester trusted the fixture
 workspace, and the global entry returned all 12 tools. Project-entry discovery in the IDE
 was still unobserved after 65 seconds. The CLI registered through both entries. Use the global
-entry for the verified graphical setup. [Configuration checks](PACKAGE-336a3e4.json).
+entry for the verified graphical setup. [Configuration checks](PACKAGE-612a19a.json).
 
 A separate Windows Terminal launch passed the exact conversation ID to Antigravity. Google's first-run
 terms and data-use prompt appeared before the transcript. Opening the intended transcript through

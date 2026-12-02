@@ -3,19 +3,20 @@
 The design and milestones are in Compass's `work/2026-10-18-agentbolt/PLAN.md` (v4). 0.1 was M0 plus most of M1.
 The current 0.2 source includes M2–M7 and the later UX work. This list tracks what remains before production readiness.
 
-**Current review build, `336a3e4`.** The Codex delivery worker searches fully qualified PATH directories
-for standalone and npm installations. Its packaged daemon woke the intended completed Codex chat
-after an answer in the native Desk. The chat read its exact saved choice with its original working
-folder and permissions. Windows and Linux validation passed. The current binaries still need their
-own uninterrupted 72 hours. [Package and release checks](docs/PACKAGE-336a3e4.json).
+**Current review build, `612a19a`.** Windows uninstall now reclaims only executables parked by
+the same channel. An isolated install with an open MCP client parked its executable and a later
+uninstall reclaimed it. The packaged daemon woke the intended completed Codex chat, and Antigravity
+CLI recovered an answer after resuming by conversation ID. Windows and Linux checks passed.
+The current binaries still need their own uninterrupted 72 hours. [Package and release checks](docs/PACKAGE-612a19a.json).
 
 On Windows, the original 0.1 installer and two 0.1 MCP clients upgraded to this package on a
 throwaway channel. The installer stopped safely with the old Desk open. After the Desk closed,
 both clients stayed connected, a held question moved into the Inbox exactly once and an existing
 answer retained its choice, note and timestamp. An old client retrieved the new Desk's answer.
-Windows also opened the channel's registered notification URL and revealed the expected question in
-the existing Desk window in 392 ms on one first activation. A real popup, its sound and its button
-still need observation on this build. [Windows evidence](docs/PACKAGE-336a3e4.json).
+The registered notification URL revealed the existing Desk in 398 ms on the first activation and
+about 20–26 ms on repeats. The slowest of five process-cold starts took 574 ms, with its Inbox ready in
+624 ms. All ten direct warm reopens showed the window within 24 ms. A real popup, its sound and
+its button still need observation on this build. [Windows evidence](docs/PACKAGE-612a19a.json).
 
 The daemon now requests `codex queue --resume` for owners with wake enabled when the installed CLI
 recognizes the option. The permission check runs after capability detection and before sending the
@@ -36,7 +37,7 @@ The remaining navigation check is the visible destination after clicking **Open 
 and Claude Desktop. [Codex setup and observations](docs/LIVE-CLIENT-CHECKS.md#packaged-codex-cli-checks-2-december-2026).
 
 Antigravity App 2.35.1 and IDE 2.8.0 each discovered all 12 tools from the global entry on
-`336a3e4`. A CLI chat registered through both global and project-only entries. The graphical IDE's
+`612a19a`. A CLI chat registered through both global and project-only entries. The graphical IDE's
 project-only entry, asks from either graphical client and the visible Desk resume destination
 remain unverified. [Antigravity setup and host checks](docs/ANTIGRAVITY.md#verified-on-windows).
 
@@ -109,7 +110,7 @@ earlier runs below are historical. [December candidate evidence and archive hash
 **Public intermediate source snapshot (2026-10-23):** Artem requested publication on the public
 `skulitom/Agentbolt` repository under MIT, with the gaps stated in the [README](README.md).
 This authorizes source publication only; no binary release is tagged or published by this step.
-The production-readiness goal is paused at his request, and all testing remains stopped.
+Testing paused at his request in October. He resumed isolated release validation in December.
 
 **Testing paused at Artem's request (2026-10-19): "Stop all testing for now."** Do not start or resume
 tests from the older checklists or readiness answers below. The normal-desktop fixture and fresh

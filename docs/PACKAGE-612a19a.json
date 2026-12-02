@@ -1,0 +1,355 @@
+{
+  "packagingRevision": "612a19a9bdc0212d4efa630b761393cf97312490",
+  "runtimeEvidenceRevision": "612a19a9bdc0212d4efa630b761393cf97312490",
+  "artifacts": {
+    "windows-x64/SHA256SUMS": {
+      "bytes": 460,
+      "sha256": "979d1a869b88a95f8f79b7fd3508d82cc9a6c255d023e62e41a0bccc26ab66c0"
+    },
+    "windows-x64/agentbolt-0.2.0-claude-plugin.zip": {
+      "bytes": 20420,
+      "sha256": "5097210aad79c32fe2d48a5ac23bda49cea4246645e030d1bd97413734e2bdeb"
+    },
+    "windows-x64/agentbolt-0.2.0-windows-x64.zip": {
+      "bytes": 11184330,
+      "sha256": "4fe85918c6236707cbde5b0a4bf3dbd2c701aa3aed38b8eaa3d25b082e29d1d3"
+    },
+    "windows-x64/scoop/agentbolt.json": {
+      "bytes": 1317,
+      "sha256": "c67a993e517787770da7e426166602df6635d9cae971589a1de7ef6bfa3a686f"
+    },
+    "windows-x64/server.json": {
+      "bytes": 459,
+      "sha256": "0d04c2b66bd6cf3b1aa1215794095b8361d37f9c404e489ac6802daabee69195"
+    },
+    "windows-x64/winget/Skulitom.Agentbolt.yaml": {
+      "bytes": 1655,
+      "sha256": "1aaba002955b7816a074a5e1c9ba8a8ef1896f10362853e0d4cba6d664645e93"
+    },
+    "linux-x64/SHA256SUMS": {
+      "bytes": 174,
+      "sha256": "55e5743a5d72e217167287cfe196fb0b91b41f3c4dca83954e36c634fec3d81f"
+    },
+    "linux-x64/agentbolt-0.2.0-linux-x64.zip": {
+      "bytes": 1796851,
+      "sha256": "853a5909973c32925eaf17c124500bb270a3ff2524f04a1fd87878dcdb282a1d"
+    },
+    "linux-x64/server.json": {
+      "bytes": 459,
+      "sha256": "0d04c2b66bd6cf3b1aa1215794095b8361d37f9c404e489ac6802daabee69195"
+    }
+  },
+  "binarySha256": {
+    "agentbolt-daemon.exe": "e19f35e939dcf22b3af9be099a8133fbf95a644f8e1aa82410a523f6c60fe82d",
+    "agentbolt-desk.exe": "76c3c772868e6693d92bbc197e8600790f1eb88eecffac8964306dfee42000f3",
+    "agentbolt.exe": "2df23028d6a4eca0ef5e4e2e7579ad8346dbd72406a8b253c9b4a4c97089e50e",
+    "agentbolt": "7bd959266d989c64c0b3094e19c900b5425e2a43c40e7bcac3dda14bca6f3631"
+  },
+  "verified": {
+    "windows-x64": {
+      "projectMarkdownLinksResolved": 144,
+      "checkedExecutableNames": [
+        "agentbolt-daemon.exe",
+        "agentbolt-desk.exe",
+        "agentbolt.exe"
+      ]
+    },
+    "linux-x64": {
+      "projectMarkdownLinksResolved": 144,
+      "checkedExecutableNames": [
+        "agentbolt"
+      ]
+    },
+    "plugin": {
+      "changedFromEvaluatedPlugin": [
+        "README.md"
+      ],
+      "readmeChange": "pinned documentation URLs point to the packaging commit",
+      "projectMarkdownLinksResolved": 0
+    }
+  },
+  "validation": {
+    "dateUtc": "2026-12-02",
+    "identicalExecutablesFrom336a3e4": [
+      "agentbolt",
+      "agentbolt-desk.exe"
+    ],
+    "localChecks": {
+      "windows": {
+        "passed": 256,
+        "ignored": 10,
+        "testsSha256": "e84feeb02523e57d2c452b2d59bfbdd3921b823932aaa90b7d773c1ffb5ab086",
+        "clippySha256": "742979db279ca695268de52728f603ae2a3216ed5b619804b782d1738cda51c4",
+        "advisoriesAndLicensesSha256": "f3c9444d612dd7e52ac01a9cb34c86c58bb0035a5f5ba9de3e659b81f884ef1d"
+      },
+      "linux": {
+        "passed": 204,
+        "ignored": 1,
+        "testsSha256": "856976e7505f6f98103cd86e39d2ba17b411a45ff62b6d18a130cca5c101ebb8",
+        "clippySha256": "534f9978876796d721c8abf59f0f96ee2459aa3f9adf887956afba63e0b0442c",
+        "advisoriesAndLicensesSha256": "70fdc5c53588470f2d5bf1ce94eb5b175388b5e0bb438012234c2b011fe7d79b"
+      }
+    },
+    "nativeWindows": {
+      "installer": {
+        "channelScopedLeftoverReclamationWithLiveClient": true,
+        "otherChecks": [
+          "schema 13 to 15",
+          "open MCP upgrade",
+          "drafts",
+          "failed-copy rollback",
+          "daemon restart",
+          "scheduler migration",
+          "uninstall"
+        ],
+        "logSha256": "ac892803e2cf2fd41cf43831163909ea878f2ea4faae7a5411998f4521f136ef"
+      },
+      "original01Upgrade": {
+        "oldVersion": "0.1.0",
+        "oldRevision": "e7d2a19eef5d68e8b13a2fea4e912ff1cb9eb2ef",
+        "twoOriginalMcpClientsRetained": true,
+        "openOldDeskPreventedReplacement": true,
+        "historicalAnswerFieldsPreserved": [
+          "answered_at",
+          "ask_id",
+          "choice",
+          "deliveries",
+          "note",
+          "via"
+        ],
+        "digestQuestionsMigrated": 1,
+        "oldClientRetrievedReplyFromNewDesk": true,
+        "retainedOnOrdinaryUninstall": {
+          "questions": 7,
+          "answers": 2,
+          "schema": 15
+        },
+        "receiptSha256": "1914fe68c0832ef7d5c7e23e6d31bb009f0d1b08eb0b03a0b311836180e04332"
+      },
+      "processCold": {
+        "trials": [
+          {
+            "windowMs": 573.532,
+            "inboxMs": 623.43
+          },
+          {
+            "windowMs": 298.728,
+            "inboxMs": 340.354
+          },
+          {
+            "windowMs": 249.282,
+            "inboxMs": 275.639
+          },
+          {
+            "windowMs": 254.534,
+            "inboxMs": 277.382
+          },
+          {
+            "windowMs": 273.056,
+            "inboxMs": 305.979
+          }
+        ],
+        "receiptSha256": "0fe36bb88ae37b2d6d806a79443b0d51e14d637c296016e1beb2875bc6fb248e",
+        "osCachesRetained": true
+      },
+      "directWarm": {
+        "trials": [
+          {
+            "windowMs": 15.405,
+            "inboxMs": 64.122
+          },
+          {
+            "windowMs": 13.173,
+            "inboxMs": 50.135
+          },
+          {
+            "windowMs": 12.844,
+            "inboxMs": 49.712
+          },
+          {
+            "windowMs": 12.356,
+            "inboxMs": 47.398
+          },
+          {
+            "windowMs": 13.27,
+            "inboxMs": 49.488
+          }
+        ],
+        "receiptSha256": "3ab7e7faab45ab9e773083db32d9d1a30fff2623b59071352cb94c368edc0e99"
+      },
+      "directWarmAfterTenMinutesIdle": {
+        "trials": [
+          {
+            "windowMs": 23.605,
+            "inboxMs": 86.76
+          },
+          {
+            "windowMs": 16.196,
+            "inboxMs": 52.238
+          },
+          {
+            "windowMs": 15.742,
+            "inboxMs": 34.862
+          },
+          {
+            "windowMs": 14.046,
+            "inboxMs": 33.888
+          },
+          {
+            "windowMs": 14.535,
+            "inboxMs": 52.673
+          }
+        ],
+        "receiptSha256": "a2a80485404e76ecd7b79b559098e1d8025b25b3ebab2f1356e4816cfd72b14f"
+      },
+      "idle": {
+        "durationSeconds": 600.191,
+        "combinedPercentOfOneCore": 0.29157,
+        "receiptSha256": "4e8aa58048e0d1c110c83201b13fbf2312c4dc9778cca7a380eea6662e6572a5"
+      },
+      "notificationBodyProtocol": {
+        "method": "Windows ShellExecuteEx on an isolated registered URL",
+        "trials": [
+          {
+            "windowMs": 398.355,
+            "shellReturnMs": 387.719
+          },
+          {
+            "windowMs": 20.65,
+            "shellReturnMs": 17.74
+          },
+          {
+            "windowMs": 23.63,
+            "shellReturnMs": 18.764
+          },
+          {
+            "windowMs": 19.891,
+            "shellReturnMs": 16.619
+          },
+          {
+            "windowMs": 26.339,
+            "shellReturnMs": 19.719
+          }
+        ],
+        "sameResidentWindow": true,
+        "intendedQuestionAndAnswerButtonVisibleAfterFinalOpen": true,
+        "settledDeskProcesses": 1,
+        "receiptSha256": "1436b194e8d31bf11e82529f09d270705e6f71523c00fce0e8b5302aa57647cb"
+      },
+      "sshLoopback": {
+        "transport": "Windows OpenSSH with throwaway host and client keys",
+        "logSha256": "1e3a09afd2c758200ef0e49b0463b51ce62c1460ea81378e58bf3117a56ff59b"
+      },
+      "scoop": {
+        "version": "v0.6.0",
+        "priorPackagingRevision": "336a3e4",
+        "previousVersionLabel": "0.1.99 (fixture; both binaries report 0.2.0)",
+        "source": "Local bucket, original archive hashes and hooks, loopback archive URL",
+        "allThreeCandidateExecutablesVerified": true,
+        "questionRetainedThroughUpdateAndUninstall": true,
+        "userPathPreserved": true,
+        "channelRegistrationsRemoved": true,
+        "receiptSha256": "3d909c02abffbe0fe56f849e801bcdef3a3212b3b82b2bcafae9d8ce226f3e9b"
+      }
+    },
+    "antigravity": {
+      "cliVersion": "1.5.22",
+      "printedAddRemoveCommandsPreservedOtherServer": true,
+      "setupReceiptSha256": "96ce9570cc82eec0d0fbdd08b92485728a6c44af77c4cfb49120b26d2d67c7b1",
+      "dedicatedOwnerRoundTrip": {
+        "processes": 2,
+        "resumedSameConversationId": true,
+        "firstProcessLeftAskPending": true,
+        "nativeDeskChoice": "Test B",
+        "resumedHostReportedSavedChoice": true,
+        "receiptSha256": "8672996618e7db75feba593e337c2c091d70ad9104c7143c97907fc6693dab72"
+      },
+      "separateGlobalAndWorkspaceRegistrations": {
+        "cli": {
+          "toolCounts": {
+            "global": 12,
+            "project": 12
+          },
+          "receiptSha256": "b806cd89a34158f8541ded3a30ff247198027077b02d300e9b097f34a2c95ba3",
+          "registrations": {
+            "global": true,
+            "project": true
+          }
+        },
+        "app": {
+          "toolCounts": {
+            "global": 12,
+            "project": 0
+          },
+          "receiptSha256": "04bb4907dab7c2dfffaa0d748431136da1917bea8699edac1643e758f7382680",
+          "observationSeconds": 3.56,
+          "markedFixtureWorkspaceTrusted": false,
+          "seatReceiptSha256": "5129232f6b986f45c221faca5e481ddcf1d30ee66cba771791e9089351a42127"
+        },
+        "ide": {
+          "toolCounts": {
+            "global": 12,
+            "project": 0
+          },
+          "receiptSha256": "1c6f41137d36bc5435f5d7fb963157b26390f3ffd566a014fdedf7c817a98e12",
+          "observationSeconds": 65.25,
+          "markedFixtureWorkspaceTrusted": true,
+          "seatReceiptSha256": "e611fe171607d247046a1dc137b452a9a73ffe05614c0a84c1c8424ca1b5be20"
+        }
+      },
+      "appVersion": "2.35.1",
+      "ideVersion": "2.8.0"
+    },
+    "codexWake": {
+      "cliVersion": "codex-cli 0.172.0",
+      "provider": "deterministic loopback Responses provider",
+      "intendedCompletedChatRetrievedDeskAnswer": true,
+      "comparisonChatReceivedAnswer": false,
+      "context": {
+        "approval": "never",
+        "sandbox": {
+          "type": "read-only"
+        },
+        "originalFolder": true
+      },
+      "queueAcceptanceMarkedUnconfirmed": true,
+      "receiptSha256": "8044a90811543d3088da9cf3455534566c93b0a623208fd3bc380cd8db4cdedc"
+    },
+    "boardRecovery": {
+      "clients": 3,
+      "oneConcurrentWinner": true,
+      "durableClaimAfterDaemonCrash": true,
+      "originalMcpConnectionsRecovered": true,
+      "renewReleaseReclaim": true,
+      "supersededFenceRejected": true,
+      "finalResultVisibleToRequester": true,
+      "receiptSha256": "aae971728c4b78959ce65c884c56be3c8bedd65550b8e31e029bfd7b1ca072f4"
+    },
+    "packagingChecks": {
+      "winGetManifestSha256": "f845c01fcc6fe1dd67c4c1d247bec1e54cac46ee6f6ebf52f0841086d5c92b8d",
+      "claudeStrictValidationSha256": "6749d6e88dc4b061681fb924c46378c266c36ebc1f61a14003b18874d6694e1a",
+      "mcpProtocolVersions": [
+        "2025-06-18",
+        "2026-07-28"
+      ],
+      "twelveToolsWithoutOutputSchema": {
+        "windows": "7fc1ef3e0696e8aa26ab22dc6963612f70696a3fdbc6bea83c009decb29b0b64",
+        "linux": "7fc1ef3e0696e8aa26ab22dc6963612f70696a3fdbc6bea83c009decb29b0b64"
+      }
+    },
+    "hostedSourceCi": {
+      "url": "https://github.com/skulitom/Agentbolt/actions/runs/46950066130",
+      "jobs": {
+        "licenses": "success",
+        "windows": "success",
+        "linux": "success"
+      }
+    }
+  },
+  "remaining": [
+    "72 uninterrupted hours on these executables; the 1ce409b run has its own evidence.",
+    "Desktop notification actions on a supported desktop and full Windows handoff to Claude Desktop and Codex Desktop.",
+    "Antigravity asks from the graphical hosts and visible resume into the intended Windows Terminal transcript.",
+    "Real handset/public TLS, a second physical computer, live workflow adoption, broader accessibility and independent final security review."
+  ]
+}
