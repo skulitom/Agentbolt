@@ -32,44 +32,49 @@ jobs:
             Write-Output 'WinGet command is unavailable in the runner profile.'
           }
 
-      - name: Exercise WinGet as the signed-in standard user
+      - name: Check WinGet for a disposable standard user
         shell: powershell
         run: |
           $ErrorActionPreference = 'Stop'
-          $script = Join-Path $env:RUNNER_TEMP 'agentbolt-winget-user.ps1'
-          $output = Join-Path $env:RUNNER_TEMP 'agentbolt-winget-user-result.json'
+          $name = 'AgentboltWinget'
+          $password = ConvertTo-SecureString ([guid]::NewGuid().ToString('N') + 'aA9!') -AsPlainText -Force
+          $account = New-LocalUser -Name $name -Password $password -Description 'Standard user for this disposable runner'
+          $credential = [pscredential]::new("$env:COMPUTERNAME\$name", $password)
+          $folder = New-Item -ItemType Directory -Path "$env:PUBLIC\AgentboltWinget"
+          $results = New-Item -ItemType Directory -Path (Join-Path $folder.FullName 'results')
+          & icacls.exe $results.FullName /grant "*$($account.SID):(OI)(CI)M" | Out-Null
+          if ($LASTEXITCODE) { throw 'Could not grant the test user access to its results folder.' }
+          $script = Join-Path $folder.FullName 'user-check.ps1'
           @'
-          param([string]$Output)
           $ErrorActionPreference = 'Stop'
+          $output = Join-Path $PSScriptRoot 'results\report.json'
           try {
             $identity = [Security.Principal.WindowsIdentity]::GetCurrent()
             $principal = [Security.Principal.WindowsPrincipal]::new($identity)
-            if ($principal.IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)) { throw 'The WinGet test requires a standard user token.' }
-            $version = & winget.exe --version
-            if ($LASTEXITCODE) { throw 'WinGet could not start under the standard token.' }
-            @{elevated=$false; version=$version} | ConvertTo-Json | Set-Content -LiteralPath $Output
+            if ($principal.IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)) { throw 'Expected a standard user.' }
+            $env:LOCALAPPDATA = [Environment]::GetFolderPath('LocalApplicationData')
+            if (!$env:LOCALAPPDATA -or $env:LOCALAPPDATA -notlike '*\AgentboltWinget*\AppData\Local') { throw 'Incorrect standard user profile.' }
+            $package = Get-AppxPackage Microsoft.DesktopAppInstaller
+            if (!$package) {
+              Add-AppxPackage -RegisterByFamilyName -MainPackage Microsoft.DesktopAppInstaller_8wekyb3d8bbwe
+            }
+            $wg = Join-Path $env:LOCALAPPDATA 'Microsoft\WindowsApps\winget.exe'
+            $version = & $wg --version
+            if ($LASTEXITCODE -ne 0 -or !$version) { throw 'WinGet version failed.' }
+            @{elevated=$false; version=$version; privateProfile=$true} | ConvertTo-Json | Set-Content -LiteralPath $output
           } catch {
-            @{error=$_.Exception.Message} | ConvertTo-Json | Set-Content -LiteralPath $Output
+            @{error=$_.Exception.Message} | ConvertTo-Json | Set-Content -LiteralPath $output
             exit 1
           }
           '@ | Set-Content -LiteralPath $script -Encoding UTF8
-          $taskName = 'Agentbolt WinGet release check'
-          $actualUser = [Security.Principal.WindowsIdentity]::GetCurrent().Name
-          $principal = New-ScheduledTaskPrincipal -UserId $actualUser -LogonType Interactive -RunLevel Limited
-          $action = New-ScheduledTaskAction -Execute "$env:SystemRoot\System32\WindowsPowerShell\v1.0\powershell.exe" -Argument "-NoProfile -NonInteractive -WindowStyle Hidden -File ""$script"" -Output ""$output"""
-          Register-ScheduledTask -TaskName $taskName -Principal $principal -Action $action | Out-Null
           try {
-            Start-ScheduledTask -TaskName $taskName
-            $until = [datetime]::UtcNow.AddSeconds(45)
-            while (!(Test-Path -LiteralPath $output) -and [datetime]::UtcNow -lt $until) { Start-Sleep -Milliseconds 300 }
-            if (!(Test-Path -LiteralPath $output)) {
-              $info = Get-ScheduledTaskInfo -TaskName $taskName
-              throw "No result from the standard token task. Scheduler result $($info.LastTaskResult)."
-            }
-            $result = Get-Content -LiteralPath $output -Raw | ConvertFrom-Json
-            if ($result.error) { throw $result.error }
-            Write-Output "Standard token WinGet version: $($result.version)"
+            Start-Service seclogon
+            $child = Start-Process -FilePath "$env:SystemRoot\System32\WindowsPowerShell\v1.0\powershell.exe" -ArgumentList @('-NoLogo','-NoProfile','-NonInteractive','-File',$script) -WorkingDirectory $folder.FullName -LoadUserProfile -WindowStyle Hidden -Credential $credential -PassThru
+            if (!$child.WaitForExit(90000)) { throw 'WinGet preflight timed out.' }
+            $report = Get-Content -LiteralPath (Join-Path $results.FullName 'report.json') -Raw | ConvertFrom-Json
+            if ($report.error) { throw $report.error }
+            if ($child.ExitCode -or $report.elevated -or !$report.privateProfile) { throw 'Standard user preflight failed.' }
+            Write-Output "Standard token WinGet version: $($report.version)"
           } finally {
-            Unregister-ScheduledTask -TaskName $taskName -Confirm:$false
+            Remove-LocalUser -SID $account.SID
           }
-
