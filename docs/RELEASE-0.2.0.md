@@ -4,9 +4,14 @@ The expanded M2–M7 features are implemented, with integration fixes and releas
 progress. This candidate has not been tagged or published. See [NEXT.md](../NEXT.md), the
 [feature inventory](FEATURE-INVENTORY.md) and [expanded validation](EXPANDED-VALIDATION.md) for current
 coverage and outstanding checks. Earlier [release evidence](PRODUCTION-READINESS.md) describes older code.
-Testing has been paused since 2026-10-19. The later UX, session/message-search and automatic-agent changes
-have been built and installed, but have not completed the final candidate checks. Preparing an archive
-or listing historical results below does not establish production readiness.
+Isolated validation resumed on 2 December 2026 after the October pause. The current Windows and Linux
+builds include the later UX, local session search, automatic agent access and Google Antigravity
+integration. Production readiness still depends on checks against the current candidate.
+
+Antigravity can register Agentbolt through its local MCP configuration. **Sessions → Antigravity**
+searches CLI-listed chats by title or conversation ID and offers terminal resume. The CLI reports
+which chats are open. The Desk lists them under Other open chats. Message-body search covers Codex
+and Claude. Live Antigravity ask/reply and resume remain unverified. [Setup and scope](ANTIGRAVITY.md).
 
 The expanded candidate adds Board handoffs/claims, advisory working-copy holds, adoption reporting,
 protected phone choices, an SSH relay for other machines, Beads issue links and durable Reception/PR

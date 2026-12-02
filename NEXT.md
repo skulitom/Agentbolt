@@ -3,6 +3,17 @@
 The design and milestones are in Compass's `work/2026-10-18-agentbolt/PLAN.md` (v4). 0.1 was M0 plus most of M1.
 The current 0.2 source includes M2–M7 and the later UX work. This list tracks what remains before production readiness.
 
+**2 December 2026 — isolated release validation resumed.** The maintainer approved preparing fresh
+archives and resuming checks on throwaway channels. The earlier testing pause and stopped runs below
+are historical. The current application source is `cf4e258`, which adds Google Antigravity MCP setup,
+local conversation discovery and terminal resume. Windows and Linux release builds succeeded.
+The installed Windows programs match the preserved build. The global Antigravity registration points
+at the installed CLI. Live ask/reply and exact-chat resume still need verification.
+
+The October archives and their notice files are absent from this checkout. The previous candidate
+records identify older source and checksums. The new candidate needs its own packages, platform
+checks, isolated installer and native checks, performance measurements and uninterrupted reliability run.
+
 **Public intermediate source snapshot (2026-10-23):** Artem requested publication on the public
 `skulitom/Agentbolt` repository under MIT, with the gaps stated in the [README](README.md).
 This authorizes source publication only; no binary release is tagged or published by this step.

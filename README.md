@@ -13,7 +13,7 @@ builds are available from source. macOS support has not been validated.
 
 > **Public intermediate snapshot — 0.2.0 development, 23 October 2026.** The M2–M7 features are implemented,
 > alongside the later UI, session search and automatic agent access changes. **Production readiness is
-> unverified.** Release testing was paused for this snapshot.
+> unverified.** Isolated release validation resumed on 2 December 2026.
 
 **2 December update.** Google Antigravity can connect to the local Desk over MCP. The Sessions tab finds
 conversations listed by the Antigravity CLI and offers terminal resume. Live reply delivery and resume
@@ -46,7 +46,8 @@ Release verification also remains unfinished:
   checks need repeating. The successful normal app update is narrower evidence.
 - Startup latency, hidden-window behavior and idle CPU need measuring again after the session/search
   changes. Earlier performance measurements apply to older binaries.
-- **No uninterrupted 72-hour reliability run has passed.** Previous runs were stopped; testing remains paused.
+- **No uninterrupted 72-hour reliability run has passed.** The October runs were stopped. The current
+  candidate requires a fresh run on an isolated Windows installation.
 - Windows binaries are unsigned; signing is deferred beyond 0.2. Locally prepared archives have not
   been published as a GitHub release. Hosted release execution, package-manager distribution and
   registry acceptance remain unverified.
