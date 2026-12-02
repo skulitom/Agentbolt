@@ -43,6 +43,9 @@ preservation, scheduler migration, crash recovery and uninstall checks. Across f
 the window appeared in 241–280 ms cold and 13–16 ms warm. The Inbox was ready within 308 ms cold and
 58 ms warm. The hidden app averaged 0.32% of one core over ten minutes.
 
+- **Dependency advisories block release of these archives.** RustSec flags the pinned SQLite and TLS
+  dependencies, as well as other packages in the workspace. The license check passed separately. A
+  dependency update requires fresh packages and validation. [SQLite advisory](https://rustsec.org/advisories/RUSTSEC-2026-0459.html) · [TLS advisory](https://rustsec.org/advisories/RUSTSEC-2026-0382.html).
 - **Reliability is still under observation.** The uninterrupted 72-hour check started on 2 December at
   12:40 UTC. It can first qualify on 5 December at 12:41 UTC.
 - Silent toast appearance, button activation and exact destination windows still need current-build

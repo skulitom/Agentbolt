@@ -153,9 +153,18 @@ async fn legacy_mcp_reconnects_after_restart_and_cannot_answer() {
     for _ in 0..2 {
         setup.daemons.push(setup.spawn_daemon());
         drop(setup.connect_when_up().await);
-        let stream = tokio::net::windows::named_pipe::ClientOptions::new()
-            .open(format!(r"\\.\pipe\{}", setup.names.mcp_pipe))
-            .unwrap();
+        // The compatibility listener starts independently of the current MCP listener.
+        let legacy_pipe = format!(r"\\.\pipe\{}", setup.names.mcp_pipe);
+        let deadline = Instant::now() + Duration::from_secs(10);
+        let stream = loop {
+            match tokio::net::windows::named_pipe::ClientOptions::new().open(&legacy_pipe) {
+                Ok(stream) => break stream,
+                Err(e) if e.kind() == std::io::ErrorKind::NotFound && Instant::now() < deadline => {
+                    tokio::time::sleep(Duration::from_millis(50)).await;
+                }
+                Err(e) => panic!("legacy listener unavailable: {e}\n{}", setup.log()),
+            }
+        };
         let mut client = BufReader::new(stream);
         client
             .get_mut()

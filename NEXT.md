@@ -18,6 +18,9 @@ earlier runs below are historical. [December candidate evidence and archive hash
   hidden Desk, daemon and supervisor averaged 0.32% of one CPU core combined.
 - The scheduled 72-hour check started on 2 December at 12:40 UTC. Check the original process identities
   and event chain through **5 December 12:41 UTC** before recording a pass.
+- A separate RustSec advisory scan flagged the locked dependency graph on both release targets.
+  This blocks shipping `1ce409b`. The local archives preserve the tested code. Any updated binaries
+  need their own package, test and 72-hour evidence.
 - Antigravity CLI asked a synthetic question. The Desk submitted Test B, and the same CLI conversation
   resumed and retrieved Test B using a dedicated owner. Claude Code completed a ten-minute unanswered
   wait on another channel. Exact visual navigation from the Desk, normal notification behavior, real

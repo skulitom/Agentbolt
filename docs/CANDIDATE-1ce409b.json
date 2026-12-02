@@ -188,6 +188,49 @@
     "supersededFenceRejected": true,
     "finalResultVisibleToRequester": true
   },
+  "advisoryReview": {
+    "status": "Release blocked on dependency advisories. Reachability depends on enabled features and executable.",
+    "licenseChecks": "Both targets passed their separate license policy.",
+    "targetAdvisoryIDs": {
+      "x86_64-pc-windows-msvc": [
+        "RUSTSEC-2026-0367",
+        "RUSTSEC-2026-0368",
+        "RUSTSEC-2026-0369",
+        "RUSTSEC-2026-0381",
+        "RUSTSEC-2026-0382",
+        "RUSTSEC-2026-0385",
+        "RUSTSEC-2026-0429",
+        "RUSTSEC-2026-0457",
+        "RUSTSEC-2026-0459",
+        "RUSTSEC-2026-0461",
+        "RUSTSEC-2026-0462",
+        "RUSTSEC-2026-0543",
+        "RUSTSEC-2026-0545",
+        "RUSTSEC-2026-0547",
+        "RUSTSEC-2026-0548"
+      ],
+      "x86_64-unknown-linux-gnu": [
+        "RUSTSEC-2026-0367",
+        "RUSTSEC-2026-0368",
+        "RUSTSEC-2026-0369",
+        "RUSTSEC-2026-0370",
+        "RUSTSEC-2026-0371",
+        "RUSTSEC-2026-0372",
+        "RUSTSEC-2026-0381",
+        "RUSTSEC-2026-0382",
+        "RUSTSEC-2026-0385",
+        "RUSTSEC-2026-0429",
+        "RUSTSEC-2026-0457",
+        "RUSTSEC-2026-0459",
+        "RUSTSEC-2026-0461",
+        "RUSTSEC-2026-0462",
+        "RUSTSEC-2026-0543",
+        "RUSTSEC-2026-0545",
+        "RUSTSEC-2026-0547",
+        "RUSTSEC-2026-0548"
+      ]
+    }
+  },
   "nativeSessionSearch": {
     "syntheticCodexRows": 2000,
     "syntheticClaudeTranscripts": 100,
