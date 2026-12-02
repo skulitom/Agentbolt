@@ -22,7 +22,8 @@ resume. The visual handoff into Windows Terminal still needs verification. [Anti
 
 ## Known gaps and unfinished work
 
-The unsigned Windows, Linux CLI and Claude plugin archives were prepared locally from `f7f28d7`.
+The Windows and Linux ZIPs include a `release.json` with their exact source revision and executable hashes.
+The recorded runtime checks below used the unsigned `f7f28d7` binaries.
 The Windows workspace and shipped Linux CLI pass advisory and license checks. The optional Linux
 desktop build still pulls in three unmaintained accessibility dependencies.
 [Updated archive hashes and evidence](docs/CANDIDATE-f7f28d7.json).

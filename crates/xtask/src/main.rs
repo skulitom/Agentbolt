@@ -85,10 +85,15 @@ fn main() -> Result<()> {
         binary_hashes.insert(*name, hash(&bytes));
         files.insert((*name).into(), bytes);
     }
-    files.insert("LICENSE".into(), fs::read(root.join("LICENSE"))?);
-    files.insert("README.md".into(), fs::read(root.join("README.md"))?);
-    files.insert("NEXT.md".into(), fs::read(root.join("NEXT.md"))?);
-    files.insert("AGENTS.md".into(), fs::read(root.join("AGENTS.md"))?);
+    for name in [
+        "LICENSE",
+        "README.md",
+        "NEXT.md",
+        "AGENTS.md",
+        "rust-toolchain.toml",
+    ] {
+        files.insert(name.to_owned(), fs::read(root.join(name))?);
+    }
     for path in git(&root, &["ls-files", "--", "docs"])?
         .lines()
         .filter(|p| p.ends_with(".md") || p.ends_with(".json"))
