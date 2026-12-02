@@ -260,6 +260,23 @@ struct Names {
 }
 
 impl Names {
+    fn uninstall_temp(&self) -> PathBuf {
+        std::env::temp_dir().join(format!("agentbolt-{}-uninstall", self.channel))
+    }
+
+    fn uninstall(&self) -> Output {
+        let temp = self.uninstall_temp();
+        std::fs::create_dir_all(&temp).unwrap();
+        Command::new(cli())
+            .args(["uninstall", "--channel", &self.channel, "--purge"])
+            .env("AGENTBOLT_CHANNEL", &self.channel)
+            .env("TEMP", &temp)
+            .env("TMP", &temp)
+            .creation_flags(CREATE_NO_WINDOW)
+            .output()
+            .unwrap()
+    }
+
     fn new() -> Names {
         let nanos = SystemTime::now()
             .duration_since(UNIX_EPOCH)
@@ -297,7 +314,7 @@ struct Cleanup<'a>(&'a Names);
 impl Drop for Cleanup<'_> {
     fn drop(&mut self) {
         let n = self.0;
-        let _ = run(&cli(), &["uninstall", "--channel", &n.channel, "--purge"]);
+        let _ = n.uninstall();
         let _ = schtasks(&["/End", "/TN", &n.task]);
         let _ = schtasks(&["/Delete", "/TN", &n.task, "/F"]);
         // Every fixture uses a unique test channel, including any legacy-name decoys it registers.
@@ -311,7 +328,7 @@ impl Drop for Cleanup<'_> {
                 .output();
         }
         let _ = std::fs::remove_file(&n.shortcut);
-        for dir in [&n.install, &n.data] {
+        for dir in [&n.install, &n.data, &n.uninstall_temp()] {
             for _ in 0..20 {
                 if !dir.exists() || std::fs::remove_dir_all(dir).is_ok() {
                     break;
@@ -834,7 +851,7 @@ fn install_then_uninstall_on_a_throwaway_channel() {
     }
 
     // Uninstall with the session still open: the running exe is parked in %TEMP%, the folder still goes.
-    let o = run(&cli(), &["uninstall", "--channel", &n.channel, "--purge"]);
+    let o = n.uninstall();
     let _ = session.child.kill();
     let _ = session.child.wait();
     assert!(o.status.success(), "uninstall failed: {}", text(&o));
@@ -843,18 +860,28 @@ fn install_then_uninstall_on_a_throwaway_channel() {
         "uninstall prints the client commands: {}",
         text(&o)
     );
-    let parked: Vec<PathBuf> = std::fs::read_dir(std::env::temp_dir())
-        .unwrap()
-        .flatten()
-        .map(|e| e.path())
-        .filter(|p| {
-            p.file_name()
-                .is_some_and(|f| f.to_string_lossy().starts_with("agentbolt-uninstalled-"))
-        })
-        .collect();
-    for p in &parked {
-        let _ = std::fs::remove_file(p);
-    }
+    let parked = std::fs::read_dir(n.uninstall_temp()).unwrap().any(|e| {
+        e.unwrap()
+            .file_name()
+            .to_string_lossy()
+            .starts_with(&format!("agentbolt-parked.{}.", n.channel))
+    });
+    assert!(
+        parked,
+        "the running MCP executable was parked for this channel"
+    );
+    let repeated = n.uninstall();
+    assert!(
+        repeated.status.success(),
+        "repeat uninstall: {}",
+        text(&repeated)
+    );
+    assert!(
+        std::fs::read_dir(n.uninstall_temp())
+            .unwrap()
+            .next()
+            .is_none()
+    );
     assert!(
         !schtasks(&["/Query", "/TN", &n.task]).status.success(),
         "the task is still there"
@@ -1275,7 +1302,7 @@ fn scheduler_migrates_only_a_verified_legacy_task_and_refuses_scoped_decoys() {
     // Restore the fixture's own valid task so the normal uninstall cleans up its files and registrations.
     register_task_xml(&n, &n.task, &xml);
     let foreign = schtasks(&["/Query", "/TN", &legacy, "/XML"]).stdout;
-    let removed = run(&cli(), &["uninstall", "--channel", &n.channel, "--purge"]);
+    let removed = n.uninstall();
     assert!(removed.status.success(), "{}", text(&removed));
     assert_eq!(
         schtasks(&["/Query", "/TN", &legacy, "/XML"]).stdout,

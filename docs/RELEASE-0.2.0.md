@@ -18,6 +18,11 @@ In a separate check, Windows opened a notification body URL and revealed the int
 existing Desk in 392 ms. Actual popup appearance, silence and button clicks still need a check on the
 current package. [Upgrade and notification evidence](PACKAGE-336a3e4.json).
 
+When an MCP client is still running during Windows uninstall, Agentbolt parks its executable in the
+user's temporary folder. Uninstalling the same channel again after that client exits reclaims the
+file. Temporary executables left by older versions have no channel identifier and are left for
+Windows or the user to clean up.
+
 Isolated validation resumed on 2 December 2026 after the October pause. The current Windows and Linux
 builds include the later UX, local session search, automatic agent access and Google Antigravity
 integration. The dependency refresh at `f7f28d7` passed platform tests, license and notice checks,
