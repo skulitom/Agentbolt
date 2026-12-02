@@ -15,7 +15,8 @@ these binaries is still outstanding. [Release measurements](PACKAGE-612a19a.json
 Nine tray clicks and three double-clicks on the installed shortcut in File Explorer focused the
 existing Desk. The slowest window appeared in 155 ms and the slowest new Inbox row in 406 ms.
 Programmatic shortcut activation took up to 839 ms. One background activation showed the window
-without focus or a fresh Inbox row. [Windows launch measurements](PACKAGE-612a19a.json).
+without focus. In a repeat, the new Inbox row appeared within 22 ms of observed focus.
+[Windows launch measurements](PACKAGE-612a19a.json).
 
 An isolated Windows installation upgraded from 0.1 with two active MCP clients. The installer
 stopped with the old Desk open and succeeded on retry after it closed. Both clients kept working, an existing

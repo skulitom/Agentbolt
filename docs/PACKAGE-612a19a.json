@@ -538,7 +538,21 @@
             }
           ]
         },
-        "allFourNamedInstallationsRemoved": true
+        "backgroundFocusRecovery": {
+          "method": "A fresh named installation repeated the background shortcut activation. A new question was absent after six seconds without focus. The window was then focused on the hidden desktop and the same question was observed in the native accessibility tree. The interval below starts when the observer first detected focus.",
+          "receiptSha256": "1867c684751117a439abe641d099b59fee6425ceb79c3755d8441782fb0f8d55",
+          "trial": {
+            "method": "shortcut",
+            "windowMs": 617.88,
+            "freshInboxObservedMs": null,
+            "focused": false,
+            "launcherCreatedMs": 586.83,
+            "shellReturnedMs": 601.63
+          },
+          "freshRowObservedMsFromFirstObservedFocus": 21.42,
+          "residentDeskReused": true
+        },
+        "allFiveNamedInstallationsRemoved": true
       }
     },
     "antigravity": {

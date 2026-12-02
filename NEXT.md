@@ -23,7 +23,8 @@ Nine tray clicks showed the resident Desk in 19–42 ms, with each fresh Inbox r
 and at most 406 ms to show the row. All twelve clicks focused the original Desk. A programmatic
 shortcut launch took up to 839 ms. In one 672 ms activation, Windows created the launcher at 642 ms.
 On a separate first launch from a background caller, the Desk became visible without focus and the
-new Inbox row was still absent after six seconds. [Installed launch checks](docs/PACKAGE-612a19a.json).
+new Inbox row was still absent after six seconds. On a repeat run the new row appeared within 22 ms
+of the observer detecting focus. [Installed launch checks](docs/PACKAGE-612a19a.json).
 
 The packaged Sessions page identified a live Codex CLI turn and moved it to collapsed history after exit.
 Searching for a word unique to its saved answer found the original thread ID. The native reduced-motion
