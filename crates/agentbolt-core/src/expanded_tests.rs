@@ -932,6 +932,46 @@ fn enable_phone(t: &T) -> String {
 }
 
 #[test]
+fn phone_checkpoint_resumes_legacy_and_current_stores_and_resets_on_reconfiguration() {
+    let t = T::new();
+    let generation = enable_phone(&t);
+    let saved = || {
+        let ResultValue::State(state) = t.svc.phone_work("", Work::State).unwrap() else {
+            panic!("expected phone state");
+        };
+        state.recent_ids
+    };
+    crate::store::set_meta(&t.svc.conn_for_tests(), "phone_cursor", "legacy").unwrap();
+    assert_eq!(saved(), ["legacy"]);
+    t.svc
+        .phone_work(
+            &generation,
+            Work::Receive {
+                messages: Vec::new(),
+                recent_ids: Some(vec!["legacy".into(), "next".into()]),
+            },
+        )
+        .unwrap();
+    assert_eq!(saved(), ["legacy", "next"]);
+    assert!(
+        t.svc
+            .phone_work(
+                &generation,
+                Work::Receive {
+                    messages: Vec::new(),
+                    recent_ids: Some(vec!["invalid?".into()]),
+                }
+            )
+            .is_err()
+    );
+    assert_eq!(saved(), ["legacy", "next"]);
+    crate::store::set_meta(&t.svc.conn_for_tests(), "phone_cursor", "downgrade").unwrap();
+    assert_eq!(saved(), ["downgrade"]);
+    enable_phone(&t);
+    assert!(saved().is_empty());
+}
+
+#[test]
 fn phone_privacy_check_is_not_fresh_after_clock_rollback_or_expiry() {
     let t = T::new();
     let generation = enable_phone(&t);
@@ -1022,7 +1062,7 @@ fn phone_receipts_cannot_answer_until_desk_consumption_and_tokens_are_purpose_bo
                         token,
                     },
                 ],
-                cursor: Some("receipt2".into()),
+                recent_ids: Some(vec!["receipt1".into(), "receipt2".into()]),
             },
         )
         .unwrap();
@@ -1078,7 +1118,7 @@ fn queued_phone_reply_cannot_replace_an_answer_given_elsewhere() {
                     id: "late1".into(),
                     token: notification.buttons[0].1.clone(),
                 }],
-                cursor: Some("late1".into()),
+                recent_ids: Some(vec!["late1".into()]),
             },
         )
         .unwrap();
@@ -1118,7 +1158,7 @@ fn phone_settings_change_allows_a_fresh_reply_after_revoking_a_queued_one() {
                     id: "oldreceipt".into(),
                     token: old.buttons[0].1.clone(),
                 }],
-                cursor: None,
+                recent_ids: None,
             },
         )
         .unwrap();
@@ -1144,7 +1184,7 @@ fn phone_settings_change_allows_a_fresh_reply_after_revoking_a_queued_one() {
                         token: new.buttons[1].1.clone(),
                     },
                 ],
-                cursor: Some("freshreceipt".into()),
+                recent_ids: Some(vec!["oldreplay".into(), "freshreceipt".into()]),
             },
         )
         .unwrap();

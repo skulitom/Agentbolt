@@ -57,6 +57,26 @@ Oversized/truncated reply history stops advancement and shows an error rather th
 [ntfy subscription API](https://docs.ntfy.sh/subscribe/api/). Refresh phone status in Settings to see the
 last protection check, publication, reply check and pending receipts.
 
-The core receipt checks and loopback HTTP mock scenarios pass on Windows and Linux; see
-[expanded validation](EXPANDED-VALIDATION.md). No real account or phone was configured. HTTPS/server
-ACLs, offline recovery against a real ntfy service and actual phone behavior still need live validation.
+## Isolated service validation
+
+On December 2, 2026, a private ntfy 2.38.3 server ran on loopback with persistent message storage.
+It denied anonymous reads on both topics (HTTP 403), allowed the Desk account to read both, and
+allowed the subscriber to read the questions. The phone publisher could post its button action and
+received HTTP 403 when checking read access to the replies topic.
+
+The Windows MCP client submitted a reversible question. With the daemon stopped, a scripted subscriber
+used the notification's **Test B** HTTP action twice. Both taps survived an ntfy restart. After the
+daemon resumed, the packaged Desk recorded one answer. The originating MCP owner read **Test B** and
+the subscriber received **Answer recorded**. A second run withdrew the question before the taps.
+The Desk kept it cancelled, saved zero answers and sent a rejection acknowledgement.
+
+ntfy can replay earlier messages from the same second as its polling marker. Agentbolt now remembers
+up to 501 recent message IDs with the receipts. On a repeat-only poll it keeps the last marker. Both
+live runs kept the checkpoint on the second tap. Existing stores resume from their saved message ID.
+[ntfy 2.38.3 cache implementation](https://github.com/binwiederhier/ntfy/blob/v2.38.3/message/cache_sqlite.go).
+
+The packaged daemon refused the fixture's private certificate and published nothing. The positive
+runs used the packaged CLI and Desk with a disposable daemon build that trusted the fixture CA.
+The setup helper saved credentials through the core settings function before daemon startup. A
+publicly trusted deployment, Settings entry on that deployment, handset rendering, sound and touch
+delivery still need validation. [Core and mock checks](EXPANDED-VALIDATION.md).

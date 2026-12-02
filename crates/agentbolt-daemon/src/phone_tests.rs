@@ -275,11 +275,11 @@ fn poll_recovers_saved_cursor_and_ignores_old_or_unusable_messages() {
         json!({"event":"message","topic":"replies","id":"large","time":102,"message":"x".repeat(129)}),
     ].iter().map(Value::to_string).collect::<Vec<_>>().join("\n");
     let f = Fixture::new(vec![Reply::new(200, body)]);
-    let (messages, cursor) = poll(&f.config, Some("saved-cursor")).unwrap();
+    let (messages, cursor) = poll(&f.config, vec!["saved-cursor".into()]).unwrap();
     assert_eq!(messages.len(), 1);
     assert_eq!(messages[0].id, "answer");
     assert_eq!(messages[0].token.0, "fixture-answer-token");
-    assert_eq!(cursor.as_deref(), Some("large"));
+    assert_eq!(cursor.unwrap(), ["saved-cursor", "old", "answer", "large"]);
     let requests = f.recorded();
     assert!(
         requests[0]
@@ -290,6 +290,34 @@ fn poll_recovers_saved_cursor_and_ignores_old_or_unusable_messages() {
         requests[0].headers["authorization"],
         "Bearer fixture-daemon-credential"
     );
+}
+
+#[test]
+fn overlapping_ntfy_pages_keep_the_marker_and_accept_new_replies() {
+    let message = |id, time| {
+        json!({"event":"message","topic":"replies","id":id,"time":time,"message":"token"})
+            .to_string()
+    };
+    let earlier = message("first", 101);
+    let delayed = message("delayed", 100);
+    let later = message("third", 101);
+    let f = Fixture::new(vec![
+        Reply::new(200, &earlier),
+        Reply::new(200, [delayed, earlier, later].join("\n")),
+    ]);
+    let recent = vec!["first".into(), "second".into()];
+    let (messages, checkpoint) = poll(&f.config, recent.clone()).unwrap();
+    assert!(messages.is_empty() && checkpoint.is_none());
+    let (messages, checkpoint) = poll(&f.config, recent).unwrap();
+    assert_eq!(
+        messages.iter().map(|m| m.id.as_str()).collect::<Vec<_>>(),
+        ["delayed", "third"]
+    );
+    assert_eq!(checkpoint.unwrap(), ["first", "second", "delayed", "third"]);
+    assert!(f.recorded().iter().all(|r| {
+        r.target
+            .starts_with("GET /replies/json?poll=1&since=second ")
+    }));
 }
 
 #[test]
@@ -316,6 +344,6 @@ fn incomplete_or_unbounded_phone_history_never_returns_a_checkpoint() {
         },
     ] {
         let f = Fixture::new(vec![response]);
-        assert!(poll(&f.config, None).is_err());
+        assert!(poll(&f.config, Vec::new()).is_err());
     }
 }

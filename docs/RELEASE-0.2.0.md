@@ -6,9 +6,14 @@ progress. This candidate has not been tagged or published. See [NEXT.md](../NEXT
 coverage and outstanding checks. Earlier [release evidence](PRODUCTION-READINESS.md) describes older code.
 Isolated validation resumed on 2 December 2026 after the October pause. The current Windows and Linux
 builds include the later UX, local session search, automatic agent access and Google Antigravity
-integration. The current candidate passed platform tests, license and notice checks, local package
-validation, isolated installer checks and cold and warm Desk latency targets. The current dependency
-update needs its own 72-hour reliability observation. [Candidate hashes, measurements and remaining checks](CANDIDATE-f7f28d7.json).
+integration. The dependency refresh at `f7f28d7` passed platform tests, license and notice checks,
+local package validation, isolated installer checks and cold and warm Desk latency targets.
+[Candidate hashes and measurements](CANDIDATE-f7f28d7.json).
+
+The subsequent phone polling fix keeps the saved checkpoint stable when ntfy replays earlier taps.
+Private ntfy tests covered offline recovery, double taps and withdrawn questions using a fixture
+certificate authority and the packaged Desk. A physical handset, a publicly trusted deployment and
+72 hours on the updated binaries remain open. [Phone service validation](PHONE-REPLIES.md#isolated-service-validation).
 
 Antigravity can register Agentbolt through its local MCP configuration. **Sessions → Antigravity**
 searches CLI-listed chats by title or conversation ID and offers terminal resume. The CLI reports

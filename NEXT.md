@@ -3,6 +3,13 @@
 The design and milestones are in Compass's `work/2026-10-18-agentbolt/PLAN.md` (v4). 0.1 was M0 plus most of M1.
 The current 0.2 source includes M2–M7 and the later UX work. This list tracks what remains before production readiness.
 
+**2 December 2026 — phone reply recovery.** A private ntfy service replayed two taps made in the same
+second while the PC daemon was offline. The packaged Desk recorded one answer for an open question
+and rejected a withdrawn question. The updated polling code retained the latest checkpoint in both
+cases. The positive runs used a disposable daemon with a private test CA. A physical phone, a publicly
+trusted deployment and an uninterrupted run on the new binaries remain open.
+[Phone validation and limits](docs/PHONE-REPLIES.md#isolated-service-validation).
+
 **2 December 2026 — isolated release validation resumed.** The dependency-updated packages are
 `f7f28d7`. Live Antigravity reply and CLI resume, Claude's full wait, Board recovery, installer,
 idle CPU and startup checks passed. This build needs its own 72-hour observation.
