@@ -69,6 +69,9 @@ The opt-in `ssh_loopback` fixture exercises a real OpenSSH client against a temp
 endpoint and the actual relay/daemon. It requires Python with Paramiko already installed and a built
 daemon beside the CLI. Set `AGENTBOLT_SSH_TEST_PYTHON` to that Python executable, build the CLI and daemon,
 then run `cargo test -p agentbolt --test ssh_loopback --locked -- --ignored --nocapture`.
+To validate an extracted Windows release, set `AGENTBOLT_SSH_TEST_EXE` to the absolute path of its
+`agentbolt.exe`. The fixture uses the daemon beside that executable. With the variable unset it
+uses Cargo's build output.
 The fixture creates and removes its own channel, keys and configuration; it never registers an install
 or uses a real account. This is transport evidence on one computer, not a cross-machine deployment check.
 
