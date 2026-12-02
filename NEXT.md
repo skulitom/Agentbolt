@@ -15,7 +15,10 @@ pipe was available and stopped before replacing files. The installer now waits u
 for that exact process to accept a connection or exit. Preparation still has to save any drafts
 before the upgrade can proceed. On the same package the first process-cold window took 486 ms and
 the next four took 241–246 ms. All five inboxes appeared within 510 ms. The cold window target is
-300 ms and the release plan allows a verified warm Desk fallback.
+300 ms. The warm fallback reopened the window in 13–17 ms in all five trials, with inboxes ready
+within 62 ms. The same Desk and daemon binaries ship in `f707dcc`. That package passed three immediate
+reinstalls and the expanded upgrade, rollback, draft preservation, crash recovery and uninstall checks.
+[Package hashes and measurements](docs/PACKAGE-f707dcc.json).
 
 **2 December 2026 — isolated release validation resumed.** The dependency-updated packages are
 `f7f28d7`. Live Antigravity reply and CLI resume, Claude's full wait, Board recovery, installer,

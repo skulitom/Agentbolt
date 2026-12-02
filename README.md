@@ -13,7 +13,7 @@ builds are available from source. macOS support has not been validated.
 
 > **0.2.0 release candidate, 2 December 2026.** The M2–M7 features, session search and automatic agent
 > access are implemented. The updated Windows and Linux CLI packages passed isolated checks. The
-> 72-hour qualification for these binaries is outstanding. [Candidate evidence](docs/CANDIDATE-f7f28d7.json).
+> 72-hour qualification for the current `f707dcc` binaries is outstanding. [Candidate evidence](docs/PACKAGE-f707dcc.json).
 
 **Google Antigravity** connects to the local Desk over MCP. In an isolated check, an Antigravity CLI
 conversation asked a question. After the Desk submitted an answer, resuming the exact conversation
@@ -23,9 +23,9 @@ resume. The visual handoff into Windows Terminal still needs verification. [Anti
 ## Known gaps and unfinished work
 
 The Windows and Linux ZIPs include a `release.json` with their exact source revision and executable hashes.
-The recorded runtime checks below used the unsigned `f7f28d7` binaries.
-Both binary ZIPs were repackaged from `8aa88f3` with the README's Rust toolchain file. All four
-executables match the tested binaries byte for byte. [Review archive hashes](docs/PACKAGE-8aa88f3.json).
+The unsigned `f707dcc` packages include the phone checkpoint and Windows installer fixes. The private
+phone service and upgrade results below cover this build. The live Claude and Antigravity checks used
+the earlier dependency refresh at `f7f28d7`. [Current package hashes and validation](docs/PACKAGE-f707dcc.json).
 The Windows workspace and shipped Linux CLI pass advisory and license checks. The optional Linux
 desktop build still pulls in three unmaintained accessibility dependencies.
 [Updated archive hashes and evidence](docs/CANDIDATE-f7f28d7.json).
@@ -44,9 +44,10 @@ desktop build still pulls in three unmaintained accessibility dependencies.
 
 Windows workspace tests, Linux core/CLI/IPC/daemon tests, all-target Clippy on those packages and both
 target license checks passed. The packaged Windows app passed installation, upgrade, rollback, draft
-preservation, scheduler migration, crash recovery and uninstall checks. Across five isolated opens each,
-the window appeared in 246–283 ms cold and 13–16 ms warm. The Inbox was ready within 310 ms cold and
-58 ms warm. The hidden app averaged 0.38% of one core over ten minutes.
+preservation, scheduler migration, crash recovery and uninstall checks, including three immediate
+reinstalls. The first cold Desk window took 486 ms against a 300 ms target. The other four took
+241–246 ms. All five warm reopens took 13–17 ms and their inboxes were ready within 62 ms.
+The hidden app averaged 0.36% of one CPU core over ten minutes. [Measurements](docs/PACKAGE-f707dcc.json).
 
 - **Reliability is still open for this build.** The observation started on 2 December at 12:40 UTC
   uses the earlier `1ce409b` binaries. That revision has outstanding dependency advisories. The

@@ -107,5 +107,5 @@ On non-Windows platforms Claude liveness is not inferred; Windows is the support
 
 Non-main channels do not discover real sessions by default. An explicit
 `AGENTBOLT_SESSION_PREVIEW_ROOT` supplies a disposable profile containing `.codex` and `.claude` folders
-for layout work. The release-testing pause remains in effect; adding this view does not resume
-live-client navigation or reliability testing.
+for layout work. Named channels skip the Antigravity CLI conversation list. The December checks used
+isolated client profiles. [Live-client checks](LIVE-CLIENT-CHECKS.md).
