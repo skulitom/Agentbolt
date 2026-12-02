@@ -58,8 +58,10 @@ ready within 51 ms. The hidden app averaged 0.28% of one CPU core over ten minut
   updated binaries require their own uninterrupted 72-hour observation. [Earlier record](docs/CANDIDATE-1ce409b.json).
 - Silent toast appearance, button activation and exact destination windows still need current-build
   verification on a desktop that supports them. The full candidate security review is also outstanding.
-- Windows code signing is deferred beyond 0.2. The archives are local. Hosted release execution,
-  package-manager distribution and registry acceptance remain unverified.
+- Scoop installed, upgraded and uninstalled the Windows app from a local bucket. The original question
+  stayed open through upgrade and uninstall. WinGet validated the manifest. WinGet installation, hosted release
+  execution, public distribution and registry acceptance remain unverified. Windows code signing is
+  deferred beyond 0.2. [Package-manager checks](docs/PACKAGE-dd88039.json).
 
 See [the feature inventory](docs/FEATURE-INVENTORY.md), [implementation tracker](docs/FULL-PLAN.md)
 and [remaining work](NEXT.md) for detailed evidence and scope. These are recorded gaps, not claims

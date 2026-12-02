@@ -96,6 +96,8 @@ with the source revision and executable hashes. The Claude plugin ZIP contains t
 manifest, MCP configuration and skills. The release workflow creates a draft release with SHA-256
 checksums and GitHub build attestations. Windows code signing is deferred beyond 0.2.
 
-Winget, Scoop and MCP Registry manifests are prepared from the archive's actual checksum. Their presence is
-not a claim that a public package repository has accepted them. Do not publish a manifest before its matching
-release URL is available and the remaining readiness checks pass.
+Scoop 0.6.0 installed, upgraded and uninstalled the Windows app using a local bucket and the actual
+candidate ZIP. It checked the archive hash and the original open question survived the upgrade and
+uninstall. WinGet validated the manifest. The test host has local-manifest installation disabled.
+WinGet installation and public distribution through Scoop, WinGet and the MCP Registry remain open.
+[Package-manager checks](PACKAGE-dd88039.json).

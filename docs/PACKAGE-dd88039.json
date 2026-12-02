@@ -71,5 +71,27 @@
   "runtimeEvidence": "PACKAGE-1a90dbc.json",
   "archivedEvidenceSha256": "76c204c5b568c794a49c80577baa42ae146629f681b186474dfe68ed22540139",
   "documentation": "The README, remaining work, live-client notes and runtime evidence in both platform archives match the packaging commit.",
-  "binaryComparison": "All four executable files are byte-identical to the 1a90dbc archives used for validation."
+  "binaryComparison": "All four executable files are byte-identical to the 1a90dbc archives used for validation.",
+  "windowsPackageManagers": {
+    "scoop": {
+      "version": "0.6.0",
+      "sourceRevision": "e6aa3b366bdee8ed138c1e0f7b85192ebdd35d0f",
+      "channel": "scoop-b993c1b19e43",
+      "packageSource": "A local bucket served the f707dcc and dd88039 Windows ZIPs over loopback. The earlier manifest used the synthetic version label 0.1.99 to exercise a normal update. Both Agentbolt binaries report 0.2.0.",
+      "candidateManifestChange": "Only the archive URL changed. Scoop verified the original archive hash and ran the generated hooks.",
+      "checks": [
+        "Installed the earlier package, registered the channel and posted a question.",
+        "Updated to the candidate. All three installed executable hashes matched release.json, the daemon reported an intact event chain and the Inbox retained one open question.",
+        "Uninstalled through Scoop. Its app directory, Agentbolt programs, shortcut, scheduled task and all three channel registry keys were removed.",
+        "Read the original open question by ID and title after uninstall. The test then purged its channel data and verified the user PATH had been preserved."
+      ],
+      "receiptSha256": "b058bf8f3e11037b1e9904ff0dd2494b858211bbc09386602e4a44159f785b9d"
+    },
+    "winget": {
+      "version": "1.29.380",
+      "validateManifest": "passed",
+      "installFromLocalManifest": "unverified; WinGet reports the machine's LocalManifestFiles setting is disabled"
+    },
+    "outstanding": "Public release downloads, public package-manager distribution and registry acceptance."
+  }
 }

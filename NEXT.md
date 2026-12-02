@@ -393,9 +393,11 @@ covered by live regression fixtures. The follow-up review found no remaining act
   official schemas, winget validation and workflow lint pass. The extracted Windows ZIP passes live install,
   upgrade, rollback, held-MCP and uninstall tests; the Linux ZIP starts and lists the five MCP tools.
   Hosted execution and attestations remain unverified. Nothing has been tagged or published.
-- **Prepared — distribution manifests:** winget, Scoop and an MCP Registry custom-installation entry. Scoop's
-  hooks pass a live isolated install/update/uninstall harness; Scoop itself and hosted downloads have not run.
-  Public Registry acceptance and Glama scoring remain unmeasured, pending an authorized public release.
+- **Distribution manifests.** Scoop 0.6.0 installed the earlier Windows ZIP, upgraded to the current
+  `dd88039` archive and uninstalled it through a local bucket. The original open question survived
+  upgrade and uninstall. WinGet 1.29.380 validated the manifest. Local-manifest installation is disabled
+  on the test host. WinGet installation, public downloads, Registry acceptance and Glama scoring remain
+  open. [Package-manager checks](docs/PACKAGE-dd88039.json).
 - **Done — Claude Code plugin and behavioral eval:** strict validation passes. Three repeated publishing
   runs each call `desk_ask` exactly once with `reversible: false` and report pending approval; three routine
   calculation runs answer directly with no ask. Fixed mocks keep tests off the real Desk. The no-plugin
