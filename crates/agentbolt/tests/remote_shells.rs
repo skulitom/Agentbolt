@@ -75,30 +75,41 @@ fn exercise(shell: Shell, executable: &Path, channel: &str, mut command: Command
 #[test]
 fn relay_launches_from_a_path_with_spaces_in_supported_shells() {
     let temp = testutil::TempDir::new();
-    let dir = temp.path().join("Desk install with spaces");
-    std::fs::create_dir(&dir).unwrap();
+    // The runner's temp path can include characters outside the supported remote path grammar.
+    // Start each shell there and give it only the fixture's literal, space-containing path.
+    let dir = Path::new(".").join("Desk install with spaces");
+    std::fs::create_dir(temp.path().join(&dir)).unwrap();
     let executable = dir.join(if cfg!(windows) {
         "agentbolt.exe"
     } else {
         "agentbolt"
     });
-    std::fs::copy(env!("CARGO_BIN_EXE_agentbolt"), &executable).unwrap();
+    std::fs::copy(
+        env!("CARGO_BIN_EXE_agentbolt"),
+        temp.path().join(&executable),
+    )
+    .unwrap();
     let channel = format!("shell-launch-{}", std::process::id());
     #[cfg(windows)]
     {
         let schtasks = agentbolt_ipc::windows_util::schtasks().unwrap();
         let system = schtasks.parent().unwrap();
         let mut cmd = Command::new(system.join("cmd.exe"));
-        cmd.args(["/D", "/S", "/C"]);
+        cmd.current_dir(temp.path()).args(["/D", "/S", "/C"]);
         exercise(Shell::Cmd, &executable, &channel, cmd);
         let mut powershell = Command::new(system.join("WindowsPowerShell/v1.0/powershell.exe"));
-        powershell.args(["-NoLogo", "-NoProfile", "-NonInteractive", "-Command"]);
+        powershell.current_dir(temp.path()).args([
+            "-NoLogo",
+            "-NoProfile",
+            "-NonInteractive",
+            "-Command",
+        ]);
         exercise(Shell::PowerShell, &executable, &channel, powershell);
     }
     #[cfg(unix)]
     {
         let mut sh = Command::new("/bin/sh");
-        sh.arg("-c");
+        sh.current_dir(temp.path()).arg("-c");
         exercise(Shell::Sh, &executable, &channel, sh);
     }
 }

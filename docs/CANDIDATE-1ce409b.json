@@ -179,6 +179,15 @@
     "standardRegistrationLiveDeskReply": true,
     "cliResumeContext": "A second fixture used a dedicated owner across MCP process restarts. Both CLI invocations returned the same conversation ID."
   },
+  "packagedBoardRecovery": {
+    "clients": 3,
+    "oneConcurrentWinner": true,
+    "durableClaimAfterDaemonCrash": true,
+    "originalMcpConnectionsRecovered": true,
+    "renewReleaseReclaim": true,
+    "supersededFenceRejected": true,
+    "finalResultVisibleToRequester": true
+  },
   "nativeSessionSearch": {
     "syntheticCodexRows": 2000,
     "syntheticClaudeTranscripts": 100,

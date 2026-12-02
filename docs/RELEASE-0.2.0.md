@@ -81,10 +81,10 @@ Windows notifications and sign-in integration require Windows; this release does
 
 ## Provenance and limitations
 
-Each ZIP includes the MIT license, third-party notices and `release.json` with the source revision and binary
-hashes. The release workflow produces SHA-256 checksums and GitHub build attestations, and creates a draft
-release only. An attestation proves provenance; it is not Windows code signing. Code signing is deferred
-beyond 0.2 by the maintainer's decision.
+The Windows and Linux binary ZIPs each include the MIT license, third-party notices and `release.json`
+with the source revision and executable hashes. The Claude plugin ZIP contains the MIT license, plugin
+manifest, MCP configuration and skills. The release workflow creates a draft release with SHA-256
+checksums and GitHub build attestations. Windows code signing is deferred beyond 0.2.
 
 Winget, Scoop and MCP Registry manifests are prepared from the archive's actual checksum. Their presence is
 not a claim that a public package repository has accepted them. Do not publish a manifest before its matching
