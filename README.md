@@ -43,7 +43,7 @@ desktop build still pulls in three unmaintained accessibility dependencies.
 | Phone replies and integrations (M6) | A private local ntfy server retained replies while Agentbolt was offline. The packaged Desk recorded a double tap once and rejected a withdrawn question. The daemon used a test certificate authority for this check. A physical handset, a publicly trusted server and external workflow configurations still need validation. Phone buttons support simple reversible questions with up to three short choices. [Phone setup and validation](docs/PHONE-REPLIES.md). |
 | Other machines (M7) | The current build passed encrypted SSH loopback. Deployment to an actual second computer remains unverified. Remote sessions use copy controls. |
 | Session discovery and search | Discovery covers local Windows Codex, Claude Code, Claude Desktop Code and Antigravity CLI-listed chats. Antigravity supports title and ID search. Codex and Claude also support bounded local message search. Browser chats, Cowork VM sessions, remote sessions and archived Codex chats are outside discovery. [Full limits](docs/SESSIONS.md). |
-| Desktop polish and automatic access | The packaged Desk kept recent chats collapsed and found an older title and a message-only keyword in an isolated preview with 2,000 Codex chats and 100 Claude transcripts. Automatic agent naming and deduplication passed an MCP check. Broader screen-reader and activity-animation checks remain open. |
+| Desktop polish and automatic access | The packaged Desk kept recent chats collapsed and found an older title and a message-only keyword in an isolated preview with 2,000 Codex chats and 100 Claude transcripts. Keyboard-only Inbox replies and **Mark as not needed** passed on Windows. Automatic agent naming and deduplication passed an MCP check. Screen-reader speech and broader activity-animation checks remain open. |
 
 Windows workspace tests, Linux core/CLI/IPC/daemon tests, all-target Clippy on those packages and both
 target license checks passed. The packaged Windows app passed installation, upgrade with an open MCP
@@ -63,9 +63,11 @@ the first time and about 20–26 ms on four repeat opens. The resident Desk show
 - Silent toast appearance, button activation and exact destination windows still need current-build
   verification on a desktop that supports them. The full candidate security review is also outstanding.
 - Scoop installed, upgraded and uninstalled the Windows app from a local bucket. The original question
-  stayed open through upgrade and uninstall. WinGet validated the manifest. WinGet installation, hosted release
-  execution, public distribution and registry acceptance remain unverified. Windows code signing is
-  deferred beyond 0.2. [Package-manager checks](docs/PACKAGE-dd88039.json).
+  stayed open through upgrade and uninstall. WinGet validated the manifest. WinGet installation, public
+  distribution and registry acceptance remain open. [Package-manager checks](docs/PACKAGE-612a19a.json).
+- GitHub Actions built and checksum-verified the Windows and Linux release packages. The Windows runner also
+  validated the WinGet, Scoop and MCP Registry manifests. Tag-triggered drafts and build attestations remain
+  unverified. Windows code signing is deferred beyond 0.2. [GitHub Actions run](https://github.com/skulitom/Agentbolt/actions/runs/46953476079).
 
 See [the feature inventory](docs/FEATURE-INVENTORY.md), [implementation tracker](docs/FULL-PLAN.md)
 and [remaining work](NEXT.md) for detailed evidence and scope. These are recorded gaps, not claims

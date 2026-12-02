@@ -114,8 +114,14 @@ To rehearse the build on GitHub, select a branch under **Actions → Release can
 and enable **Build and check the release without uploading packages or creating a draft**. Both runners
 check the packages and put their file checksums in the run summary.
 
+On 2 December 2026, the Windows and Linux runners completed this rehearsal at `858d0fc`. Both built
+unsigned 0.2.0 ZIPs and verified their checksums. Windows also validated the WinGet, Scoop and MCP Registry
+manifests. The run uploaded zero artifacts and skipped the draft and attestation job. The separate local
+review ZIPs are from `612a19a`. Both revisions have the same application source, Rust toolchain and
+dependency lockfile. [GitHub Actions run](https://github.com/skulitom/Agentbolt/actions/runs/46953476079).
+
 Scoop 0.6.0 installed, upgraded and uninstalled the Windows app using a local bucket and the actual
 candidate ZIP. It checked the archive hash and the original open question survived the upgrade and
 uninstall. WinGet validated the manifest. The test host has local-manifest installation disabled.
 WinGet installation and public distribution through Scoop, WinGet and the MCP Registry remain open.
-[Package-manager checks](PACKAGE-dd88039.json).
+[Package-manager checks](PACKAGE-612a19a.json).

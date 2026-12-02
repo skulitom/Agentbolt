@@ -409,16 +409,18 @@ covered by live regression fixtures. The follow-up review found no remaining act
   checks and a fresh idle/reliability run. Existing archives below remain historical evidence.
 - **Deferred by Artem (Desk answer, 2026-10-18 20:33 UTC):** code signing may wait until after 0.2.
   Label the 0.2 candidate unsigned; do not claim signed-build validation.
-- **Prepared and locally verified — release tooling:** version 0.2.0, Installed Apps registration, a locked-build
-  ZIP packager, checksums, cargo-about notices and a tag/manual workflow that creates a draft only. Both ZIPs,
+- **Release tooling.** Version 0.2.0 includes Installed Apps registration, a locked-build ZIP packager,
+  checksums and cargo-about notices. A version tag can create a draft release for human review. Both ZIPs,
   official schemas, winget validation and workflow lint pass. The extracted Windows ZIP passes live install,
-  upgrade, rollback, held-MCP and uninstall tests; the Linux ZIP starts and lists the five MCP tools.
-  Hosted execution and attestations remain unverified. Nothing has been tagged or published.
-- **Distribution manifests.** Scoop 0.6.0 installed the earlier Windows ZIP, upgraded to the current
-  `dd88039` archive and uninstalled it through a local bucket. The original open question survived
-  upgrade and uninstall. WinGet 1.29.380 validated the manifest. Local-manifest installation is disabled
-  on the test host. WinGet installation, public downloads, Registry acceptance and Glama scoring remain
-  open. [Package-manager checks](docs/PACKAGE-dd88039.json).
+  upgrade, rollback, held-MCP and uninstall tests. The current Linux CLI lists all 12 MCP tools.
+  The hosted Windows and Linux release jobs passed on `858d0fc`, including packaging and file checksum
+  verification. Windows also validated the three distribution manifests. A tag-triggered draft and its build
+  attestations remain unverified. [GitHub Actions run](https://github.com/skulitom/Agentbolt/actions/runs/46953476079).
+- **Distribution manifests.** Scoop 0.6.0 installed the earlier Windows ZIP, upgraded to the
+  `612a19a` archive and uninstalled it through a local bucket. The original open question survived
+  upgrade and uninstall. WinGet validated the manifest. Local-manifest installation is disabled on the
+  test host. WinGet installation, public downloads, Registry acceptance and Glama scoring remain
+  open. [Package-manager checks](docs/PACKAGE-612a19a.json).
 - **Done — Claude Code plugin and behavioral eval:** strict validation passes. Three repeated publishing
   runs each call `desk_ask` exactly once with `reversible: false` and report pending approval; three routine
   calculation runs answer directly with no ask. Fixed mocks keep tests off the real Desk. The no-plugin

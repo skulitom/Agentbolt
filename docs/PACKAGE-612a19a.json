@@ -250,6 +250,28 @@
         "userPathPreserved": true,
         "channelRegistrationsRemoved": true,
         "receiptSha256": "3d909c02abffbe0fe56f849e801bcdef3a3212b3b82b2bcafae9d8ce226f3e9b"
+      },
+      "keyboardInbox": {
+        "buildRevision": "612a19a9bdc0212d4efa630b761393cf97312490",
+        "fixture": "Two native MCP owners, two reversible questions and the packaged Desk on the hidden Windows desktop. Each run used a fresh non-main channel with the notification registration warning visible. Focus was read through Windows UI Automation; all selections and answers were made by ordinary keyboard input.",
+        "observations": [
+          {
+            "receiptSha256": "95cceb119a6e3d0f9375c3ad97564b515e2c495defee143f081dd0442b2e3928",
+            "tabsToAnswer": 14,
+            "reverseAndForwardRestoredFocus": true,
+            "enteredIntendedAnswer": true,
+            "secondQuestionSelectedAndStillUnansweredAfterFirstAnswer": true
+          },
+          {
+            "receiptSha256": "3de2f3f34c67f34a1441d3d78a22c17d97bde3d44fd7eafd0a3855a19c902efe",
+            "tabsToAnswer": 14,
+            "reverseAndForwardRestoredFocus": true,
+            "enteredIntendedAnswer": true,
+            "secondQuestionSelectedAndStillUnansweredAfterFirstAnswer": true,
+            "markedSecondQuestionNotNeededWithKeyboard": true,
+            "secondOwnerReceivedDismissalWithoutChoice": true
+          }
+        ]
       }
     },
     "antigravity": {
@@ -344,6 +366,42 @@
         "windows": "success",
         "linux": "success"
       }
+    },
+    "hostedReleaseRehearsal": {
+      "workflowRevision": "858d0fc8534d913650e0862a4464e8b1566dfb7b",
+      "run": "https://github.com/skulitom/Agentbolt/actions/runs/46953476079",
+      "trigger": "manual branch run with validate_only=true",
+      "conclusion": "success",
+      "jobs": {
+        "windows": {
+          "url": "https://github.com/skulitom/Agentbolt/actions/runs/46953476079/job/143721099047",
+          "completedUtc": "2026-12-02T19:56:21Z",
+          "checks": [
+            "Formatting",
+            "Windows checks",
+            "License policy and notices",
+            "Package and derive manifests from the real archive",
+            "Verify packaged file checksums",
+            "Validate distribution schemas"
+          ],
+          "upload": "skipped"
+        },
+        "linux": {
+          "url": "https://github.com/skulitom/Agentbolt/actions/runs/46953476079/job/143721099893",
+          "completedUtc": "2026-12-02T19:41:32Z",
+          "checks": [
+            "Formatting",
+            "Linux checks",
+            "License policy and notices",
+            "Package and derive manifests from the real archive",
+            "Verify packaged file checksums"
+          ],
+          "upload": "skipped"
+        }
+      },
+      "uploadedArtifacts": 0,
+      "draftAndAttestationJob": "skipped",
+      "scope": "Both hosted ZIPs were built at the workflow revision. The local review ZIPs were built at the packaging revision. Their application source, Rust toolchain and dependency lockfile match."
     }
   },
   "remaining": [
