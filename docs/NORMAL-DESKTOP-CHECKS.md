@@ -1,9 +1,11 @@
 # Remaining normal-desktop checks
 
 **2 December 2026.** The isolated checks cover Claude Code terminal resume, Codex CLI terminal
-resume and opt-in wake of a completed Codex chat. A fresh Claude Desktop profile reached onboarding.
-Current-package notification behavior and the destination windows after clicking **Open chat** in
-signed-in Claude Desktop and Codex still need observation. [Current host evidence](LIVE-CLIENT-CHECKS.md).
+resume and opt-in wake of a completed Codex chat. A private Codex desktop profile displayed the
+intended chat when launched with its registered protocol arguments. A fresh Claude Desktop profile
+reached onboarding. The remaining desktop checks cover notification behavior and the full handoff
+from the Desk's **Open chat** button through the normal Windows handler to each host.
+[Current host evidence](LIVE-CLIENT-CHECKS.md).
 
 The October run on `0229139` verified silent notification appearance, body activation and the Blue
 button. Artem then stopped testing and the temporary installation and project MCP connection were

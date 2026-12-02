@@ -13,8 +13,12 @@ checkpoint reads. [Host observations](docs/LIVE-CLIENT-CHECKS.md#opt-in-codex-wa
 
 **2 December 2026 — Codex chat recovery.** On `f707dcc`, a fresh Codex CLI process resumed the
 older of two synthetic chats and retrieved the exact saved Desk reply. The other chat's checkpoint was
-empty. Interactive terminal resume displayed the original transcript and choice. The remaining
-navigation check is the visible destination after clicking **Open chat** in the Desk for Codex Desktop
+empty. On the current `1a90dbc` binaries, **Copy resume command** from the original Inbox question
+put that chat's exact resume command on the Windows clipboard. The interactive CLI displayed the
+original transcript and Desk answer when launched with the copied arguments. The installed Codex
+desktop app also displayed the intended conversation in two separate profiles when launched with its
+registered protocol arguments. [Desktop observations](docs/LIVE-CLIENT-CHECKS.md#codex-desktop-protocol-destination).
+The remaining navigation check is the visible destination after clicking **Open chat** in the Desk for Codex Desktop
 and Claude Desktop. [Codex setup and observations](docs/LIVE-CLIENT-CHECKS.md#packaged-codex-cli-checks-2-december-2026).
 
 Antigravity App 2.35.1 and IDE 2.8.0 each discovered and cached all 12 tools from the `f707dcc` Windows
@@ -265,18 +269,19 @@ covered by live regression fixtures. The follow-up review found no remaining act
    - P0 stays as a priority with nothing to skip. The later automatic-agent change removes provisional-owner demotion; P0 still requires a reason.
    - Update the tests, the tool descriptions and the README's "Noise control" paragraph to match.
 
-## M1 checks not yet run
-1. **Clients:** Claude Desktop and Codex list the tools, then ask and answer live; only Claude Code has run live. Test
-   both result branches (`content` text and `structuredContent`) in each client.
-   The exact synthetic-chat plan is in `docs/LIVE-CLIENT-CHECKS.md`. Desk ask `ask_8f5aedf0b2f55197` requests
-   explicit authorization to create/message those temporary app chats, as the chat tools require.
-   Artem authorized these tests at 21:32 UTC on 2026-10-18. Codex's real metadata, tools and both result branches
-   pass; Claude Desktop and visible Open chat navigation remain unverified. See the checklist's results.
+## M1 validation
+
+1. **Clients.** Claude Code and Codex supplied live tool results. Codex's host metadata, tools and both
+   result branches passed. The desktop protocol opened the exact Codex conversation in an isolated profile.
+   Claude Desktop still needs a signed-in ask, answer and inspection of both result branches. The Windows
+   handoff after clicking **Open chat** in the normal Desk remains open for both desktop hosts.
+   [Host checks and synthetic-chat authorization](docs/LIVE-CLIENT-CHECKS.md).
 2. **Codex delivery:** `codex queue --thread --message` (CLI 0.160) on an active, an idle and a finished thread, run
    from the daemon. Confirm the resumed turn's sandbox and approval policy equal the original's. Until confirmed, only
    owners marked codex-interactive on the Desk get it. Active and loaded-idle cases now pass, with matching
    original/resumed policies. A completed unloaded chat did not resume despite queue exit 0; an archived chat
-   rejected the command. Both answers remained durable. Keep the opt-in restriction and documented limitation.
+   rejected the command. Both answers remained durable. On CLI 0.172.0, Agentbolt's opt-in
+   `queue --resume` also woke the completed chat with its original policy. [New CLI results](docs/LIVE-CLIENT-CHECKS.md#opt-in-codex-wake-on-01720).
    The implementation audit also fixed successful queue attempts removing answers from no-ID checkpoint
    reads. Queue acceptance and confirmed relay delivery are now separate, including database migration.
 3. **The sign-in task:** `/Run` from Anode and recovery from a killed worker pass. The isolated 72-hour

@@ -93,7 +93,8 @@
       "resumeOlderChat": "A new exec resume process received the original ask ID and choice through desk_answers. The other chat had zero answers.",
       "interactiveResume": "The native interactive CLI rendered the original marker, ask ID and saved Desk choice in a Windows pseudoconsole. The newer chat's marker was absent.",
       "desktopPackage": "OpenAI.Codex 26.1120.6357.0 registers the codex protocol and contains the codex://threads/ route. The destination of an actual Desktop link remains unverified.",
-      "localReceiptSha256": "afca9e30c7b08e5f21b15f07e506ce451a2c0644cb6144d827ddc58758668f07"
+      "localReceiptSha256": "afca9e30c7b08e5f21b15f07e506ce451a2c0644cb6144d827ddc58758668f07",
+      "localReceiptAvailability": "A later fixture run overwrote this raw scratch file. The committed summary preserves the original observation. PACKAGE-dd88039.json records an independent repeat using the current binaries and a separately saved trace."
     },
     "inboxControls": {
       "dateUtc": "2026-12-02",

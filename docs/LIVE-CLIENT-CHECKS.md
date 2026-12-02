@@ -81,6 +81,27 @@ The installed Codex Desktop package `26.1120.6357.0` declares the `codex` protoc
 the `codex://threads/` route used by Agentbolt. The destination window after a Desk click still needs
 direct observation. The terminal check used an explicit resume command. [Candidate evidence](PACKAGE-f707dcc.json).
 
+On the current Windows binaries (`1a90dbc`), the tester expanded **Source and notifications** on
+the original Inbox question and chose **Copy resume command**. The Windows clipboard contained
+`codex resume` followed by the original chat's ID. After selecting **Test B** in the native Desk,
+the fixture ran the copied arguments in an interactive Codex terminal in the recorded project.
+The transcript displayed the original marker, ask ID and saved answer. The newer chat's marker
+was absent, and its separate answer check returned zero results. [Current review package](PACKAGE-dd88039.json).
+
+## Codex Desktop protocol destination
+
+In two separate Windows profiles, Codex Desktop 26.1120.6357.0 displayed the intended conversation.
+Each run created two native Codex CLI chats with distinct prompts and assistant replies using a
+loopback model. The older chat asked through the packaged Agentbolt MCP server. Its saved question
+identified the same UUID that Codex had assigned to it.
+
+The tester skipped optional profile setup, then reopened the installed desktop app using the Windows
+manifest's `--single-argument` and `codex://threads/<id>` arguments. The original assistant reply
+appeared both times. In the second run, the original prompt and reply were separately visible in the
+conversation pane. Neither marker from the newer chat appeared. Agentbolt's **Open chat** button still
+needs an observed click through the default Windows handler. These runs launched the executable
+directly to keep the profile isolated. [Package evidence](PACKAGE-dd88039.json).
+
 ## Opt-in Codex wake on 0.172.0
 
 The packaged `1a90dbc` daemon delivered a native Desk answer to a **completed, unloaded** Codex

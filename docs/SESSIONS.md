@@ -6,6 +6,12 @@ Claude Code terminal sessions offer **Resume in a terminal**. Extra reference/co
 Details. Antigravity conversations support title and ID search and resume in Windows Terminal.
 See [Antigravity setup and limits](ANTIGRAVITY.md). No Agentbolt registration is needed for these local sessions.
 
+If **Open chat** leaves you in the Codex desktop home screen, open the chat's **Details** and choose
+**Copy resume command**. From an Inbox question, the same action is under **Source and notifications**.
+Run the copied command in a terminal in the original project folder. The command includes the exact
+chat ID, so newer chats in that project do not affect which one resumes.
+[Verified terminal behavior](LIVE-CLIENT-CHECKS.md#packaged-codex-cli-checks-2-december-2026).
+
 **Running now** is first, with a slow amber background sweep and a text label on each running card.
 **Other open chats** and **Recent chats** start collapsed every time you return to Sessions. Typing a
 search replaces those groups with visible, ranked matches from running, idle and recent chats. Clearing

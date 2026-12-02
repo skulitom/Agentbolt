@@ -1,9 +1,9 @@
 # Full-plan feature inventory
 
 **2 December 2026.** The 0.2.0 candidate implements the v4 plan through M7, local session search,
-automatic agent access and Antigravity support. The unsigned review packages are built from
-`1a90dbc`. The 72-hour run on the earlier `1ce409b` binaries cannot qualify this candidate.
-[Package evidence](PACKAGE-1a90dbc.json) · [Release backlog](../NEXT.md).
+automatic agent access and Antigravity support. The unsigned `dd88039` review archives contain the
+tested `1a90dbc` executables. The 72-hour run on the earlier `1ce409b` binaries cannot qualify this candidate.
+[Package evidence](PACKAGE-dd88039.json) · [Release backlog](../NEXT.md).
 
 The observations below name the build or host where that distinction affects the result. Earlier
 checks cover workflows that have yet to be repeated on the candidate.
@@ -13,7 +13,7 @@ checks cover workflows that have yet to be repeated on the candidate.
 |---|---|---|
 | M0 workspace, IPC, separate daemon and Desk, Linux CLI/MCP | Workspace manifests, channel isolation, daemon lifecycle and installer | Windows workspace and shipped Linux targets passed tests, Clippy and dependency checks. Both packaged CLIs advertised all 12 tools on both supported MCP revisions. [Package evidence](PACKAGE-1a90dbc.json). |
 | Fast Desk opening | Supervised hidden Desk and visible Inbox polling | On `1a90dbc`, all five process-cold windows appeared within 299 ms and all five inboxes within 326 ms. All five warm reopens took under 18 ms. The hidden app averaged 0.28% of one CPU core over ten minutes. [Candidate measurements](PACKAGE-1a90dbc.json). |
-| Open the originating chat | Immutable ask provenance, validated desktop links and CLI resume commands | Claude Code reopened the exact transcript and project from the Desk on `f7f28d7`. On `f707dcc`, Codex CLI resumed the older of two chats and displayed the saved Desk answer. Exact graphical destinations for Claude Desktop and Codex remain open. [Host-by-host results](LIVE-CLIENT-CHECKS.md). |
+| Open the originating chat | Immutable ask provenance, validated desktop links and CLI resume commands | Claude Code reopened the originating transcript and project. On `1a90dbc`, the command copied from the Desk reopened the original Codex CLI transcript and its saved answer. Codex Desktop displayed the requested chat using its protocol arguments. Full Windows activation from the Desk to Codex Desktop and Claude Desktop remains open. [Host-by-host results](LIVE-CLIENT-CHECKS.md). |
 | Direct Inbox and priority/deadline ordering | Paged Inbox, digest migration and legacy wire compatibility | Current core regression coverage includes sorting, migration and the default clock. The packaged installer preserved schema 13 data through upgrade to schema 15. Live combinations of older clients and the new daemon have limited coverage. |
 | Owner caps, deduplication, defaults and automatic registration | Three open asks per owner, durable names, reversible defaults after display | The workspace suite exercises cap, deduplication and deadline boundaries, including re-registration and pending-owner migration. |
 | Batch answers, Not needed, mute and notification batching | Atomic batch answers, saved mute deadlines and per-owner notification cooldown | On `f707dcc` the Desk's one-hour mute survived a daemon and Desk restart. **Not needed** reached the agent with no selected choice. The Desk cleared the mute and submitted a later answer. Earlier native checks covered batch submission. Normal-desktop notification appearance and actions on the current build remain open. [Current package](PACKAGE-f707dcc.json) · [Batch checks](PRODUCTION-READINESS.md). |

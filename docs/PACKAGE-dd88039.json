@@ -93,5 +93,34 @@
       "installFromLocalManifest": "unverified; WinGet reports the machine's LocalManifestFiles setting is disabled"
     },
     "outstanding": "Public release downloads, public package-manager distribution and registry acceptance."
+  },
+  "codexNavigation": {
+    "windowsRuntime": "1a90dbc",
+    "cliVersion": "0.172.0",
+    "desktopVersion": "26.1120.6357.0",
+    "copiedCommand": {
+      "channel": "codex-nav-ea18aae66445",
+      "receiptSha256": "63b68903e74aa062e375607d752133f802ef97c530a8dd86e5b6c18c37cd4445",
+      "checks": [
+        "The original question's Copy resume command put its exact chat UUID on the Windows clipboard.",
+        "Interactive Codex launched with the copied arguments showed the original transcript, ask ID and native Desk choice Test B.",
+        "The newer chat's separate checkpoint returned zero answers."
+      ]
+    },
+    "desktopProtocol": {
+      "method": "Each run created two native CLI chats with distinct prompts and assistant replies using a loopback model. The first chat's real MCP ask recorded its UUID in the packaged Desk. After skipping optional setup, the fixture reopened a private desktop profile with the installed manifest's --single-argument and codex://threads/<id> arguments.",
+      "runs": [
+        {
+          "channel": "codex-ui-dd3208c613",
+          "receiptSha256": "3694667bc2e57af7b96185a6e6ec0bc6015ea6a562b2b8a83ea6151608b68228"
+        },
+        {
+          "channel": "codex-ui-a653abdabb",
+          "receiptSha256": "9907d772db0fd0d9204236c02f82736d6314840c07817ac9bd4d2b1be36c6a59"
+        }
+      ],
+      "verified": "The requested chat's unique assistant reply appeared in both runs. In the second run, the prompt and assistant reply were separate on-screen Text controls in the conversation pane. The other chat's prompt and reply were absent.",
+      "scope": "The fixture launched the installed executable with its registered arguments. The complete path from a Desk click through the normal Windows protocol handler remains open."
+    }
   }
 }
