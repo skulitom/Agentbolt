@@ -37,6 +37,8 @@ repo and path are shown for review. Remove any folder that the governing workspa
 An empty allowlist disables scanning. Excluded roots are checked lexically before opening a folder and
 again after resolving its path. A source containing an excluded subtree is refused too, so Git cannot
 walk into a closed folder while collecting untracked files. A configured folder must be the repository root with the matching origin.
+On Windows, enter its full resolved path. An 8.3 short-name alias can leave the resolved metadata
+outside the configured allowlist, in which case the Desk reports the scan as unknown.
 
 Metadata destinations are checked before Git runs in the repository. A `.git` file and a linked
 worktree's `commondir` may point only inside explicitly allowed working-copy folders for the same

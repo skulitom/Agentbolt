@@ -36,8 +36,20 @@ pub struct TempDir(PathBuf);
 
 impl TempDir {
     pub fn new(what: &str) -> Self {
-        let dir =
-            std::env::temp_dir().join(format!("agentbolt-daemon-test-{what}-{}", random_hex()));
+        let root = std::env::temp_dir();
+        // Git and the allowlist must see the same local path. Windows runners can supply
+        // an 8.3 alias in TEMP while Git and the scanner report its long spelling.
+        #[cfg(windows)]
+        let root = {
+            let resolved = root.canonicalize().unwrap();
+            let path = resolved.to_str().unwrap();
+            if let Some(share) = path.strip_prefix(r"\\?\UNC\") {
+                PathBuf::from(format!(r"\\{share}"))
+            } else {
+                PathBuf::from(path.strip_prefix(r"\\?\").unwrap_or(path))
+            }
+        };
+        let dir = root.join(format!("agentbolt-daemon-test-{what}-{}", random_hex()));
         std::fs::create_dir_all(&dir).unwrap();
         TempDir(dir)
     }
