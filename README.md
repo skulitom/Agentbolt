@@ -2,7 +2,7 @@
 
 **A desk on your PC where any AI agent can ask you something, and get your answer back.**
 
-You run agents everywhere: Claude Code in a terminal, Claude chats, Codex threads, scheduled jobs. When one of them needs
+You run agents everywhere: Claude Code in a terminal, Claude chats, Codex threads, Google Antigravity, scheduled jobs. When one of them needs
 you, the question gets lost in a session you'll never reopen. Agentbolt gives them one place to ask: a tray icon and a
 window, like an inbox. Each ask comes with its evidence, the options, a recommended default and a deadline. You answer
 in one click, and the answer stays available for the agent's next checkpoint, even if its session has ended since.
@@ -13,12 +13,15 @@ builds are available from source. macOS support has not been validated.
 
 > **Public intermediate snapshot — 0.2.0 development, 23 October 2026.** The M2–M7 features are implemented,
 > alongside the later UI, session search and automatic agent access changes. **Production readiness is
-> unverified.** Testing and the production-readiness goal are paused at the maintainer's request.
-> This source publication does not resume them or establish a stable release.
+> unverified.** Release testing was paused for this snapshot.
+
+**2 December update.** Google Antigravity can connect to the local Desk over MCP. The Sessions tab finds
+conversations listed by the Antigravity CLI and offers terminal resume. Live reply delivery and resume
+still need end-to-end verification. [Antigravity setup and limits](docs/ANTIGRAVITY.md).
 
 ## Known gaps and unfinished work
 
-The latest application source (`753f12d`) has successful Windows and Linux release builds, locally
+The October application source (`753f12d`) has successful Windows and Linux release builds, locally
 prepared archives, and a normal Windows app update. The [candidate record](docs/CANDIDATE-753f12d.json)
 pins their source and hashes. Earlier test reports cover older revisions; they do not validate the
 current snapshot. The following gaps remain:
@@ -32,7 +35,7 @@ current snapshot. The following gaps remain:
 | Agent Board (M5) | Messages, requests, claims and renewable leases are implemented. Current-build multi-client, crash/restart and cross-machine behavior still needs validation. |
 | Phone replies and integrations (M6) | Protected ntfy replies, Beads links, the Claude plugin and workflow adapters are implemented. Real phone-service delivery, offline/replay/revocation behavior and external configurations remain unverified. Phone buttons support only simple reversible questions with at most three short choices; other questions require the Desk. |
 | Other machines (M7) | SSH transport and remote identity are implemented. Earlier checks used encrypted local loopback; deployment to an actual second computer remains unverified. Remote sessions use copy controls rather than local chat launch. |
-| Session discovery and search | Discovery covers local Windows Codex and Claude Code sessions, including Claude Desktop Code chats. Browser chats, Cowork VM sessions, remote sessions and archived Codex chats are outside discovery. Search is local keyword search with bounded history, so it can miss older messages. Provider-format changes may require adapter updates. [Full limits](docs/SESSIONS.md). |
+| Session discovery and search | Discovery covers local Windows Codex, Claude Code, Claude Desktop Code and Antigravity CLI-listed chats. Antigravity supports title and ID search. Codex and Claude also support bounded local message search. Browser chats, Cowork VM sessions, remote sessions and archived Codex chats are outside discovery. [Full limits](docs/SESSIONS.md). |
 | Desktop polish and automatic access | Collapsed history, activity animation, local message search and automatic agent registration are implemented. Their current-build UI, accessibility and regression checks have not been completed. |
 
 Release verification also remains unfinished:
@@ -133,7 +136,7 @@ For subsequent commands and MCP setup, use the installed copy in `%LOCALAPPDATA%
 
 ```powershell
 agentbolt install          # copies the three programs, registers the tray at sign-in, starts it
-agentbolt clients          # prints the commands that connect Claude Code and Codex
+agentbolt clients          # prints registration commands for Claude Code, Codex and Google Antigravity
 agentbolt status
 agentbolt uninstall        # removes it again (add --purge to delete your answers too)
 ```

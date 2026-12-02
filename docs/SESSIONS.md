@@ -1,9 +1,10 @@
 # Find and open a session
 
 Choose **Sessions** in the Desk's main navigation. Search by keywords from chat messages, titles, project
-folders, apps or session IDs. Use the Codex/Claude filters to narrow the list. **Open chat** opens a desktop conversation directly;
+folders, apps or session IDs. Use the Codex, Claude and Antigravity filters to narrow the list. **Open chat** opens a desktop conversation directly;
 Claude Code terminal sessions offer **Resume in a terminal**. Extra reference/copy actions are under
-Details. No Agentbolt registration is needed for these local sessions.
+Details. Antigravity conversations support title and ID search and resume in Windows Terminal.
+See [Antigravity setup and limits](ANTIGRAVITY.md). No Agentbolt registration is needed for these local sessions.
 
 **Running now** is first, with a slow amber background sweep and a text label on each running card.
 **Other open chats** and **Recent chats** start collapsed every time you return to Sessions. Typing a
@@ -69,8 +70,8 @@ more than ten seconds old. These statuses do not create Inbox questions or imply
 
 ## Scope and privacy
 
-This version discovers sessions on this Windows computer: Codex, Claude Code and Code chats hosted by
-Claude Desktop. It does not discover browser conversations, arbitrary other chat apps, Claude Cowork
+This version discovers sessions on this Windows computer: Codex, Claude Code, Code chats hosted by
+Claude Desktop and local conversations listed by Antigravity CLI. It does not discover browser conversations, arbitrary other chat apps, Claude Cowork
 VM sessions or sessions on another computer. Existing remote Agentbolt agents remain in Agents, with
 their source-machine copy controls. A terminal resume starts a new terminal rather than focusing the
 old terminal. Opening a chat sends no message and answers no question.

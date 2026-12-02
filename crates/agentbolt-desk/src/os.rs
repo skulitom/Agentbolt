@@ -235,7 +235,7 @@ pub fn open_chat(
                 return Ok(());
             }
         }
-        ChatTarget::ClaudeTerminal(_) => {}
+        ChatTarget::ClaudeTerminal(_) | ChatTarget::Antigravity(_) => {}
     }
     let home =
         std::env::var(if cfg!(windows) { "USERPROFILE" } else { "HOME" }).unwrap_or_default();

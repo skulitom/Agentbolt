@@ -216,6 +216,10 @@ pub fn client_commands(
     claude.extend(["--max-wait-ms".into(), "600000".into()]);
     let mut codex = vec!["mcp".into(), "add".into(), server.clone()];
     codex.extend(mcp);
+    // agy uses the same name/--/executable syntax as Codex. Set the client label
+    // explicitly since the Antigravity app, IDE and CLI can identify differently.
+    let mut agy = codex.clone();
+    agy.extend(["--client".into(), "antigravity".into()]);
     vec![
         ("Register in Claude Code", "claude", claude),
         ("Register in Codex", "codex", codex),
@@ -233,6 +237,12 @@ pub fn client_commands(
         (
             "Undo in Codex",
             "codex",
+            vec!["mcp".into(), "remove".into(), server.clone()],
+        ),
+        ("Register in Google Antigravity", "agy", agy),
+        (
+            "Undo in Google Antigravity",
+            "agy",
             vec!["mcp".into(), "remove".into(), server],
         ),
     ]
@@ -1152,9 +1162,21 @@ mod tests {
         );
         assert_eq!(lines[2], "claude mcp remove --scope user agentbolt");
         assert_eq!(lines[3], "codex mcp remove agentbolt");
+        assert_eq!(
+            lines[4],
+            "agy mcp add agentbolt -- \"C:\\Users\\a b\\Programs\\Agentbolt\\agentbolt.exe\" mcp --client antigravity"
+        );
+        assert_eq!(lines[5], "agy mcp remove agentbolt");
         let t = Names::for_channel("t1").unwrap();
         let cmds = client_commands(&t, Path::new("C:\\P"));
         assert!(shell_line(cmds[1].1, &cmds[1].2).ends_with("mcp --channel t1"));
         assert!(cmds[0].2.contains(&"agentbolt-t1".to_string()));
+        assert!(cmds[4].2.contains(&"agentbolt-t1".to_string()));
+        assert!(cmds[4].2.ends_with(&[
+            "--channel".into(),
+            "t1".into(),
+            "--client".into(),
+            "antigravity".into()
+        ]));
     }
 }

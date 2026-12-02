@@ -90,11 +90,6 @@ fn caller(
             meta.entry(k.clone()).or_insert_with(|| v.clone());
         }
     }
-    let session_ref = host_session_ref_from(
-        &meta,
-        std::env::var("CLAUDE_CODE_HOST_SESSION_ID").ok(),
-        std::env::var("CLAUDE_CODE_SESSION_ID").ok(),
-    );
     let client = args
         .client
         .clone()
@@ -104,6 +99,26 @@ fn caller(
                 .filter(|n| !n.trim().is_empty())
         })
         .unwrap_or_else(|| "unknown".into());
+    let session_ref = if client.eq_ignore_ascii_case("antigravity") {
+        // Use only request metadata supplied by this host. An Antigravity process
+        // launched in another agent's terminal can inherit that outer session's env.
+        [
+            "conversationId",
+            "conversation_id",
+            "sessionId",
+            "session_id",
+        ]
+        .iter()
+        .find_map(|k| meta.get(*k)?.as_str())
+        .filter(|id| agentbolt_core::navigation::valid_session_id(id))
+        .map(str::to_owned)
+    } else {
+        host_session_ref_from(
+            &meta,
+            std::env::var("CLAUDE_CODE_HOST_SESSION_ID").ok(),
+            std::env::var("CLAUDE_CODE_SESSION_ID").ok(),
+        )
+    };
     Caller {
         session_ref,
         client,

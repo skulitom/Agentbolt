@@ -16,6 +16,8 @@ time.workspace = true
 tokio.workspace = true
 eframe.workspace = true
 rusqlite.workspace = true
+# agy lists modification times in local wall-clock time.
+chrono = { version = "0.4", default-features = false, features = ["clock", "std"] }
 
 [target.'cfg(windows)'.dependencies]
 raw-window-handle = "0.6"

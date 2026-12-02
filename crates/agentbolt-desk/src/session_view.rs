@@ -15,6 +15,7 @@ enum AppFilter {
     All,
     Codex,
     Claude,
+    Antigravity,
 }
 
 pub struct Page {
@@ -129,6 +130,7 @@ impl Page {
                 (AppFilter::All, "All apps"),
                 (AppFilter::Codex, "Codex"),
                 (AppFilter::Claude, "Claude"),
+                (AppFilter::Antigravity, "Antigravity"),
             ] {
                 if theme::nav_button(ui, ("session-app", filter), label, self.app == filter)
                     .clicked()
@@ -153,7 +155,11 @@ impl Page {
                 && match self.app {
                     AppFilter::All => true,
                     AppFilter::Codex => matches!(item.target, ChatTarget::Codex(_)),
-                    AppFilter::Claude => !matches!(item.target, ChatTarget::Codex(_)),
+                    AppFilter::Claude => matches!(
+                        item.target,
+                        ChatTarget::ClaudeDesktop(_) | ChatTarget::ClaudeTerminal(_)
+                    ),
+                    AppFilter::Antigravity => matches!(item.target, ChatTarget::Antigravity(_)),
                 }
         };
         let items: Vec<_> = self.snapshot.items.iter().filter(accepts).collect();
@@ -257,8 +263,8 @@ impl Page {
             ui.add_space(12.0);
             egui::CollapsingHeader::new("About session discovery").id_salt("session-discovery-help").show_accessible(ui, |ui| {
                 ui.add(egui::Label::new("Search matches chat titles, projects and local messages. Use words in any order or partial words. Titles and projects also accept small spelling mistakes. Put an exact phrase in quotes, or use -word to leave it out. All words must match; title matches rank highest.").wrap());
-                ui.add(egui::Label::new("Shows local Codex and Claude Code sessions, including Code chats in Claude Desktop. Browser chats and sessions on other computers are not discovered.").wrap());
-                ui.add(egui::Label::new("Running means Codex reports an unfinished turn in a loaded chat, or Claude reports working in a verified live process. The shimmer indicates activity, not how much work is complete. Status refreshes every two seconds.").wrap());
+                ui.add(egui::Label::new("Shows local Codex, Claude Code and Claude Desktop Code chats, plus conversations listed by the Antigravity CLI. Search Antigravity by title or conversation ID.").wrap());
+                ui.add(egui::Label::new("Codex and Claude report running turns. Antigravity reports which conversations are open and refreshes about every 30 seconds while Sessions is in use.").wrap());
                 ui.add(egui::Label::new("Other open chats are idle, waiting or have an unavailable status. Recent chats shows up to 200 entries; search includes up to 5,000 unarchived Codex chats and retained Claude session entries. Neither group implies that a reply is needed.").wrap());
                 ui.add(egui::Label::new("Desktop chats open in their app. A terminal session offers a resume action in a new terminal; it does not focus an existing terminal. Background agents are available under View.").wrap());
                 ui.add(egui::Label::new("Message search starts when you type. It indexes visible user and assistant text in memory on this computer, including local Claude transcripts. It does not index reasoning, tool output or attachments. Searches and message text are never uploaded or saved by Agentbolt. Live messages refresh about every 15 seconds after the initial scan.").wrap());
@@ -305,7 +311,8 @@ fn session_card(
                     if !item.cwd.is_empty() {
                         ui.add(egui::Label::new(&item.cwd).wrap().selectable(true));
                     }
-                    if let Ok(updated) = time::OffsetDateTime::from_unix_timestamp(item.updated)
+                    if item.updated != 0
+                        && let Ok(updated) = time::OffsetDateTime::from_unix_timestamp(item.updated)
                         && let Ok(updated) =
                             updated.format(&time::format_description::well_known::Rfc3339)
                     {

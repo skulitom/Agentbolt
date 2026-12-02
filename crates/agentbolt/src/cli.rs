@@ -99,7 +99,7 @@ Usage:
   agentbolt status                               ask the daemon how it is
   agentbolt holds --owner NAME --repo OWNER/REPO --path PATH... --stage pr_open|merge
                                                 exit 0 only when configured scans are fresh and paths are clear
-  agentbolt clients [--yes]                      print (or run) the Claude Code and Codex registration commands
+  agentbolt clients [--yes]                      print (or run) registration for Claude Code, Codex and Google Antigravity
   agentbolt ask --owner NAME --title T [--body B] [--option A]... [--default A] --deadline RFC3339
                 [--reversible] [--priority P0|P1|P2] [--p0-reason R] [--kind K] [--evidence LABEL=URL]...
                 [--dedupe-key K]

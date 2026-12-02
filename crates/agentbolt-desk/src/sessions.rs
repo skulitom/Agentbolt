@@ -49,6 +49,9 @@ impl Session {
         if !self.open {
             return "Recent";
         }
+        if matches!(self.target, ChatTarget::Antigravity(_)) {
+            return "Open";
+        }
         match self.activity {
             Activity::Running => "Running",
             Activity::Idle => "Idle",
@@ -62,6 +65,7 @@ impl Session {
             ChatTarget::Codex(_) => "Codex",
             ChatTarget::ClaudeDesktop(_) => "Claude Desktop",
             ChatTarget::ClaudeTerminal(_) => "Claude Code",
+            ChatTarget::Antigravity(_) => "Antigravity",
         }
     }
 }
@@ -84,6 +88,8 @@ pub struct Worker {
 impl Worker {
     pub fn spawn(names: &Names, wake: impl Fn() + Send + 'static) -> Self {
         let roots = Roots::for_channel(names);
+        let mut antigravity =
+            (cfg!(windows) && names.is_main()).then(crate::antigravity::Inventory::default);
         let (tx, requests) = mpsc::sync_channel::<(String, bool)>(1);
         let (results, rx) = mpsc::channel();
         std::thread::Builder::new()
@@ -102,7 +108,7 @@ impl Worker {
                                 ],
                                 ..Default::default()
                             },
-                            discover,
+                            |roots| discover(roots, antigravity.as_mut()),
                         );
                         updated = Some(Instant::now());
                     }
@@ -236,7 +242,7 @@ pub(super) fn checked_local_path(path: &Path) -> Result<Option<PathBuf>, String>
     Ok(Some(path.to_path_buf()))
 }
 
-fn discover(roots: &Roots) -> Snapshot {
+fn discover(roots: &Roots, antigravity: Option<&mut crate::antigravity::Inventory>) -> Snapshot {
     let mut result = Snapshot::default();
     if let Err(error) = codex_sessions(&roots.codex, &mut result) {
         result
@@ -247,6 +253,9 @@ fn discover(roots: &Roots) -> Snapshot {
         result
             .warnings
             .push(format!("Claude sessions couldn't be read: {error}"));
+    }
+    if let Some(inventory) = antigravity {
+        inventory.append(&mut result.items, &mut result.warnings);
     }
     result.items.sort_by(|a, b| {
         b.running().cmp(&a.running()).then(

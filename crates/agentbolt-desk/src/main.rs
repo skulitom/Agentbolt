@@ -2,6 +2,7 @@
 //! agentbolt-desk: Artem's Desk window, and the `agentbolt://` handler that toast buttons open.
 //! A GUI-subsystem program, so a toast click flashes no console window (PLAN.md, Toasts).
 
+mod antigravity;
 mod app;
 mod args;
 mod chat;

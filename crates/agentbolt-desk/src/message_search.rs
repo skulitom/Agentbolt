@@ -45,10 +45,10 @@ pub struct Library {
 pub fn key(item: &Session) -> String {
     format!(
         "{}:{}",
-        if matches!(item.target, ChatTarget::Codex(_)) {
-            "codex"
-        } else {
-            "claude"
+        match item.target {
+            ChatTarget::Codex(_) => "codex",
+            ChatTarget::Antigravity(_) => "antigravity",
+            ChatTarget::ClaudeDesktop(_) | ChatTarget::ClaudeTerminal(_) => "claude",
         },
         item.source_id
     )
@@ -116,7 +116,12 @@ impl Library {
         }
         let known: HashMap<_, _> = items
             .iter()
-            .filter(|s| !matches!(s.target, ChatTarget::Codex(_)))
+            .filter(|s| {
+                matches!(
+                    s.target,
+                    ChatTarget::ClaudeDesktop(_) | ChatTarget::ClaudeTerminal(_)
+                )
+            })
             .map(|s| (s.source_id.as_str(), s))
             .collect();
         if let Some(projects) = local_path(&roots.claude.join("projects")) {

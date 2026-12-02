@@ -57,9 +57,20 @@ pub fn terminal_args(
         return Err("The host supplied an invalid session id.".into());
     }
     let directory = resume_directory(cwd, home)?;
+    let agy;
     let (program, resume) = match target {
         ChatTarget::ClaudeTerminal(_) => ("claude", "--resume"),
         ChatTarget::Codex(_) => ("codex", "resume"),
+        ChatTarget::Antigravity(_) => {
+            agy = crate::antigravity::installed_cli()?.ok_or(
+                "Install Antigravity CLI to resume this conversation, or copy its resume command.",
+            )?;
+            let path = agy.to_str().ok_or("Invalid Antigravity CLI path.")?;
+            if path.contains([';', '"']) || path.chars().any(char::is_control) {
+                return Err("Windows Terminal cannot use this Antigravity CLI path.".into());
+            }
+            (path, "--conversation")
+        }
         ChatTarget::ClaudeDesktop(_) => return Err("Desktop chats open in the Claude app.".into()),
     };
     Ok(vec![

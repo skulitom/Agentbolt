@@ -170,6 +170,7 @@ dependencies = [
  "agentbolt-core",
  "agentbolt-ipc",
  "anyhow",
+ "chrono",
  "eframe",
  "raw-window-handle",
  "rusqlite",

@@ -26,11 +26,15 @@ pub enum ChatTarget {
     ClaudeDesktop(String),
     ClaudeTerminal(String),
     Codex(String),
+    Antigravity(String),
 }
 
 impl ChatTarget {
     pub fn from_host(client: &str, session: Option<&str>) -> Option<Self> {
         let session = session?;
+        if client.eq_ignore_ascii_case("antigravity") {
+            return valid_session_id(session).then(|| Self::Antigravity(session.into()));
+        }
         if let Some(id) = session.strip_prefix(CLAUDE_DESKTOP_PREFIX) {
             return valid_session_id(id).then(|| Self::ClaudeDesktop(id.into()));
         }
@@ -49,12 +53,15 @@ impl ChatTarget {
 
     pub fn id(&self) -> &str {
         match self {
-            Self::ClaudeDesktop(id) | Self::ClaudeTerminal(id) | Self::Codex(id) => id,
+            Self::ClaudeDesktop(id)
+            | Self::ClaudeTerminal(id)
+            | Self::Codex(id)
+            | Self::Antigravity(id) => id,
         }
     }
 
     pub fn label(&self) -> &'static str {
-        if matches!(self, Self::ClaudeTerminal(_)) {
+        if matches!(self, Self::ClaudeTerminal(_) | Self::Antigravity(_)) {
             "Resume in a terminal"
         } else {
             "Open chat"
@@ -70,6 +77,7 @@ impl ChatTarget {
         match self {
             Self::ClaudeTerminal(id) => Some(format!("claude --resume {id}")),
             Self::Codex(id) => Some(format!("codex resume {id}")),
+            Self::Antigravity(id) => Some(format!("agy --conversation {id}")),
             Self::ClaudeDesktop(_) => None,
         }
     }
@@ -82,7 +90,7 @@ impl ChatTarget {
         match self {
             Self::ClaudeDesktop(id) => Some(format!("{CLAUDE_DESKTOP_PREFIX}{id}")),
             Self::Codex(id) => Some(format!("codex://threads/{id}")),
-            Self::ClaudeTerminal(_) => None,
+            Self::ClaudeTerminal(_) | Self::Antigravity(_) => None,
         }
     }
 }

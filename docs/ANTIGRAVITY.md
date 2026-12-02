@@ -1,0 +1,51 @@
+# Google Antigravity
+
+Antigravity connects to Agentbolt through its local MCP server. An agent can register, ask a question,
+read your saved reply and use the Board tools. You answer in the Desk. The Sessions tab also lets you
+find a conversation by title or ID and resume it with Antigravity CLI.
+
+## Connect on Windows
+
+With Agentbolt installed, run the following in PowerShell to add it to Antigravity's global MCP config.
+This command uses the installed Agentbolt executable even if your Windows profile path contains spaces.
+
+```powershell
+agy mcp add agentbolt -- "$env:LOCALAPPDATA\Programs\Agentbolt\agentbolt.exe" mcp --client antigravity
+```
+
+In Antigravity CLI, open `/mcp` and refresh the servers. In the Antigravity App or IDE, open the MCP server
+settings and refresh or reopen the client. Look for **agentbolt**. Its tools include `desk_register`,
+`desk_ask` and `desk_answers`. To remove the registration, run `agy mcp remove agentbolt`.
+
+If you use the App or IDE without the CLI, open its raw MCP config from Settings or Manage MCP Servers.
+Add the following entry inside your existing `mcpServers` object. Replace the example executable path
+with your actual installed path.
+
+```json
+"agentbolt": {
+  "command": "C:\\Users\\YOUR_NAME\\AppData\\Local\\Programs\\Agentbolt\\agentbolt.exe",
+  "args": ["mcp", "--client", "antigravity"]
+}
+```
+
+The standard global file is `~/.gemini/config/mcp_config.json`. For an isolated Agentbolt channel,
+`agentbolt clients --channel NAME` prints the matching registration and removal commands.
+[Google's MCP configuration guide](https://antigravity.google/docs/mcp).
+
+## Find a chat or pick up a reply
+
+- In **Sessions → Antigravity**, search by title or conversation ID. **Resume in a terminal** runs
+  `agy --conversation <id>` in Windows Terminal. Details also offers a command to copy.
+- The Desk requests up to 5,000 rows from `agy conversations list` about every 30 seconds while Sessions
+  is in use. It looks for the standard Windows CLI at `%LOCALAPPDATA%\agy\bin\agy.exe`. Only conversations
+  that this CLI lists are discoverable. Its “active” status means a conversation is open, so those chats
+  appear under **Other open chats**. Antigravity message bodies and turn progress are outside this integration.
+- An agent reads your reply through `desk_answers`. Automatic wake-up is unavailable. A question can offer
+  terminal resume when the host supplies a valid conversation identifier with its MCP request. When the host
+  omits that identifier, the Sessions tab can still find CLI-listed chats independently.
+- Without a host session ID, the default identity belongs to the MCP process. For a dedicated agent
+  that needs its own replies across restarts, add `--owner` and a unique stable name to **that agent's**
+  server arguments. A global owner would share that identity across every chat using the entry.
+
+The October release checks predate this integration. Live Antigravity ask/reply and exact-chat resume
+remain unverified. [Google's conversation list and resume commands](https://antigravity.google/docs/cli/conversations).

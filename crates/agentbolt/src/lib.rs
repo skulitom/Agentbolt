@@ -255,10 +255,13 @@ fn clients(names: &Names, yes: bool) -> anyhow::Result<()> {
         println!("{what}:\n  {}", install::shell_line(program, args));
     }
     if !yes {
-        println!("\nRun `agentbolt clients --yes` to run the two register commands.");
+        println!("\nRun `agentbolt clients --yes` to register with the clients on PATH.");
         return Ok(());
     }
-    for (what, program, args) in cmds.iter().take(2) {
+    for (what, program, args) in &cmds {
+        if args.get(1).map(String::as_str) != Some("add") {
+            continue;
+        }
         let Some(exe) = platform::find_program(program) else {
             println!("{what}: skipped, {program} isn't on PATH");
             continue;
