@@ -9,6 +9,14 @@ after an answer in the native Desk. The chat read its exact saved choice with it
 folder and permissions. Windows and Linux validation passed. The current binaries still need their
 own uninterrupted 72 hours. [Package and release checks](docs/PACKAGE-336a3e4.json).
 
+On Windows, the original 0.1 installer and two 0.1 MCP clients upgraded to this package on a
+throwaway channel. The installer stopped safely with the old Desk open. After the Desk closed,
+both clients stayed connected, a held question moved into the Inbox exactly once and an existing
+answer retained its choice, note and timestamp. An old client retrieved the new Desk's answer.
+Windows also opened the channel's registered notification URL and revealed the expected question in
+the existing Desk window in 392 ms on one first activation. A real popup, its sound and its button
+still need observation on this build. [Windows evidence](docs/PACKAGE-336a3e4.json).
+
 The daemon now requests `codex queue --resume` for owners with wake enabled when the installed CLI
 recognizes the option. The permission check runs after capability detection and before sending the
 answer. With `1a90dbc` and Codex 0.172.0, enabling wake in the packaged Desk and answering a completed

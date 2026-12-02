@@ -11,6 +11,13 @@ sandbox and approval settings. All five process-cold launches met the 300 ms win
 Inbox targets. This daemon resolves Codex from fully qualified installation directories. The 72-hour
 run on these binaries is still outstanding. [Release measurements](PACKAGE-336a3e4.json).
 
+An isolated Windows installation upgraded from 0.1 with two active MCP clients. The installer
+stopped with the old Desk open and succeeded on retry after it closed. Both clients kept working, an existing
+answer retained its details, and a client retrieved a new Desk answer to its formerly held question.
+In a separate check, Windows opened a notification body URL and revealed the intended question in the
+existing Desk in 392 ms. Actual popup appearance, silence and button clicks still need a check on the
+current package. [Upgrade and notification evidence](PACKAGE-336a3e4.json).
+
 Isolated validation resumed on 2 December 2026 after the October pause. The current Windows and Linux
 builds include the later UX, local session search, automatic agent access and Google Antigravity
 integration. The dependency refresh at `f7f28d7` passed platform tests, license and notice checks,

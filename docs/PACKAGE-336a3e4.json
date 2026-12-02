@@ -234,6 +234,38 @@
       "encryptedSshLoopback": {
         "checked": "The hashed Windows release CLI and daemon passed the OpenSSH fixture using local ephemeral keys. The test exercised remote origin labels, saved answers, reconnect behavior and bounded concurrent requests.",
         "logSha256": "58eeb57561af66a6cd539cee7d3ad0959188170c2eb3db4ef15d82aea6d4201d"
+      },
+      "mixedVersionUpgrade": {
+        "fromRevision": "e7d2a19eef5d68e8b13a2fea4e912ff1cb9eb2ef",
+        "clientVersion": "0.1.0",
+        "liveClientsRetained": 2,
+        "openOldDeskStoppedUpgradeBeforeReplacement": true,
+        "historicalAnswerFieldsPreserved": [
+          "answered_at",
+          "ask_id",
+          "choice",
+          "deliveries",
+          "note",
+          "via"
+        ],
+        "heldQuestionMovedToInboxOnce": true,
+        "oldClientRetrievedNewDeskAnswer": true,
+        "freshAskFromOldClient": "open",
+        "retainedOnOrdinaryUninstall": {
+          "schema": 15,
+          "questions": 7,
+          "answers": 2
+        },
+        "receiptSha256": "cdd7fd37850d19c41b696ecd2d128eb44d193e9a2ffc2ee2d36a55cbe9816941"
+      },
+      "notificationBodyProtocol": {
+        "method": "Windows ShellExecuteEx on the registered URL of an isolated channel in a separate desktop session",
+        "windowMs": 391.73,
+        "trials": 1,
+        "sameResidentWindow": true,
+        "intendedQuestionAndAnswerControlVisible": true,
+        "settledDeskProcesses": 1,
+        "receiptSha256": "60be8b1d38e9d0db25f6cebfa8d64ae31b9a00fe948b586593ec80c10767e1f7"
       }
     }
   },

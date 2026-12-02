@@ -49,9 +49,13 @@ desktop build still pulls in three unmaintained accessibility dependencies.
 Windows workspace tests, Linux core/CLI/IPC/daemon tests, all-target Clippy on those packages and both
 target license checks passed. The packaged Windows app passed installation, upgrade with an open MCP
 client, rollback, draft preservation, scheduler migration, crash recovery and uninstall checks.
+In an upgrade from 0.1, two running MCP clients kept their connections. A held question appeared in
+the new Inbox and an earlier answer kept its choice, note and timestamp.
 Across five launches with a new Desk process and OS caches retained, the window opened within 294 ms
 and the Inbox was ready within 319 ms. All five warm windows opened within 19 ms and their inboxes
 were ready within 55 ms. The hidden app averaged 0.35% of one CPU core over ten minutes.
+In a separate check, Windows opened the registered notification URL and showed the resident Desk in
+392 ms. The intended Inbox question and answer button were visible.
 [Measurements on `336a3e4`](docs/PACKAGE-336a3e4.json).
 
 - **Reliability is still open for this build.** The observation started on 2 December at 12:40 UTC
